@@ -139,12 +139,22 @@ def root():
 @app.get("/api/health")
 def health_check():
     model, threshold, _ = get_nlp_model()
+
+    erp_mode = "NOT_AVAILABLE"
+    try:
+        from knowledge_base.erp.api_client import erp_client
+        erp_mode = "LIVE" if erp_client.is_live else "MOCK"
+    except Exception:
+        pass
+
     return {
         "status": "healthy",
         "model_loaded": model is not None,
         "nlp_threshold": threshold,
         "table_module": process_pdf_table is not None,
         "supabase_connected": True,
+        "erp_mode": erp_mode,
+        "erp_base_url": os.getenv("ERP_BASE_URL", ""),
     }
 
 
