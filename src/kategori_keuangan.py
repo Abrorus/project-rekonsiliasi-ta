@@ -220,6 +220,49 @@ def resolve_erp_target(label, jenis, keterangan=""):
         "default_bpartner_id": ERP_CONSTANTS["bpartner_internal_id"] if pola not in ("customer_invoice", "vendor_invoice") else None,
     }
 
+
+# Reverse lookup: Kode Akun CoA (detail maupun prefix) -> Label NLP resmi
+# Diurutkan dari prefix terpanjang agar kode spesifik (mis. 1.1.04.02 LOAN, 1.1.08.08 BANK_INTEREST)
+# selalu mengalahkan prefix induknya (1.1.04 RECEIVABLE_CUSTOMER, 1.1.08 TAX).
+_COA_PREFIX_KE_LABEL = {}
+for _lbl, _info in LABEL_COA.items():
+    for _kode in _info.get("coa", []):
+        _COA_PREFIX_KE_LABEL[_kode] = _lbl
+for _lbl, _spec in ERP_MAPPING_IDEMPIERE.items():
+    for _key in ("charge_cr", "charge_db", "charge_fallback", "charge_employee"):
+        _ch = _spec.get(_key)
+        if _ch and _ch.get("akun"):
+            _COA_PREFIX_KE_LABEL[_ch["akun"]] = _lbl
+    for _ch in _spec.get("varian", {}).values():
+        if _ch and _ch.get("akun"):
+            _COA_PREFIX_KE_LABEL[_ch["akun"]] = _lbl
+_COA_PREFIX_SORTED = sorted(_COA_PREFIX_KE_LABEL.items(), key=lambda kv: len(kv[0]), reverse=True)
+
+
+def resolve_label_nlp(nilai):
+    """
+    Menerima label NLP ('SALARY') ATAU kode akun CoA ('7.1.01.01', '6.2.01', '*-8.2.00.08-_-_')
+    dan mengembalikan kode label NLP resmi dari LABEL_COA.
+    """
+    raw = str(nilai or "").strip()
+    if not raw:
+        raise ValueError("Label atau kode CoA kosong")
+    up = raw.upper()
+    if up in LABEL_COA:
+        return up
+
+    # Jika berbentuk identifier iDempiere seperti '*-8.2.00.08-_-_' atau '7.1.01.01 - Gaji'
+    import re
+    m = re.search(r"\b\d+(?:\.\d+){1,4}\b", raw)
+    kode = m.group(0) if m else raw
+
+    # 1. Exact match atau longest-prefix match pada batas titik
+    for pref, lbl in _COA_PREFIX_SORTED:
+        if kode == pref or kode.startswith(pref + "."):
+            return lbl
+
+    raise ValueError(f"Label atau kode akun CoA tidak dikenal: {nilai}")
+
 LABEL_BELUM_PASTI = "PERLU_REVIEW"   # baris yang aturannya belum bisa memutuskan
 
 # ---------------------------------------------------------------------

@@ -39,7 +39,7 @@ import sys
 
 from feedback_learning import catat_koreksi, latih_ulang_dengan_feedback, peta_memori_koreksi
 from kamus_istilah import normalisasi_teks
-from kategori_keuangan import LABEL_COA, resolve_erp_target
+from kategori_keuangan import LABEL_COA, resolve_erp_target, resolve_label_nlp
 from routing import klasifikasi_transaksi, load_model
 
 _CACHE_MODEL = None
@@ -167,9 +167,7 @@ def terapkan_koreksi(paket, koreksi, simpan_feedback=True, latih_ulang=True):
     for h in paket["transaksi"]:
         lab = koreksi.get(str(h["index"]), koreksi.get(h["index"]))
         if lab:
-            lab = str(lab).strip().upper()
-            if lab not in LABEL_COA:
-                raise ValueError(f"label tidak dikenal: {lab}")
+            lab = resolve_label_nlp(lab)
             catatan.append({
                 "keterangan": h.get("keterangan", ""),
                 "jenis": h.get("jenis", "DB"),
@@ -202,19 +200,21 @@ def catat_koreksi_tunggal(keterangan, jenis, label_baru, label_lama="", confiden
     """
     Endpoint helper untuk Mario jika UI mengirim koreksi satu transaksi setiap kali user klik Edit
     (baik untuk transaksi auto-match >= 0,72 maupun suggestion < 0,72).
+    Menerima label NLP ('SALARY') MAUPUN kode akun CoA ('7.1.01.01', '8.2.00.08', '6.2.01', dll.).
     """
+    lab_resmi = resolve_label_nlp(label_baru)
     catat_koreksi([{
         "keterangan": keterangan,
         "jenis": jenis,
         "label_lama": label_lama,
-        "label_baru": label_baru,
+        "label_baru": lab_resmi,
         "confidence_lama": confidence_lama,
         "status_lama": status_lama,
     }])
     if latih_ulang:
         latih_ulang_dengan_feedback()
         refresh_model()
-    return {"status": "learned", "label_baru": str(label_baru).upper()}
+    return {"status": "learned", "label_baru": lab_resmi, "input_asli": str(label_baru)}
 
 
 def main():
