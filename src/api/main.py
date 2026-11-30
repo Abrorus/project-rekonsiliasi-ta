@@ -486,10 +486,16 @@ def get_transaksi(transaksi_id: str):
 def _post_payment_to_erp(trx: Dict[str, Any], kode_akun: str) -> Optional[Dict]:
     """
     POST payment balik ke ERP iDempiere setelah user konfirmasi.
-    Menentukan charge/invoice, arah (AR Receipt/AP Payment), dan rekening bank.
+    Prioritas: pakai erp_target dari NLP output (Abror), fallback ke CHARGE_MAP.
     Return dict hasil dari ERP atau None jika gagal/tidak tersedia.
     """
     if not ERP_POST_AVAILABLE or not erp_client.is_live:
+        return None
+
+    # Cek duplikat: jangan post ulang jika sudah pernah di-post
+    erp_payment_id = trx.get("erp_payment_id")
+    if erp_payment_id:
+        logger.info(f"Skip post ERP: transaksi sudah pernah di-post (payment_id={erp_payment_id})")
         return None
 
     kategori = trx.get("kategori_nlp") or trx.get("label") or ""
@@ -499,6 +505,7 @@ def _post_payment_to_erp(trx: Dict[str, Any], kode_akun: str) -> Optional[Dict]:
     tanggal = trx.get("tanggal") or None
     is_receipt = jenis == "CR"
 
+    # Resolve rekening bank dari sumber file
     bank_name = str(trx.get("sumber_file") or "BCA").upper()
     for key in BANK_ACCOUNT_MAP:
         if key in bank_name:
@@ -506,29 +513,34 @@ def _post_payment_to_erp(trx: Dict[str, Any], kode_akun: str) -> Optional[Dict]:
             break
     bank_account_id = BANK_ACCOUNT_MAP.get(bank_name, BANK_ACCOUNT_MAP.get("BCA", 1000002))
 
-    # Tentukan apakah invoice-based atau charge-based
+    # Prioritas 1: pakai erp_target dari NLP output (sudah di-resolve oleh Pool 2)
+    erp_target = trx.get("erp_target") or {}
     invoice_id = trx.get("invoice_id")
-    charge_id = None
+    charge_id = erp_target.get("c_charge_id")
+    doc_type_id = erp_target.get("c_doctype_id")
+    bp_id = erp_target.get("default_bpartner_id") or BP_SW_INTERNAL
+    pola = erp_target.get("pola_posting") or ""
 
-    if not invoice_id and kategori.upper() in CHARGE_MAP:
+    # Prioritas 2: fallback ke CHARGE_MAP (KB Engine)
+    if not charge_id and not invoice_id and kategori.upper() in CHARGE_MAP:
         charge_id = CHARGE_MAP[kategori.upper()]
+
+    if not doc_type_id:
+        doc_type_id = DOCTYPE_AR_RECEIPT if is_receipt else DOCTYPE_AP_PAYMENT
 
     if not invoice_id and not charge_id:
         logger.info(f"Skip post ERP: tidak ada invoice_id atau charge untuk kategori '{kategori}'")
         return None
 
-    # Cek duplikat: jangan post ulang jika sudah pernah di-post
-    erp_payment_id = trx.get("erp_payment_id")
-    if erp_payment_id:
-        logger.info(f"Skip post ERP: transaksi sudah pernah di-post (payment_id={erp_payment_id})")
-        return None
-
     try:
-        # Untuk INTERNAL_TRANSFER dan CASH_DEPOSIT, pakai bank_transfer
-        if kategori.upper() in ("INTERNAL_TRANSFER", "CASH_DEPOSIT") and not invoice_id:
+        # Bank Transfer untuk INTERNAL_TRANSFER dan CASH_DEPOSIT
+        if pola in ("bank_transfer", "bank_transfer_or_charge") or (
+            kategori.upper() in ("INTERNAL_TRANSFER", "CASH_DEPOSIT") and not invoice_id
+        ):
+            to_bank = BANK_ACCOUNT_MAP.get("KAS", 1000001) if kategori.upper() == "CASH_DEPOSIT" else BANK_ACCOUNT_MAP.get("MANDIRI", 1000003)
             result = erp_client.bank_transfer(
                 from_bank_id=bank_account_id,
-                to_bank_id=BANK_ACCOUNT_MAP.get("KAS", 1000001) if kategori.upper() == "CASH_DEPOSIT" else BANK_ACCOUNT_MAP.get("MANDIRI", 1000003),
+                to_bank_id=to_bank,
                 amount=nominal,
                 description=f"SIREKON {keterangan[:200]}",
                 date_trx=tanggal,
@@ -539,8 +551,8 @@ def _post_payment_to_erp(trx: Dict[str, Any], kode_akun: str) -> Optional[Dict]:
                 is_receipt=is_receipt,
                 amount=nominal,
                 bank_account_id=bank_account_id,
-                bp_id=BP_SW_INTERNAL,
-                charge_id=charge_id,
+                bp_id=bp_id,
+                charge_id=charge_id if not invoice_id else None,
                 invoice_id=invoice_id,
                 description=f"SIREKON {keterangan[:200]}",
                 date_trx=tanggal,
