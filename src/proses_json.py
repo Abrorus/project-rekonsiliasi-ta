@@ -125,8 +125,10 @@ def proses(transaksi, model=None, threshold=None):
             "waktu_transaksi": t.get("waktu_transaksi") or tanggal,
             "jenis": jenis,
             "label": h["label"],
+            "kategori_nlp": h["label"],
             "nama_akun": h["nama_akun"],
             "confidence": h["confidence"],
+            "confidence_tinggi": h["status"] == "OTOMATIS",
             "sumber_label": h["sumber_label"],
             "status": h["status"],
             "erp_target": resolve_erp_target(h["label"], jenis, ket),
@@ -178,7 +180,9 @@ def terapkan_koreksi(paket, koreksi, simpan_feedback=True, latih_ulang=True):
             })
             h.update(
                 label=lab,
+                kategori_nlp=lab,
                 nama_akun=LABEL_COA[lab]["nama"],
+                confidence_tinggi=True,
                 status="OTOMATIS",
                 sumber_label="manual",
                 erp_target=resolve_erp_target(lab, h.get("jenis", "DB"), h.get("keterangan", "")),
