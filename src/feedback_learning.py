@@ -26,7 +26,7 @@ import joblib
 import pandas as pd
 
 from kamus_istilah import normalisasi_teks
-from kategori_keuangan import LABEL_COA
+from kategori_keuangan import LABEL_COA, resolve_label_nlp
 from latih_model_coa import DATA, MIN_PER_LABEL, MODELS, buat_model, muat_riil, muat_sintesis
 
 warnings.filterwarnings("ignore", category=UserWarning)
@@ -75,9 +75,7 @@ def catat_koreksi(daftar_koreksi):
     baris_baru = []
     waktu = datetime.now().isoformat(timespec="seconds")
     for item in daftar_koreksi:
-        lab = str(item["label_baru"]).strip().upper()
-        if lab not in LABEL_COA:
-            raise ValueError(f"Label koreksi tidak dikenal: {lab}")
+        lab = resolve_label_nlp(item["label_baru"])
         jenis = str(item.get("jenis", "DB")).strip().upper()
         ket = str(item.get("keterangan", "")).strip()
         baris_baru.append({
