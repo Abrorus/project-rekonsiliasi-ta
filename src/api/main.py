@@ -58,6 +58,17 @@ try:
 except ImportError:
     ERP_POST_AVAILABLE = False
 
+# NLP feedback learning (Pool 2 Abror) — retrain model saat user koreksi
+try:
+    from proses_json import catat_koreksi_tunggal
+    NLP_FEEDBACK_AVAILABLE = True
+except ImportError:
+    try:
+        from src.proses_json import catat_koreksi_tunggal
+        NLP_FEEDBACK_AVAILABLE = True
+    except ImportError:
+        NLP_FEEDBACK_AVAILABLE = False
+
 # Impor modul Table Recognition
 try:
     from table_recognition.main import process_file as process_pdf_table
@@ -628,6 +639,20 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
     if trx.get("kategori_node_id"):
         _update_confidence(trx["kategori_node_id"], konfirmasi=True)
 
+    # 3b. Feedback ke NLP model (Pool 2) — retrain SVM saat user koreksi kategori
+    if NLP_FEEDBACK_AVAILABLE and body.kode_akun_baru and body.kode_akun_baru != trx.get("kode_akun_erp"):
+        try:
+            label_baru = trx.get("kategori_nlp") or trx.get("label") or ""
+            catat_koreksi_tunggal(
+                keterangan=trx.get("keterangan") or "",
+                jenis="CR" if float(trx.get("kredit") or 0) > 0 else "DB",
+                label_baru=label_baru,
+                label_lama=trx.get("kategori_nlp") or "",
+                confidence_lama=float(trx.get("confidence") or 0),
+            )
+        except Exception as e:
+            logger.warning(f"NLP feedback dilewati: {e}")
+
     # 4. POST payment balik ke ERP iDempiere
     erp_result = _post_payment_to_erp(trx, kode_akun_final)
     erp_payment_id = None
@@ -703,6 +728,19 @@ def tolak_transaksi(transaksi_id: str, body: KonfirmasiInput):
     # 3. Update confidence (total_kemunculan bertambah, konfirmasi tidak bertambah -> score turun)
     if trx.get("kategori_node_id"):
         _update_confidence(trx["kategori_node_id"], konfirmasi=False)
+
+    # 3b. Feedback ke NLP model (Pool 2) — retrain SVM dengan label koreksi user
+    if NLP_FEEDBACK_AVAILABLE and body.kode_akun_baru:
+        try:
+            catat_koreksi_tunggal(
+                keterangan=trx.get("keterangan") or "",
+                jenis="CR" if float(trx.get("kredit") or 0) > 0 else "DB",
+                label_baru=body.kode_akun_baru,
+                label_lama=trx.get("kategori_nlp") or "",
+                confidence_lama=float(trx.get("confidence") or 0),
+            )
+        except Exception as e:
+            logger.warning(f"NLP feedback dilewati: {e}")
 
     return {
         "status": "rejected",
