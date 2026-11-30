@@ -47,6 +47,28 @@ from api.service import (
 )
 from knowledge_base.coa import coa_nama
 
+# ERP API Client untuk POST payment balik ke ERP setelah konfirmasi
+try:
+    from knowledge_base.erp.api_client import erp_client
+    from knowledge_base.erp.erp_idempiere import (
+        CHARGE_MAP, CHARGE_VARIANTS, BANK_ACCOUNT_MAP,
+        DOCTYPE_AR_RECEIPT, DOCTYPE_AP_PAYMENT, BP_SW_INTERNAL,
+    )
+    ERP_POST_AVAILABLE = True
+except ImportError:
+    ERP_POST_AVAILABLE = False
+
+# NLP feedback learning (Pool 2 Abror) — retrain model saat user koreksi
+try:
+    from proses_json import catat_koreksi_tunggal
+    NLP_FEEDBACK_AVAILABLE = True
+except ImportError:
+    try:
+        from src.proses_json import catat_koreksi_tunggal
+        NLP_FEEDBACK_AVAILABLE = True
+    except ImportError:
+        NLP_FEEDBACK_AVAILABLE = False
+
 # Impor modul Table Recognition
 try:
     from table_recognition.main import process_file as process_pdf_table
@@ -472,6 +494,87 @@ def get_transaksi(transaksi_id: str):
     return res.data[0]
 
 
+def _post_payment_to_erp(trx: Dict[str, Any], kode_akun: str) -> Optional[Dict]:
+    """
+    POST payment balik ke ERP iDempiere setelah user konfirmasi.
+    Prioritas: pakai erp_target dari NLP output (Abror), fallback ke CHARGE_MAP.
+    Return dict hasil dari ERP atau None jika gagal/tidak tersedia.
+    """
+    if not ERP_POST_AVAILABLE or not erp_client.is_live:
+        return None
+
+    # Cek duplikat: jangan post ulang jika sudah pernah di-post
+    erp_payment_id = trx.get("erp_payment_id")
+    if erp_payment_id:
+        logger.info(f"Skip post ERP: transaksi sudah pernah di-post (payment_id={erp_payment_id})")
+        return None
+
+    kategori = trx.get("kategori_nlp") or trx.get("label") or ""
+    jenis = str(trx.get("jenis") or "DB").upper()
+    nominal = float(trx.get("debit") or trx.get("kredit") or trx.get("mutasi") or 0)
+    keterangan = trx.get("keterangan") or ""
+    tanggal = trx.get("tanggal") or None
+    is_receipt = jenis == "CR"
+
+    # Resolve rekening bank dari sumber file
+    bank_name = str(trx.get("sumber_file") or "BCA").upper()
+    for key in BANK_ACCOUNT_MAP:
+        if key in bank_name:
+            bank_name = key
+            break
+    bank_account_id = BANK_ACCOUNT_MAP.get(bank_name, BANK_ACCOUNT_MAP.get("BCA", 1000002))
+
+    # Prioritas 1: pakai erp_target dari NLP output (sudah di-resolve oleh Pool 2)
+    erp_target = trx.get("erp_target") or {}
+    invoice_id = trx.get("invoice_id")
+    charge_id = erp_target.get("c_charge_id")
+    doc_type_id = erp_target.get("c_doctype_id")
+    bp_id = erp_target.get("default_bpartner_id") or BP_SW_INTERNAL
+    pola = erp_target.get("pola_posting") or ""
+
+    # Prioritas 2: fallback ke CHARGE_MAP (KB Engine)
+    if not charge_id and not invoice_id and kategori.upper() in CHARGE_MAP:
+        charge_id = CHARGE_MAP[kategori.upper()]
+
+    if not doc_type_id:
+        doc_type_id = DOCTYPE_AR_RECEIPT if is_receipt else DOCTYPE_AP_PAYMENT
+
+    if not invoice_id and not charge_id:
+        logger.info(f"Skip post ERP: tidak ada invoice_id atau charge untuk kategori '{kategori}'")
+        return None
+
+    try:
+        # Bank Transfer untuk INTERNAL_TRANSFER dan CASH_DEPOSIT
+        if pola in ("bank_transfer", "bank_transfer_or_charge") or (
+            kategori.upper() in ("INTERNAL_TRANSFER", "CASH_DEPOSIT") and not invoice_id
+        ):
+            to_bank = BANK_ACCOUNT_MAP.get("KAS", 1000001) if kategori.upper() == "CASH_DEPOSIT" else BANK_ACCOUNT_MAP.get("MANDIRI", 1000003)
+            result = erp_client.bank_transfer(
+                from_bank_id=bank_account_id,
+                to_bank_id=to_bank,
+                amount=nominal,
+                description=f"SIREKON {keterangan[:200]}",
+                date_trx=tanggal,
+                charge_id=charge_id or 1000010,
+            )
+        else:
+            result = erp_client.post_payment(
+                is_receipt=is_receipt,
+                amount=nominal,
+                bank_account_id=bank_account_id,
+                bp_id=bp_id,
+                charge_id=charge_id if not invoice_id else None,
+                invoice_id=invoice_id,
+                description=f"SIREKON {keterangan[:200]}",
+                date_trx=tanggal,
+            )
+        logger.info(f"POST payment ERP berhasil: {result.get('id', result)}")
+        return result
+    except Exception as e:
+        logger.error(f"POST payment ERP gagal: {e}")
+        return None
+
+
 def _resolve_nama_akun_lengkap(kode_akun: str, default_nama: Optional[str] = None) -> str:
     """Mengambil format 'KODE - Nama Akun' dari CoA ERP."""
     if not kode_akun or kode_akun in ("CONFIRMED", "NOT_FOUND", "UNKNOWN", "-"):
@@ -536,11 +639,40 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
     if trx.get("kategori_node_id"):
         _update_confidence(trx["kategori_node_id"], konfirmasi=True)
 
+    # 3b. Feedback ke NLP model (Pool 2) — retrain SVM saat user koreksi kategori
+    if NLP_FEEDBACK_AVAILABLE and body.kode_akun_baru and body.kode_akun_baru != trx.get("kode_akun_erp"):
+        try:
+            label_baru = trx.get("kategori_nlp") or trx.get("label") or ""
+            catat_koreksi_tunggal(
+                keterangan=trx.get("keterangan") or "",
+                jenis="CR" if float(trx.get("kredit") or 0) > 0 else "DB",
+                label_baru=label_baru,
+                label_lama=trx.get("kategori_nlp") or "",
+                confidence_lama=float(trx.get("confidence") or 0),
+            )
+        except Exception as e:
+            logger.warning(f"NLP feedback dilewati: {e}")
+
+    # 4. POST payment balik ke ERP iDempiere
+    erp_result = _post_payment_to_erp(trx, kode_akun_final)
+    erp_payment_id = None
+    if erp_result:
+        erp_payment_id = erp_result.get("id")
+        if erp_payment_id:
+            try:
+                sb.table("transaksi").update({
+                    "erp_payment_id": str(erp_payment_id),
+                }).eq("id", transaksi_id).execute()
+            except Exception as e:
+                logger.warning(f"Gagal simpan erp_payment_id: {e}")
+
     return {
         "status": "confirmed",
         "transaksi_id": transaksi_id,
         "kode_akun": kode_akun_final,
         "nama_akun": nama_akun_final,
+        "erp_posted": erp_payment_id is not None,
+        "erp_payment_id": erp_payment_id,
     }
 
 
@@ -596,6 +728,19 @@ def tolak_transaksi(transaksi_id: str, body: KonfirmasiInput):
     # 3. Update confidence (total_kemunculan bertambah, konfirmasi tidak bertambah -> score turun)
     if trx.get("kategori_node_id"):
         _update_confidence(trx["kategori_node_id"], konfirmasi=False)
+
+    # 3b. Feedback ke NLP model (Pool 2) — retrain SVM dengan label koreksi user
+    if NLP_FEEDBACK_AVAILABLE and body.kode_akun_baru:
+        try:
+            catat_koreksi_tunggal(
+                keterangan=trx.get("keterangan") or "",
+                jenis="CR" if float(trx.get("kredit") or 0) > 0 else "DB",
+                label_baru=body.kode_akun_baru,
+                label_lama=trx.get("kategori_nlp") or "",
+                confidence_lama=float(trx.get("confidence") or 0),
+            )
+        except Exception as e:
+            logger.warning(f"NLP feedback dilewati: {e}")
 
     return {
         "status": "rejected",
