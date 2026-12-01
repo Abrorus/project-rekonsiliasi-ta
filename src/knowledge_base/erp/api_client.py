@@ -1,9 +1,7 @@
 """
 ERP API Client — adapter layer antara KB Engine dan backend ERP.
 
-Mode operasi (otomatis berdasarkan .env):
-  - LIVE: Koneksi ke iDempiere sandbox (ERP_BASE_URL terisi) → query real
-  - MOCK: Fallback data statis untuk testing offline
+Memerlukan ERP_BASE_URL di .env untuk koneksi ke iDempiere.
 """
 
 import os
@@ -47,25 +45,10 @@ except ImportError:
             CHARGE_COA_MAP = {}
             BANK_ACCOUNT_MAP = {}
 
-# Mock invoice data untuk testing offline
-MOCK_INVOICES = [
-    {"invoice_no": "INV-2023-001", "partner_name": "CIOMAS ADISATWA", "partner_type": "VENDOR",
-     "amount": 580075045.0, "due_date": "2023-07-31", "status": "UNPAID", "kode_akun": "2.1.01.01"},
-    {"invoice_no": "INV-2023-002", "partner_name": "AMERTHA JAYA", "partner_type": "CUSTOMER",
-     "amount": 595075045.0, "due_date": "2023-07-30", "status": "UNPAID", "kode_akun": "1.1.04.01"},
-    {"invoice_no": "INV-2023-003", "partner_name": "BAREKA LINTAS INDO", "partner_type": "VENDOR",
-     "amount": 138500000.0, "due_date": "2023-07-28", "status": "UNPAID", "kode_akun": "2.1.01.01"},
-    {"invoice_no": "INV-2023-004", "partner_name": "PANCA BERSAUDARA", "partner_type": "CUSTOMER",
-     "amount": 50000000.0, "due_date": "2023-07-25", "status": "UNPAID", "kode_akun": "1.1.04.01"},
-    {"invoice_no": "INV-2023-005", "partner_name": "SENTOT PRABOWO", "partner_type": "VENDOR",
-     "amount": 15000000.0, "due_date": "2023-07-20", "status": "UNPAID", "kode_akun": "2.1.01.01"},
-]
-
 
 class PerusahaanAPIClient:
     """
-    Adapter ERP: otomatis pakai iDempiere live jika ERP_BASE_URL dikonfigurasi,
-    fallback ke mock data jika tidak.
+    Adapter ERP: koneksi ke iDempiere via ERP_BASE_URL.
     """
 
     def __init__(self):
@@ -79,7 +62,7 @@ class PerusahaanAPIClient:
         if self._live:
             logger.info(f"ERP Client: LIVE mode ({self._idempiere.base_url})")
         else:
-            logger.info("ERP Client: MOCK mode (ERP_BASE_URL tidak dikonfigurasi)")
+            logger.warning("ERP Client: OFFLINE (ERP_BASE_URL tidak dikonfigurasi)")
 
     @property
     def is_live(self) -> bool:
@@ -102,7 +85,7 @@ class PerusahaanAPIClient:
                 charges = self._idempiere.get_charges()
                 return {c.get("Name", ""): c for c in charges}
             except Exception as e:
-                logger.warning(f"Gagal ambil CoA live ({e}), fallback mock")
+                logger.warning(f"Gagal ambil CoA dari ERP ({e})")
         return KATEGORI
 
     # --------------------------------------------------------------------------
@@ -116,7 +99,7 @@ class PerusahaanAPIClient:
                 vendors = [bp for bp in bps if bp.get("IsVendor")]
                 return {"customers": customers, "vendors": vendors}
             except Exception as e:
-                logger.warning(f"Gagal ambil partners live ({e}), fallback mock")
+                logger.warning(f"Gagal ambil partners dari ERP ({e})")
         return {
             "customers": sorted(list(MASTER_CUSTOMERS)),
             "vendors": sorted(list(MASTER_VENDORS)),
@@ -130,8 +113,8 @@ class PerusahaanAPIClient:
             try:
                 return self._idempiere.get_open_invoices(bp_name=bp_name)
             except Exception as e:
-                logger.warning(f"Gagal ambil invoices live ({e}), fallback mock")
-        return MOCK_INVOICES
+                logger.warning(f"Gagal ambil invoices dari ERP ({e})")
+        return []
 
     def match_invoice(
         self,
@@ -139,56 +122,12 @@ class PerusahaanAPIClient:
         nominal: Optional[float] = None,
         nama_rekanan: Optional[str] = None,
     ) -> Optional[Dict[str, Any]]:
-        """
-        Mencocokkan transaksi bank dengan invoice ERP.
-        Live mode → query iDempiere langsung.
-        Mock mode → data statis.
-        """
+        """Mencocokkan transaksi bank dengan invoice ERP."""
         if self._live:
             try:
                 return self._idempiere.match_invoice(keterangan, nominal, nama_rekanan)
             except Exception as e:
-                logger.warning(f"Match invoice live gagal ({e}), fallback mock")
-
-        # Mock matching
-        invoices = MOCK_INVOICES
-        k_upper = str(keterangan).upper()
-
-        nom_float = None
-        if nominal is not None:
-            try:
-                nom_float = float(str(nominal).replace(",", "").replace("Rp", "").strip())
-            except (ValueError, TypeError):
-                nom_float = None
-
-        for inv in invoices:
-            if inv["invoice_no"].upper() in k_upper:
-                return {
-                    "matched": True,
-                    "kriteria": "Nomor Invoice Teridentifikasi",
-                    "invoice_no": inv["invoice_no"],
-                    "partner_name": inv["partner_name"],
-                    "kode_akun": inv["kode_akun"],
-                    "status_rekonsiliasi": "RECONCILED",
-                    "selisih_nominal": abs(nom_float - float(inv["amount"])) if nom_float else 0.0,
-                }
-
-        if nom_float is not None and nama_rekanan:
-            rek_upper = str(nama_rekanan).upper()
-            for inv in invoices:
-                p_name = inv["partner_name"].upper()
-                if p_name in rek_upper or rek_upper in p_name:
-                    if abs(nom_float - float(inv["amount"])) < 1.0:
-                        return {
-                            "matched": True,
-                            "kriteria": "Nama Rekanan & Nominal Tepat",
-                            "invoice_no": inv["invoice_no"],
-                            "partner_name": inv["partner_name"],
-                            "kode_akun": inv["kode_akun"],
-                            "status_rekonsiliasi": "RECONCILED",
-                            "selisih_nominal": 0.0,
-                        }
-
+                logger.warning(f"Match invoice gagal ({e})")
         return None
 
     # --------------------------------------------------------------------------
@@ -217,7 +156,7 @@ erp_client = PerusahaanAPIClient()
 
 if __name__ == "__main__":
     print("=== PENGUJIAN ERP API CLIENT ===")
-    print(f"Mode: {'LIVE' if erp_client.is_live else 'MOCK'}")
+    print(f"Mode: {'LIVE' if erp_client.is_live else 'OFFLINE'}")
 
     print(f"\nCharge Map ({len(CHARGE_MAP)} kategori):")
     for label, cid in sorted(CHARGE_MAP.items()):
@@ -226,14 +165,3 @@ if __name__ == "__main__":
     print(f"\nBank Account Map:")
     for bank, aid in BANK_ACCOUNT_MAP.items():
         print(f"  {bank:10s} -> C_BankAccount_ID {aid}")
-
-    print("\nUji Invoice Matching:")
-    hasil = erp_client.match_invoice(
-        keterangan="TRSF E-BANKING INV-2023-001 CIOMAS ADISATWA",
-        nominal=580075045.0,
-        nama_rekanan="CIOMAS ADISATWA",
-    )
-    if hasil:
-        print(f"  Match: {hasil['invoice_no']} - {hasil['partner_name']} ({hasil['kriteria']})")
-    else:
-        print("  Tidak ditemukan")
