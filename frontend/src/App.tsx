@@ -4,8 +4,52 @@ import { motion, AnimatePresence } from 'motion/react'
 import {
   Upload, FileText, Brain, Database, CheckCircle2, AlertTriangle,
   XCircle, ArrowRight, Loader2, Clock, Zap, AlertCircle,
-  Check, X, Pencil, ThumbsUp, ThumbsDown, Play, User, Search
+  Check, X, Pencil, ThumbsUp, ThumbsDown, Play, User, Search,
+  Building2, Receipt, ArrowLeftRight, Landmark
 } from 'lucide-react'
+
+type PostingMode = 'charge' | 'invoice' | 'bank_transfer'
+
+interface ErpPartner {
+  id: number | null
+  name: string
+  code: string
+  is_customer: boolean
+  is_vendor: boolean
+}
+
+interface ErpInvoice {
+  invoice_id: number
+  invoice_no: string
+  bp_id: number | null
+  bp_name: string
+  is_sotrx: boolean
+  type: 'AR' | 'AP'
+  open_amt: number
+  grand_total: number
+  date_invoiced: string
+  due_date: string
+  kode_akun: string
+}
+
+interface ErpBankAccount {
+  id: number
+  name: string
+  account_no: string
+  label: string
+}
+
+interface ActionSubmitPayload {
+  kode_akun_baru?: string
+  catatan?: string
+  posting_mode?: PostingMode
+  bp_id?: number
+  bp_name?: string
+  invoice_id?: number
+  invoice_no?: string
+  from_bank_id?: number
+  to_bank_id?: number
+}
 
 interface TransactionResult {
   id: string
@@ -30,7 +74,10 @@ interface TransactionResult {
   pool?: string
   nama_pihak?: string
   invoice_no?: string
+  invoice_id?: number
   invoice_status?: string
+  erp_posted?: boolean
+  erp_payment_id?: string | null
 }
 
 interface CoaItem {
@@ -100,7 +147,10 @@ function mapRawToTransaction(r: Record<string, unknown>): TransactionResult {
     pool: r.pool ? String(r.pool) : undefined,
     nama_pihak: r.nama_pihak as string | undefined,
     invoice_no: r.invoice_no as string | undefined,
+    invoice_id: typeof r.invoice_id === 'number' ? r.invoice_id : undefined,
     invoice_status: r.invoice_status as string | undefined,
+    erp_posted: Boolean(r.erp_posted),
+    erp_payment_id: r.erp_payment_id ? String(r.erp_payment_id) : null,
   }
 }
 
@@ -173,12 +223,13 @@ function StepIndicator({ currentStep }: { currentStep: StepKey }) {
   )
 }
 
-// ---- Modal Validasi Suggestion & Pencocokan Manual ERP (Not Found) ----
+// ---- Modal Validasi Suggestion & Pencocokan Manual ERP (3 Pola: CoA/Charge, Rekanan+Invoice, Transfer Bank) ----
 function ActionModal({
   isOpen,
   mode,
   transaction,
   coaList,
+  bankAccounts,
   onClose,
   onSubmit,
 }: {
@@ -186,13 +237,32 @@ function ActionModal({
   mode: 'konfirmasi' | 'tolak'
   transaction: TransactionResult | null
   coaList: CoaItem[]
+  bankAccounts: ErpBankAccount[]
   onClose: () => void
-  onSubmit: (kodeAkunBaru?: string, catatan?: string) => void
+  onSubmit: (payload: ActionSubmitPayload) => Promise<void> | void
 }) {
+  const [postingMode, setPostingMode] = useState<PostingMode>('charge')
   const [kodeAkunBaru, setKodeAkunBaru] = useState('')
   const [searchCoa, setSearchCoa] = useState('')
   const [catatan, setCatatan] = useState('')
   const [loading, setLoading] = useState(false)
+
+  // State untuk Pola 2: Rekanan & Open Invoice
+  const [partnerFilter, setPartnerFilter] = useState<'all' | 'customer' | 'vendor'>('all')
+  const [searchPartner, setSearchPartner] = useState('')
+  const [partners, setPartners] = useState<ErpPartner[]>([])
+  const [loadingPartners, setLoadingPartners] = useState(false)
+  const [erpModeInfo, setErpModeInfo] = useState<string>('')
+  const [selectedPartner, setSelectedPartner] = useState<ErpPartner | null>(null)
+
+  const [invoices, setInvoices] = useState<ErpInvoice[]>([])
+  const [loadingInvoices, setLoadingInvoices] = useState(false)
+  const [selectedInvoice, setSelectedInvoice] = useState<ErpInvoice | null>(null)
+  const [useUnapplied, setUseUnapplied] = useState(false)
+
+  // State untuk Pola 3: Transfer Bank
+  const [fromBankId, setFromBankId] = useState<number>(1000002)
+  const [toBankId, setToBankId] = useState<number>(1000003)
 
   useEffect(() => {
     if (isOpen && transaction) {
@@ -203,13 +273,120 @@ function ActionModal({
       setKodeAkunBaru(mode === 'konfirmasi' ? initialCode : '')
       setSearchCoa('')
       setCatatan('')
+
+      // Deteksi otomatis pola awal yang paling relevan saat mode konfirmasi
+      const katNlp = (transaction.kategori_nlp || '').toUpperCase()
+      let defaultMode: PostingMode = 'charge'
+      if (mode === 'konfirmasi') {
+        if (
+          initialCode === '1.1.02.98' ||
+          initialCode === '1.1.1.99' ||
+          katNlp === 'INTERNAL_TRANSFER' ||
+          katNlp === 'CASH_DEPOSIT'
+        ) {
+          defaultMode = 'bank_transfer'
+        } else if (
+          transaction.invoice_no ||
+          initialCode.startsWith('1.1.04') ||
+          initialCode.startsWith('1.1.05') ||
+          initialCode.startsWith('2.1.01') ||
+          katNlp === 'RECEIVABLE_CUSTOMER' ||
+          katNlp === 'PAYABLE_VENDOR'
+        ) {
+          defaultMode = 'invoice'
+        }
+      }
+      setPostingMode(defaultMode)
+
+      // Reset state partner & invoice
+      setPartnerFilter(transaction.jenis === 'CR' ? 'customer' : 'vendor')
+      setSearchPartner(transaction.nama_pihak || '')
+      setSelectedPartner(null)
+      setInvoices([])
+      setSelectedInvoice(null)
+      setUseUnapplied(false)
+
+      // Default rekening transfer
+      const bca = bankAccounts.find(b => b.name.toUpperCase().includes('BCA'))?.id ?? bankAccounts[0]?.id ?? 1000002
+      const mandiri = bankAccounts.find(b => b.name.toUpperCase().includes('MANDIRI'))?.id ?? bankAccounts[1]?.id ?? 1000003
+      const kas = bankAccounts.find(b => b.name.toUpperCase().includes('KAS'))?.id ?? 1000001
+      if (katNlp === 'CASH_DEPOSIT') {
+        setFromBankId(kas)
+        setToBankId(bca)
+      } else {
+        setFromBankId(bca)
+        setToBankId(mandiri !== bca ? mandiri : kas)
+      }
     }
-  }, [isOpen, transaction, mode])
+  }, [isOpen, transaction, mode, bankAccounts])
+
+  // Ambil daftar Business Partner saat tab 'invoice' aktif
+  useEffect(() => {
+    if (!isOpen || mode !== 'konfirmasi' || postingMode !== 'invoice') return
+    let active = true
+    setLoadingPartners(true)
+    const params = new URLSearchParams()
+    if (partnerFilter !== 'all') params.set('partner_type', partnerFilter)
+
+    fetch(`${API_BASE}/erp/partners?${params.toString()}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!active || !data) return
+        setPartners(Array.isArray(data.partners) ? data.partners : [])
+        setErpModeInfo(data.erp_mode || '')
+      })
+      .catch(() => {
+        if (active) setPartners([])
+      })
+      .finally(() => {
+        if (active) setLoadingPartners(false)
+      })
+
+    return () => { active = false }
+  }, [isOpen, mode, postingMode, partnerFilter])
+
+  // Ambil Open Invoice dari ERP saat rekanan dipilih
+  useEffect(() => {
+    if (!isOpen || mode !== 'konfirmasi' || postingMode !== 'invoice' || !selectedPartner) {
+      setInvoices([])
+      return
+    }
+    let active = true
+    setLoadingInvoices(true)
+    setSelectedInvoice(null)
+    setUseUnapplied(false)
+
+    const params = new URLSearchParams()
+    params.set('bp_name', selectedPartner.name)
+    if (selectedPartner.id != null) params.set('bp_id', String(selectedPartner.id))
+
+    fetch(`${API_BASE}/erp/invoices?${params.toString()}`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (!active || !data) return
+        const list: ErpInvoice[] = Array.isArray(data.invoices) ? data.invoices : []
+        setInvoices(list)
+        // Auto-select jika ada invoice yang nominalnya persis cocok
+        if (transaction) {
+          const exact = list.find(inv => Math.abs(inv.open_amt - transaction.mutasi) < 1)
+          if (exact) setSelectedInvoice(exact)
+        }
+      })
+      .catch(() => {
+        if (active) setInvoices([])
+      })
+      .finally(() => {
+        if (active) setLoadingInvoices(false)
+      })
+
+    return () => { active = false }
+  }, [isOpen, mode, postingMode, selectedPartner, transaction])
 
   if (!isOpen || !transaction) return null
 
   const isNotFound = transaction.status === 'not_found'
   const isKonfirmasi = mode === 'konfirmasi'
+  const isCredit = transaction.jenis === 'CR'
 
   const filteredCoa = coaList.filter(item => {
     if (!searchCoa.trim()) return true
@@ -217,14 +394,62 @@ function ActionModal({
     return item.kode.toLowerCase().includes(q) || item.nama.toLowerCase().includes(q)
   })
 
-  const handleSubmit = async () => {
-    setLoading(true)
-    await onSubmit(kodeAkunBaru || undefined, catatan || undefined)
-    setLoading(false)
+  const filteredPartners = partners.filter(p => {
+    if (!searchPartner.trim()) return true
+    const q = searchPartner.toLowerCase()
+    return p.name.toLowerCase().includes(q) || (p.code || '').toLowerCase().includes(q)
+  })
+
+  // Validasi tombol simpan sesuai mode aktif
+  const requireAccountSelection = isNotFound || !isKonfirmasi
+  let canSubmit = true
+  if (!isKonfirmasi) {
+    canSubmit = Boolean(kodeAkunBaru.trim())
+  } else if (postingMode === 'charge') {
+    canSubmit = !requireAccountSelection || Boolean(kodeAkunBaru.trim())
+  } else if (postingMode === 'invoice') {
+    if (!selectedPartner) {
+      canSubmit = false
+    } else if (selectedInvoice || useUnapplied || invoices.length === 0) {
+      canSubmit = true
+    } else {
+      canSubmit = false
+    }
+  } else if (postingMode === 'bank_transfer') {
+    canSubmit = Boolean(fromBankId && toBankId && fromBankId !== toBankId)
   }
 
-  // Untuk transaksi Not Found atau mode Tolak/Koreksi, user wajib memilih kode akun ERP
-  const requireAccountSelection = isNotFound || !isKonfirmasi
+  const handleSubmit = async () => {
+    setLoading(true)
+    const payload: ActionSubmitPayload = {
+      catatan: catatan || undefined,
+    }
+
+    if (!isKonfirmasi || postingMode === 'charge') {
+      payload.posting_mode = 'charge'
+      payload.kode_akun_baru = kodeAkunBaru || undefined
+    } else if (postingMode === 'invoice') {
+      payload.posting_mode = 'invoice'
+      payload.bp_id = selectedPartner?.id ?? undefined
+      payload.bp_name = selectedPartner?.name
+      if (selectedInvoice) {
+        payload.invoice_id = selectedInvoice.invoice_id
+        payload.invoice_no = selectedInvoice.invoice_no
+        payload.kode_akun_baru = selectedInvoice.kode_akun
+      } else {
+        payload.kode_akun_baru = isCredit ? '1.1.05.01' : '2.1.01.01'
+      }
+    } else if (postingMode === 'bank_transfer') {
+      payload.posting_mode = 'bank_transfer'
+      payload.from_bank_id = fromBankId
+      payload.to_bank_id = toBankId
+      const isKasSource = bankAccounts.find(b => b.id === fromBankId)?.name.toUpperCase().includes('KAS')
+      payload.kode_akun_baru = isKasSource ? '1.1.1.99' : '1.1.02.98'
+    }
+
+    await onSubmit(payload)
+    setLoading(false)
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
@@ -232,7 +457,7 @@ function ActionModal({
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
         exit={{ opacity: 0, scale: 0.95 }}
-        className="bg-white rounded-2xl shadow-2xl w-full max-w-lg overflow-hidden"
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
@@ -257,15 +482,13 @@ function ActionModal({
               {isNotFound
                 ? 'Pencocokan Manual ke Sistem ERP (Not Found)'
                 : isKonfirmasi
-                  ? 'Validasi & Konfirmasi Suggestion KB'
+                  ? 'Validasi & Posting ke Sistem ERP'
                   : 'Koreksi Pemetaan Akun ERP'}
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              {isNotFound
-                ? 'Cari dan pasangkan output transaksi ini dengan akun Chart of Accounts (CoA) ERP perusahaan'
-                : isKonfirmasi
-                  ? 'Setujui kandidat akun hasil Forward Chaining KB atau sesuaikan dengan akun ERP'
-                  : 'Pilih akun ERP yang tepat untuk memperbarui Knowledge Base (Feedback Loop)'}
+              {isKonfirmasi
+                ? 'Pilih pola pencocokan ERP: Akun CoA/Charge, Rekanan & Open Invoice, atau Transfer Antar Rekening'
+                : 'Pilih akun ERP yang tepat untuk memperbarui Knowledge Base & NLP (Feedback Loop)'}
             </p>
           </div>
         </div>
@@ -296,8 +519,8 @@ function ActionModal({
               </div>
             </div>
             <div className="flex justify-between text-xs">
-              <span className="text-gray-500">Nominal ({transaction.jenis === 'CR' ? 'Kredit / Masuk' : 'Debit / Keluar'})</span>
-              <span className={`font-mono font-semibold ${transaction.jenis === 'CR' ? 'text-emerald-600' : 'text-red-600'}`}>
+              <span className="text-gray-500">Nominal ({isCredit ? 'Kredit / Masuk' : 'Debit / Keluar'})</span>
+              <span className={`font-mono font-semibold ${isCredit ? 'text-emerald-600' : 'text-red-600'}`}>
                 Rp {formatCurrency(transaction.mutasi)}
               </span>
             </div>
@@ -305,83 +528,347 @@ function ActionModal({
               <span className="text-gray-500">Hasil Forward Chaining KB</span>
               <span className="font-semibold text-gray-900 text-right">{transaction.nama_akun}</span>
             </div>
-            <div className="flex justify-between text-xs">
-              <span className="text-gray-500">Metode Pelacakan</span>
-              <span className="text-gray-600 text-right">{transaction.metode}</span>
-            </div>
             {transaction.invoice_no && (
               <div className="flex justify-between text-xs pt-1 border-t border-slate-200/70">
-                <span className="text-emerald-600 font-medium">Faktur ERP Terkait</span>
+                <span className="text-emerald-600 font-medium">Faktur ERP Terdeteksi</span>
                 <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
-                  🧾 {transaction.invoice_no} (Lunas)
+                  🧾 {transaction.invoice_no}
                 </span>
               </div>
             )}
           </div>
 
-          {/* Pencarian & Pemilihan Akun CoA Sistem ERP */}
-          <div>
-            <label className="block text-xs font-semibold text-gray-800 mb-1.5">
-              {requireAccountSelection
-                ? 'Pilih / Cari Akun dari Sistem ERP Perusahaan (Wajib)'
-                : 'Akun CoA ERP Terpilih (Dapat diubah jika perlu)'}
-            </label>
-
-            {/* Search box ERP */}
-            <div className="relative mb-2">
-              <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
-              <input
-                type="text"
-                value={searchCoa}
-                onChange={(e) => setSearchCoa(e.target.value)}
-                placeholder="Cari kode atau nama akun di ERP (misal: Listrik, Gaji, Sewa, Payable, 6.2...)"
-                className="w-full pl-9 pr-3 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
-              />
-            </div>
-
-            {/* Daftar Akun ERP */}
-            <div className="border border-gray-200 rounded-xl max-h-40 overflow-y-auto divide-y divide-gray-100 bg-white">
-              {filteredCoa.length > 0 ? (
-                filteredCoa.map((item) => {
-                  const selected = kodeAkunBaru === item.kode
+          {/* Pemilih 3 Pola ERP (khusus mode Konfirmasi / Pencocokan Manual) */}
+          {isKonfirmasi && (
+            <div>
+              <label className="block text-xs font-semibold text-gray-800 mb-2">
+                Pola Pencocokan & Posting ERP
+              </label>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: 'charge' as const, label: 'Akun CoA / Charge', sub: 'Biaya & Pendapatan', icon: Receipt },
+                  { id: 'invoice' as const, label: 'Rekanan & Invoice', sub: isCredit ? 'Customer / AR' : 'Vendor / AP', icon: Building2 },
+                  { id: 'bank_transfer' as const, label: 'Transfer Bank', sub: 'Antar Rekening / Kas', icon: ArrowLeftRight },
+                ].map((tab) => {
+                  const active = postingMode === tab.id
                   return (
                     <button
-                      key={item.kode}
+                      key={tab.id}
                       type="button"
-                      onClick={() => setKodeAkunBaru(item.kode)}
-                      className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors ${
-                        selected
-                          ? 'bg-blue-50 text-blue-800 font-semibold'
-                          : 'hover:bg-gray-50 text-gray-700'
+                      onClick={() => setPostingMode(tab.id)}
+                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                        active
+                          ? 'bg-blue-50 border-blue-500 ring-1 ring-blue-500/30 text-blue-800'
+                          : 'bg-white border-gray-200 text-gray-600 hover:bg-gray-50'
                       }`}
                     >
-                      <div>
-                        <span className="font-mono font-semibold text-blue-700 mr-2">{item.kode}</span>
-                        <span>{item.nama}</span>
+                      <div className="flex items-center gap-1.5 font-semibold text-xs">
+                        <tab.icon size={14} className={active ? 'text-blue-600' : 'text-gray-400'} />
+                        <span className="truncate">{tab.label}</span>
                       </div>
-                      {selected && <Check size={14} className="text-blue-600 shrink-0" />}
+                      <p className="text-[10px] text-gray-400 mt-0.5 truncate">{tab.sub}</p>
                     </button>
                   )
-                })
-              ) : (
-                <div className="p-3 text-center text-xs text-gray-400">
-                  Tidak ada akun ERP yang cocok dengan kata kunci "{searchCoa}"
+                })}
+              </div>
+            </div>
+          )}
+
+          {/* POLA 1: Akun CoA / Charge (atau mode Tolak/Koreksi) */}
+          {(!isKonfirmasi || postingMode === 'charge') && (
+            <div>
+              <label className="block text-xs font-semibold text-gray-800 mb-1.5">
+                {requireAccountSelection
+                  ? 'Pilih / Cari Akun CoA dari Sistem ERP Perusahaan (Wajib)'
+                  : 'Akun CoA ERP Terpilih (Dapat diubah jika perlu)'}
+              </label>
+
+              <div className="relative mb-2">
+                <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <input
+                  type="text"
+                  value={searchCoa}
+                  onChange={(e) => setSearchCoa(e.target.value)}
+                  placeholder="Cari kode atau nama akun di ERP (misal: Listrik, Gaji, Sewa, 7.1...)"
+                  className="w-full pl-9 pr-3 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
+                />
+              </div>
+
+              <div className="border border-gray-200 rounded-xl max-h-40 overflow-y-auto divide-y divide-gray-100 bg-white">
+                {filteredCoa.length > 0 ? (
+                  filteredCoa.map((item) => {
+                    const selected = kodeAkunBaru === item.kode
+                    return (
+                      <button
+                        key={item.kode}
+                        type="button"
+                        onClick={() => setKodeAkunBaru(item.kode)}
+                        className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors ${
+                          selected
+                            ? 'bg-blue-50 text-blue-800 font-semibold'
+                            : 'hover:bg-gray-50 text-gray-700'
+                        }`}
+                      >
+                        <div>
+                          <span className="font-mono font-semibold text-blue-700 mr-2">{item.kode}</span>
+                          <span>{item.nama}</span>
+                        </div>
+                        {selected && <Check size={14} className="text-blue-600 shrink-0" />}
+                      </button>
+                    )
+                  })
+                ) : (
+                  <div className="p-3 text-center text-xs text-gray-400">
+                    Tidak ada akun ERP yang cocok dengan kata kunci "{searchCoa}"
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-2 flex items-center gap-2">
+                <span className="text-xs text-gray-500 shrink-0">Kode Akun ERP:</span>
+                <input
+                  type="text"
+                  value={kodeAkunBaru}
+                  onChange={(e) => setKodeAkunBaru(e.target.value)}
+                  placeholder="Pilih dari daftar di atas atau ketik kode akun (cth: 7.1.05.01)"
+                  className="flex-1 px-3 py-1.5 text-xs font-mono border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400"
+                />
+              </div>
+            </div>
+          )}
+
+          {/* POLA 2: Business Partner (Vendor/Customer) & Open Invoice */}
+          {isKonfirmasi && postingMode === 'invoice' && (
+            <div className="space-y-3">
+              {/* Step 2a: Pilih Business Partner */}
+              <div>
+                <div className="flex items-center justify-between mb-1.5">
+                  <label className="text-xs font-semibold text-gray-800">
+                    1. Pilih Rekanan / Business Partner ERP (Wajib)
+                  </label>
+                  <div className="flex items-center gap-1">
+                    {(['all', 'customer', 'vendor'] as const).map((ft) => (
+                      <button
+                        key={ft}
+                        type="button"
+                        onClick={() => setPartnerFilter(ft)}
+                        className={`px-2 py-0.5 text-[10px] font-semibold rounded-md border transition-colors ${
+                          partnerFilter === ft
+                            ? 'bg-indigo-600 text-white border-indigo-600'
+                            : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50'
+                        }`}
+                      >
+                        {ft === 'all' ? 'Semua' : ft === 'customer' ? 'Customer' : 'Vendor'}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="relative mb-2">
+                  <Search size={15} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                  <input
+                    type="text"
+                    value={searchPartner}
+                    onChange={(e) => setSearchPartner(e.target.value)}
+                    placeholder="Cari nama Vendor / Customer di ERP..."
+                    className="w-full pl-9 pr-3 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-400"
+                  />
+                </div>
+
+                <div className="border border-gray-200 rounded-xl max-h-36 overflow-y-auto divide-y divide-gray-100 bg-white">
+                  {loadingPartners ? (
+                    <div className="p-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+                      <Loader2 size={14} className="animate-spin" />
+                      Memuat daftar Business Partner dari ERP...
+                    </div>
+                  ) : filteredPartners.length > 0 ? (
+                    filteredPartners.map((p, idx) => {
+                      const isSel = selectedPartner?.name === p.name && selectedPartner?.id === p.id
+                      return (
+                        <button
+                          key={`${p.id ?? p.name}-${idx}`}
+                          type="button"
+                          onClick={() => setSelectedPartner(p)}
+                          className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between gap-2 transition-colors ${
+                            isSel ? 'bg-indigo-50 text-indigo-800 font-semibold' : 'hover:bg-gray-50 text-gray-700'
+                          }`}
+                        >
+                          <div className="truncate">
+                            <span>{p.name}</span>
+                            {p.code && <span className="ml-1.5 text-[10px] font-mono text-gray-400">({p.code})</span>}
+                          </div>
+                          <div className="flex items-center gap-1 shrink-0">
+                            {p.is_customer && (
+                              <span className="px-1.5 py-0.5 text-[10px] rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                Customer
+                              </span>
+                            )}
+                            {p.is_vendor && (
+                              <span className="px-1.5 py-0.5 text-[10px] rounded bg-amber-50 text-amber-700 border border-amber-200">
+                                Vendor
+                              </span>
+                            )}
+                            {isSel && <Check size={14} className="text-indigo-600" />}
+                          </div>
+                        </button>
+                      )
+                    })
+                  ) : (
+                    <div className="p-3 text-center text-xs text-gray-400">
+                      Rekanan tidak ditemukan untuk kata kunci "{searchPartner}"
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Step 2b: Pilih Open Invoice milik rekanan */}
+              {selectedPartner && (
+                <div>
+                  <div className="flex items-center justify-between mb-1.5">
+                    <label className="text-xs font-semibold text-gray-800">
+                      2. Pilih Open Invoice ({selectedPartner.name})
+                    </label>
+                    {erpModeInfo && (
+                      <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
+                        erpModeInfo === 'LIVE'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-gray-100 text-gray-500'
+                      }`}>
+                        ERP: {erpModeInfo}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="border border-gray-200 rounded-xl max-h-40 overflow-y-auto divide-y divide-gray-100 bg-white">
+                    {loadingInvoices ? (
+                      <div className="p-4 flex items-center justify-center gap-2 text-xs text-gray-400">
+                        <Loader2 size={14} className="animate-spin" />
+                        Mencari Open Invoice di ERP...
+                      </div>
+                    ) : (
+                      <>
+                        {invoices.map((inv) => {
+                          const isSel = selectedInvoice?.invoice_id === inv.invoice_id && !useUnapplied
+                          const exactNominal = Math.abs(inv.open_amt - transaction.mutasi) < 1
+                          return (
+                            <button
+                              key={inv.invoice_id}
+                              type="button"
+                              onClick={() => { setSelectedInvoice(inv); setUseUnapplied(false) }}
+                              className={`w-full px-3 py-2.5 text-left text-xs flex items-center justify-between gap-2 transition-colors ${
+                                isSel ? 'bg-emerald-50 text-emerald-900 font-semibold' : 'hover:bg-gray-50 text-gray-700'
+                              }`}
+                            >
+                              <div>
+                                <div className="flex items-center gap-1.5">
+                                  <span className="font-mono font-semibold">{inv.invoice_no}</span>
+                                  <span className={`px-1.5 py-0.2 rounded text-[10px] font-bold ${
+                                    inv.type === 'AR' ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'
+                                  }`}>
+                                    {inv.type}
+                                  </span>
+                                  {exactNominal && (
+                                    <span className="px-1.5 py-0.2 rounded text-[10px] font-semibold bg-blue-100 text-blue-700">
+                                      Nominal Cocok!
+                                    </span>
+                                  )}
+                                </div>
+                                <div className="text-[10px] text-gray-400 mt-0.5">
+                                  {inv.date_invoiced ? `Tgl: ${inv.date_invoiced}` : ''}
+                                  {inv.due_date ? ` • Jatuh Tempo: ${inv.due_date}` : ''}
+                                </div>
+                              </div>
+                              <div className="text-right shrink-0 flex items-center gap-2">
+                                <span className="font-mono font-semibold text-gray-900">
+                                  Rp {formatCurrency(inv.open_amt)}
+                                </span>
+                                {isSel && <Check size={14} className="text-emerald-600" />}
+                              </div>
+                            </button>
+                          )
+                        })}
+
+                        {isCredit && (
+                          <button
+                            type="button"
+                            onClick={() => { setSelectedInvoice(null); setUseUnapplied(true) }}
+                            className={`w-full px-3 py-2 text-left text-xs flex items-center justify-between transition-colors ${
+                              useUnapplied ? 'bg-indigo-50 text-indigo-800 font-semibold' : 'hover:bg-gray-50 text-gray-600'
+                            }`}
+                          >
+                            <div>
+                              <span>Tanpa Invoice (Customer Unapplied Receipt)</span>
+                              <span className="block text-[10px] text-gray-400">
+                                Akun CoA 1.1.05.01 — dialokasikan ke invoice belakangan di ERP
+                              </span>
+                            </div>
+                            {useUnapplied && <Check size={14} className="text-indigo-600 shrink-0" />}
+                          </button>
+                        )}
+
+                        {invoices.length === 0 && (
+                          <div className="p-3 text-center text-xs text-gray-500 bg-slate-50/70">
+                            Tidak ada Open Invoice ditemukan untuk <strong>{selectedPartner.name}</strong>
+                            {erpModeInfo !== 'LIVE' ? ' (ERP offline).' : '.'}{' '}
+                            Anda tetap dapat menyimpan pencocokan rekanan ini ke akun{' '}
+                            <span className="font-mono font-semibold">{isCredit ? '1.1.05.01' : '2.1.01.01'}</span>.
+                          </div>
+                        )}
+                      </>
+                    )}
+                  </div>
                 </div>
               )}
             </div>
+          )}
 
-            {/* Input manual / kode terpilih */}
-            <div className="mt-2 flex items-center gap-2">
-              <span className="text-xs text-gray-500 shrink-0">Kode Akun ERP:</span>
-              <input
-                type="text"
-                value={kodeAkunBaru}
-                onChange={(e) => setKodeAkunBaru(e.target.value)}
-                placeholder="Pilih dari daftar di atas atau ketik kode akun (cth: 6.2.05.01)"
-                className="flex-1 px-3 py-1.5 text-xs font-mono border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400"
-              />
+          {/* POLA 3: Transfer Antar Rekening / Bank Transfer */}
+          {isKonfirmasi && postingMode === 'bank_transfer' && (
+            <div className="space-y-3 bg-blue-50/40 border border-blue-100 rounded-xl p-4">
+              <div className="flex items-center gap-2 text-xs font-semibold text-blue-900">
+                <Landmark size={15} className="text-blue-600" />
+                <span>Detail Transfer Antar Rekening / Setor Tunai</span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-[11px] font-semibold text-gray-700 mb-1">Rekening Asal</label>
+                  <select
+                    value={fromBankId}
+                    onChange={(e) => setFromBankId(Number(e.target.value))}
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400"
+                  >
+                    {bankAccounts.map((b) => (
+                      <option key={b.id} value={b.id}>{b.label}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-[11px] font-semibold text-gray-700 mb-1">Rekening Tujuan</label>
+                  <select
+                    value={toBankId}
+                    onChange={(e) => setToBankId(Number(e.target.value))}
+                    className="w-full px-3 py-2 text-xs bg-white border border-gray-200 rounded-lg focus:outline-none focus:border-blue-400"
+                  >
+                    {bankAccounts.map((b) => (
+                      <option key={b.id} value={b.id}>{b.label}</option>
+                    ))}
+                  </select>
+                </div>
+              </div>
+
+              {fromBankId === toBankId && (
+                <p className="text-[11px] text-red-600 font-medium">
+                  Rekening asal dan rekening tujuan tidak boleh sama.
+                </p>
+              )}
+
+              <p className="text-[11px] text-gray-500">
+                Akan dipetakan ke akun <span className="font-mono font-semibold text-gray-700">1.1.02.98 - Cross Account Bank</span> dan dipost via proses Bank Transfer di ERP iDempiere.
+              </p>
             </div>
-          </div>
+          )}
 
           <div>
             <label className="block text-xs font-medium text-gray-700 mb-1.5">Catatan Audit / Referensi Rekening Koran (opsional)</label>
@@ -405,7 +892,7 @@ function ActionModal({
           </button>
           <button
             onClick={handleSubmit}
-            disabled={loading || (requireAccountSelection && !kodeAkunBaru.trim())}
+            disabled={loading || !canSubmit}
             className={`px-5 py-2 text-xs font-semibold text-white rounded-lg transition-all flex items-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed ${
               isNotFound
                 ? 'bg-indigo-600 hover:bg-indigo-700'
@@ -415,11 +902,15 @@ function ActionModal({
             }`}
           >
             {loading && <Loader2 size={14} className="animate-spin" />}
-            {isNotFound
-              ? 'Simpan Pencocokan ke ERP'
-              : isKonfirmasi
-                ? 'Validasi & Konfirmasi'
-                : 'Simpan Koreksi'}
+            {!isKonfirmasi
+              ? 'Simpan Koreksi'
+              : postingMode === 'invoice'
+                ? 'Simpan & Lunasi di ERP'
+                : postingMode === 'bank_transfer'
+                  ? 'Simpan & Post Transfer Bank'
+                  : isNotFound
+                    ? 'Simpan Pencocokan ke ERP'
+                    : 'Validasi & Konfirmasi'}
           </button>
         </div>
       </motion.div>
@@ -857,6 +1348,8 @@ function ResultPage({
   results,
   fileName,
   liveStats,
+  actionNotice,
+  onClearNotice,
   onConfirm,
   onReject,
   onRefreshStats,
@@ -865,6 +1358,8 @@ function ResultPage({
   results: TransactionResult[]
   fileName: string
   liveStats: Stats | null
+  actionNotice: { type: 'success' | 'info'; message: string } | null
+  onClearNotice: () => void
   onConfirm: (trx: TransactionResult) => void
   onReject: (trx: TransactionResult) => void
   onRefreshStats: () => void
@@ -930,6 +1425,27 @@ function ResultPage({
           ← Lihat Tabel Ekstraksi & Skor NLP
         </button>
       </div>
+
+      {/* Notifikasi hasil konfirmasi / posting ERP */}
+      {actionNotice && (
+        <motion.div
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          className={`mb-5 px-4 py-3 rounded-xl border flex items-center justify-between gap-3 text-xs ${
+            actionNotice.type === 'success'
+              ? 'bg-emerald-50 border-emerald-200 text-emerald-800'
+              : 'bg-blue-50 border-blue-200 text-blue-800'
+          }`}
+        >
+          <div className="flex items-center gap-2 font-medium">
+            {actionNotice.type === 'success' ? <CheckCircle2 size={16} className="text-emerald-600 shrink-0" /> : <AlertCircle size={16} className="text-blue-600 shrink-0" />}
+            <span>{actionNotice.message}</span>
+          </div>
+          <button onClick={onClearNotice} className="p-1 hover:bg-black/5 rounded-md">
+            <X size={14} />
+          </button>
+        </motion.div>
+      )}
 
       {/* 3 Main Status Cards + 2 Feedback Cards */}
       <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 mb-6">
@@ -1137,9 +1653,16 @@ function ResultPage({
                         </div>
                       )
                     ) : (
-                      <span className="text-xs font-medium text-gray-400">
-                        {row.status === 'confirmed' ? 'Tervalidasi' : 'Dikoreksi'}
-                      </span>
+                      <div className="flex flex-col items-center gap-0.5">
+                        <span className="text-xs font-medium text-gray-500">
+                          {row.status === 'confirmed' ? 'Tervalidasi' : 'Dikoreksi'}
+                        </span>
+                        {row.erp_payment_id && (
+                          <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
+                            ERP #{row.erp_payment_id}
+                          </span>
+                        )}
+                      </div>
                     )}
                   </td>
                 </motion.tr>
@@ -1161,9 +1684,15 @@ function App() {
   const [fileName, setFileName] = useState('')
   const [results, setResults] = useState<TransactionResult[]>([])
   const [coaList, setCoaList] = useState<CoaItem[]>([])
+  const [bankAccounts, setBankAccounts] = useState<ErpBankAccount[]>([
+    { id: 1000002, name: 'BCA', account_no: 'BCA', label: 'BCA' },
+    { id: 1000003, name: 'MANDIRI', account_no: 'MANDIRI', label: 'MANDIRI' },
+    { id: 1000001, name: 'KAS', account_no: 'KAS', label: 'KAS' },
+  ])
   const [hasEditedKeterangan, setHasEditedKeterangan] = useState(false)
   const [isReprocessing, setIsReprocessing] = useState(false)
   const [errorMsg, setErrorMsg] = useState<string | null>(null)
+  const [actionNotice, setActionNotice] = useState<{ type: 'success' | 'info'; message: string } | null>(null)
   const [liveStats, setLiveStats] = useState<Stats | null>(null)
 
   // Modal state
@@ -1178,12 +1707,21 @@ function App() {
     'upload'
 
   useEffect(() => {
-    // Muat daftar CoA ERP saat aplikasi dibuka agar siap dipakai untuk pencocokan manual
+    // Muat daftar CoA ERP & Bank Accounts saat aplikasi dibuka agar siap dipakai untuk pencocokan manual
     fetch(`${API_BASE}/coa`)
       .then(r => r.ok ? r.json() : null)
       .then(data => {
         if (data && Array.isArray(data.coa)) {
           setCoaList(data.coa)
+        }
+      })
+      .catch(() => {})
+
+    fetch(`${API_BASE}/erp/bank-accounts`)
+      .then(r => r.ok ? r.json() : null)
+      .then(data => {
+        if (data && Array.isArray(data.bank_accounts) && data.bank_accounts.length > 0) {
+          setBankAccounts(data.bank_accounts)
         }
       })
       .catch(() => {})
@@ -1324,7 +1862,7 @@ function App() {
     setModalOpen(true)
   }
 
-  const handleAction = async (kodeAkunBaru?: string, catatan?: string) => {
+  const handleAction = async (payload: ActionSubmitPayload) => {
     if (!modalTransaction) return
 
     const endpoint = modalMode === 'konfirmasi' ? 'konfirmasi' : 'tolak'
@@ -1333,8 +1871,7 @@ function App() {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          kode_akun_baru: kodeAkunBaru,
-          catatan,
+          ...payload,
           dikonfirmasi_oleh: 'user',
         }),
       })
@@ -1346,12 +1883,39 @@ function App() {
             return {
               ...r,
               status: data.status as TransactionResult['status'],
-              kode_akun: data.kode_akun || kodeAkunBaru || r.kode_akun,
+              kode_akun: data.kode_akun || payload.kode_akun_baru || r.kode_akun,
               nama_akun: data.nama_akun || r.nama_akun,
+              nama_pihak: data.nama_pihak || payload.bp_name || r.nama_pihak,
+              invoice_no: data.invoice_no || payload.invoice_no || r.invoice_no,
+              erp_posted: Boolean(data.erp_posted),
+              erp_payment_id: data.erp_payment_id || r.erp_payment_id,
             }
           }
           return r
         }))
+        if (endpoint === 'konfirmasi') {
+          if (data.erp_posted && data.erp_payment_id) {
+            setActionNotice({
+              type: 'success',
+              message: `Transaksi dikonfirmasi (${data.kode_akun}) & berhasil diposting ke ERP iDempiere (Payment ID #${data.erp_payment_id}).`,
+            })
+          } else if (data.erp_error) {
+            setActionNotice({
+              type: 'info',
+              message: `Tersimpan di database (${data.kode_akun}), namun posting ERP dilewati: ${data.erp_error}`,
+            })
+          } else {
+            setActionNotice({
+              type: 'success',
+              message: `Pencocokan manual tersimpan (${data.kode_akun}${data.invoice_no ? ` • Faktur ${data.invoice_no}` : ''}).`,
+            })
+          }
+        } else {
+          setActionNotice({
+            type: 'info',
+            message: `Koreksi akun (${data.kode_akun}) dicatat ke Feedback Loop KB & NLP.`,
+          })
+        }
         fetchStats()
       }
     } catch (err) {
@@ -1365,6 +1929,7 @@ function App() {
     setFileName('')
     setResults([])
     setErrorMsg(null)
+    setActionNotice(null)
     setLiveStats(null)
     setHasEditedKeterangan(false)
     navigate('/')
@@ -1430,6 +1995,8 @@ function App() {
                 results={results}
                 fileName={fileName}
                 liveStats={liveStats}
+                actionNotice={actionNotice}
+                onClearNotice={() => setActionNotice(null)}
                 onConfirm={(trx) => openModal('konfirmasi', trx)}
                 onReject={(trx) => openModal('tolak', trx)}
                 onRefreshStats={fetchStats}
@@ -1448,6 +2015,7 @@ function App() {
             mode={modalMode}
             transaction={modalTransaction}
             coaList={coaList}
+            bankAccounts={bankAccounts}
             onClose={() => setModalOpen(false)}
             onSubmit={handleAction}
           />

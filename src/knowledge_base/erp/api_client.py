@@ -116,6 +116,19 @@ class PerusahaanAPIClient:
                 logger.warning(f"Gagal ambil invoices dari ERP ({e})")
         return []
 
+    def get_bank_accounts(self) -> List[Dict]:
+        if self._live:
+            try:
+                records = self._idempiere.get_bank_accounts()
+                if records:
+                    return records
+            except Exception as e:
+                logger.warning(f"Gagal ambil bank accounts dari ERP ({e})")
+        return [
+            {"id": bid, "Name": name, "AccountNo": name, "key": name}
+            for name, bid in BANK_ACCOUNT_MAP.items()
+        ]
+
     def match_invoice(
         self,
         keterangan: str,

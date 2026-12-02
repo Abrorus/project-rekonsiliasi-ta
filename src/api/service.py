@@ -229,6 +229,7 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
                     "saldo": saldo_raw,
                     "nama_pihak": kb_result.get("nama_pihak"),
                     "invoice_no": kb_result.get("invoice_no"),
+                    "invoice_id": kb_result.get("invoice_id"),
                     "invoice_status": kb_result.get("invoice_status"),
                 },
             }
@@ -259,6 +260,7 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
             "metode": kb_result.get("metode") or "-",
             "nama_pihak": kb_result.get("nama_pihak"),
             "invoice_no": kb_result.get("invoice_no"),
+            "invoice_id": kb_result.get("invoice_id"),
             "invoice_status": kb_result.get("invoice_status"),
             "conf": conf_val,
             "confidence_tinggi": conf_tinggi,

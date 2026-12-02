@@ -362,6 +362,7 @@ class KBEngine:
         if rekanan_result:
             if inv_match:
                 rekanan_result["invoice_no"] = inv_match["invoice_no"]
+                rekanan_result["invoice_id"] = inv_match.get("invoice_id")
                 rekanan_result["invoice_status"] = "MATCHED"
                 rekanan_result["invoice_amount"] = inv_match.get("amount")
                 rekanan_result["invoice_kriteria"] = inv_match["kriteria"]
@@ -380,6 +381,7 @@ class KBEngine:
                 "kategori_prediksi": f"{kode_akun} - {nama_akun}",
                 "nama_pihak": inv_match.get("partner_name"),
                 "invoice_no": inv_match["invoice_no"],
+                "invoice_id": inv_match.get("invoice_id"),
                 "invoice_status": "MATCHED",
                 "invoice_kriteria": inv_match["kriteria"],
                 "status": "KB_TEREALISASI",
