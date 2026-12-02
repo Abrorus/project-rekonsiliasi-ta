@@ -43,6 +43,7 @@ from api.service import (
     get_tree_nodes,
     get_statistik,
     get_nlp_model,
+    reload_nlp_model,
     get_daftar_coa,
 )
 from knowledge_base.coa import coa_nama
@@ -109,9 +110,9 @@ app.add_middleware(
 
 @app.on_event("startup")
 def startup_event():
-    """Inisialisasi & pre-warm modul NLP saat server mulai."""
+    """Inisialisasi & pre-warm modul NLP (termasuk sinkronisasi koreksi dari Supabase nlp_feedback)."""
     try:
-        model, _, vec = get_nlp_model()
+        model, _, _ = reload_nlp_model(retrain_from_supabase=True)
         if model:
             logger.info("Model NLP SVM & Vectorizer berhasil dimuat.")
     except Exception as e:
@@ -793,7 +794,7 @@ def _post_payment_to_erp(
     )
 
     posting_mode = (body.posting_mode if body and body.posting_mode else None) or ""
-    erp_target = trx.get("erp_target") or {}
+    erp_target = trx.get("erp_target") or meta.get("erp_target") or {}
     invoice_id = (body.invoice_id if body and body.invoice_id else None) or trx.get("invoice_id") or meta.get("invoice_id")
     bp_id = (body.bp_id if body and body.bp_id else None) or erp_target.get("default_bpartner_id") or BP_SW_INTERNAL
     pola = erp_target.get("pola_posting") or ""
@@ -977,7 +978,7 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
     if trx.get("kategori_node_id"):
         _update_confidence(trx["kategori_node_id"], konfirmasi=True)
 
-    # 3b. Feedback ke NLP model (Pool 2) — retrain SVM saat user koreksi/menetapkan kode akun baru
+    # 3b. Feedback ke NLP model (Pool 2) — simpan ke Supabase nlp_feedback, retrain SVM, lalu reload ke memori
     if NLP_FEEDBACK_AVAILABLE and kode_akun_final and kode_akun_final != trx.get("kode_akun_erp"):
         try:
             catat_koreksi_tunggal(
@@ -987,6 +988,7 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
                 label_lama=meta.get("kategori_nlp") or trx.get("kategori_nlp") or "",
                 confidence_lama=float(trx.get("nlp_confidence") or trx.get("confidence") or 0),
             )
+            reload_nlp_model()
         except Exception as e:
             logger.warning(f"NLP feedback dilewati: {e}")
 
@@ -1072,16 +1074,18 @@ def tolak_transaksi(transaksi_id: str, body: KonfirmasiInput):
     if trx.get("kategori_node_id"):
         _update_confidence(trx["kategori_node_id"], konfirmasi=False)
 
-    # 3b. Feedback ke NLP model (Pool 2) — retrain SVM dengan label koreksi user
+    # 3b. Feedback ke NLP model (Pool 2) — simpan ke Supabase nlp_feedback, retrain SVM, lalu reload ke memori
     if NLP_FEEDBACK_AVAILABLE and body.kode_akun_baru:
         try:
+            meta = trx.get("metadata") if isinstance(trx.get("metadata"), dict) else {}
             catat_koreksi_tunggal(
                 keterangan=trx.get("keterangan") or "",
-                jenis="CR" if float(trx.get("kredit") or 0) > 0 else "DB",
+                jenis=str(trx.get("jenis") or ("CR" if float(trx.get("kredit") or 0) > 0 else "DB")).upper(),
                 label_baru=body.kode_akun_baru,
-                label_lama=trx.get("kategori_nlp") or "",
-                confidence_lama=float(trx.get("confidence") or 0),
+                label_lama=meta.get("kategori_nlp") or trx.get("kategori_nlp") or "",
+                confidence_lama=float(trx.get("nlp_confidence") or trx.get("confidence") or 0),
             )
+            reload_nlp_model()
         except Exception as e:
             logger.warning(f"NLP feedback dilewati: {e}")
 
