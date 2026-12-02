@@ -5,7 +5,7 @@ import {
   Upload, FileText, Brain, Database, CheckCircle2, AlertTriangle,
   XCircle, ArrowRight, Loader2, Clock, Zap, AlertCircle,
   Check, X, Pencil, ThumbsUp, ThumbsDown, Play, User, Search,
-  Building2, Receipt, ArrowLeftRight, Landmark
+  Building2, Receipt, ArrowLeftRight, Landmark, RotateCcw
 } from 'lucide-react'
 
 type PostingMode = 'charge' | 'invoice' | 'bank_transfer'
@@ -192,8 +192,8 @@ type StepKey = 'upload' | 'processing' | 'preview_nlp' | 'result'
 function StepIndicator({ currentStep }: { currentStep: StepKey }) {
   const steps = [
     { key: 'upload' as const, label: '1. Upload PDF', icon: Upload },
-    { key: 'preview_nlp' as const, label: '2. Ekstraksi Tabel & Skor NLP', icon: Brain },
-    { key: 'result' as const, label: '3. Forward Chaining ERP (3 Status)', icon: Database },
+    { key: 'preview_nlp' as const, label: '2. Ekstraksi & NLP', icon: Brain },
+    { key: 'result' as const, label: '3. Rekonsiliasi ERP', icon: Database },
   ]
   const currentIdx =
     currentStep === 'upload' ? 0 :
@@ -201,21 +201,21 @@ function StepIndicator({ currentStep }: { currentStep: StepKey }) {
     2
 
   return (
-    <div className="flex items-center justify-center gap-2 py-3">
+    <div className="flex items-center justify-center gap-2 py-1 shrink-0">
       {steps.map((s, i) => (
-        <div key={s.key} className="flex items-center gap-2">
-          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-300 ${
+        <div key={s.key} className="flex items-center gap-2 shrink-0">
+          <div className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-300 ${
             i === currentIdx
               ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
               : i < currentIdx
                 ? 'bg-blue-100 text-blue-700'
                 : 'bg-gray-100 text-gray-400'
           }`}>
-            <s.icon size={14} />
+            <s.icon size={14} className="shrink-0" />
             <span className="hidden md:inline">{s.label}</span>
           </div>
           {i < steps.length - 1 && (
-            <ArrowRight size={14} className={i < currentIdx ? 'text-blue-400' : 'text-gray-300'} />
+            <ArrowRight size={14} className={`shrink-0 ${i < currentIdx ? 'text-blue-400' : 'text-gray-300'}`} />
           )}
         </div>
       ))}
@@ -973,6 +973,111 @@ function ActionModal({
 }
 
 
+// ---- Modal Konfirmasi Revisi (Void ERP & Buka Kembali Status) ----
+function ReviseModal({
+  transaction,
+  onClose,
+  onConfirmRevise,
+}: {
+  transaction: TransactionResult | null
+  onClose: () => void
+  onConfirmRevise: (catatan?: string) => Promise<void> | void
+}) {
+  const [catatan, setCatatan] = useState('')
+  const [loading, setLoading] = useState(false)
+
+  if (!transaction) return null
+
+  const handleSubmit = async () => {
+    setLoading(true)
+    await onConfirmRevise(catatan.trim() || undefined)
+    setLoading(false)
+    setCatatan('')
+  }
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4" onClick={onClose}>
+      <motion.div
+        initial={{ opacity: 0, scale: 0.95 }}
+        animate={{ opacity: 1, scale: 1 }}
+        exit={{ opacity: 0, scale: 0.95 }}
+        className="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="px-6 py-4 bg-rose-50 border-b border-rose-100 flex items-center gap-3">
+          <div className="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+            <RotateCcw size={20} />
+          </div>
+          <div>
+            <h3 className="font-semibold text-gray-900">Revisi Transaksi</h3>
+            <p className="text-xs text-gray-500 mt-0.5">
+              Batalkan status final transaksi agar dapat dipilih & diposting ulang
+            </p>
+          </div>
+        </div>
+
+        <div className="px-6 py-5 space-y-4">
+          <div className="bg-slate-50 rounded-xl p-3.5 space-y-1.5 border border-slate-200/70 text-xs">
+            <div className="flex justify-between gap-3">
+              <span className="text-gray-500 shrink-0">Keterangan</span>
+              <span className="font-mono font-medium text-gray-900 text-right">{transaction.keterangan}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-gray-500 shrink-0">Akun Saat Ini</span>
+              <span className="font-mono font-semibold text-gray-800 text-right">{transaction.kode_akun}</span>
+            </div>
+            <div className="flex justify-between gap-3">
+              <span className="text-gray-500 shrink-0">Nominal</span>
+              <span className="font-mono font-semibold text-gray-900">Rp {formatCurrency(transaction.mutasi)}</span>
+            </div>
+          </div>
+
+          {transaction.erp_payment_id && (
+            <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 flex items-start gap-2">
+              <AlertTriangle size={16} className="text-amber-600 shrink-0 mt-0.5" />
+              <div>
+                <p className="font-semibold">Void Otomatis di ERP iDempiere</p>
+                <p className="text-[11px] text-amber-800 mt-0.5">
+                  Payment <span className="font-mono font-semibold">ERP #{transaction.erp_payment_id}</span> akan dibatalkan (<em>Void</em>) secara resmi di ERP agar tidak terjadi duplikasi jurnal saat diposting ulang.
+                </p>
+              </div>
+            </div>
+          )}
+
+          <div>
+            <label className="block text-xs font-medium text-gray-700 mb-1.5">Alasan Revisi (opsional, dicatat ke audit log)</label>
+            <textarea
+              value={catatan}
+              onChange={(e) => setCatatan(e.target.value)}
+              placeholder="Misal: Salah pilih akun biaya / perlu ganti nomor invoice..."
+              rows={2}
+              className="w-full px-3 py-2 text-xs border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-400 resize-none"
+            />
+          </div>
+        </div>
+
+        <div className="px-6 py-4 bg-gray-50 border-t border-gray-100 flex items-center justify-end gap-3">
+          <button
+            onClick={onClose}
+            className="px-4 py-2 text-xs font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-200/60 rounded-lg transition-all cursor-pointer"
+          >
+            Batal
+          </button>
+          <button
+            onClick={handleSubmit}
+            disabled={loading}
+            className="px-5 py-2 text-xs font-semibold text-white bg-rose-600 hover:bg-rose-700 rounded-lg transition-all flex items-center gap-2 disabled:opacity-50 cursor-pointer"
+          >
+            {loading && <Loader2 size={14} className="animate-spin" />}
+            <span>{transaction.erp_payment_id ? 'Void ERP & Buka Revisi' : 'Buka Kembali untuk Revisi'}</span>
+          </button>
+        </div>
+      </motion.div>
+    </div>
+  )
+}
+
+
 // ---- Page 1: Upload PDF ----
 
 function UploadPage({
@@ -1018,7 +1123,7 @@ function UploadPage({
       <div className="text-center mb-8">
         <h2 className="text-2xl font-bold text-gray-900 mb-2">Upload PDF Rekening Koran</h2>
         <p className="text-gray-500 text-sm">
-          Ekstraksi tabel standar (Tanggal, Keterangan, Debit, Kredit, Saldo), kalkulasi Confidence Score NLP (0,72), dan pencocokan Forward Chaining ke ERP
+          Unggah rekening koran PDF untuk mengekstrak mutasi, mengklasifikasikan kategori akun, dan mencocokkannya ke sistem ERP
         </p>
       </div>
 
@@ -1060,7 +1165,7 @@ function UploadPage({
                   <FileText size={28} className="text-emerald-600" />
                 </div>
                 <p className="text-sm font-semibold text-emerald-700">{fileName}</p>
-                <p className="text-xs text-emerald-500 mt-1">File siap diekstraksi oleh Modul Tabel & NLP</p>
+                <p className="text-xs text-emerald-500 mt-1">File siap diproses</p>
               </motion.div>
             ) : (
               <>
@@ -1086,7 +1191,7 @@ function UploadPage({
             className="w-full py-3.5 bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-sm font-semibold rounded-xl hover:shadow-lg hover:shadow-blue-200/50 disabled:from-gray-200 disabled:to-gray-300 disabled:text-gray-400 disabled:shadow-none disabled:cursor-not-allowed transition-all duration-300 flex items-center justify-center gap-2"
           >
             <FileText size={18} />
-            Ekstrak Tabel & Hitung Skor NLP
+            Ekstrak & Analisis Rekening Koran
           </motion.button>
 
           <div className="relative flex items-center gap-3">
@@ -1110,9 +1215,9 @@ function UploadPage({
       {/* Pipeline Info */}
       <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
         {[
-          { num: 1, icon: FileText, title: '1. Table Recognition (Arya)', desc: 'Ekstraksi kolom standar: Tanggal, Keterangan, Debit, Kredit, Saldo', color: 'blue' },
-          { num: 2, icon: Brain, title: '2. Modul NLP (Abror)', desc: 'Normalisasi kamus CoA & evaluasi ambang Confidence Score 0,72', color: 'purple' },
-          { num: 3, icon: Database, title: '3. Forward Chaining KB (Mario)', desc: 'Pencocokan ke sistem ERP menghasilkan Auto Match, Suggestion, & Not Found', color: 'emerald' },
+          { num: 1, icon: FileText, title: '1. Ekstraksi Tabel', desc: 'Membaca mutasi dari PDF rekening koran (Tanggal, Keterangan, Debit, Kredit, Saldo)', color: 'blue' },
+          { num: 2, icon: Brain, title: '2. Klasifikasi NLP', desc: 'Normalisasi keterangan mutasi & prediksi kategori akun dengan ambang batas 0,72', color: 'purple' },
+          { num: 3, icon: Database, title: '3. Rekonsiliasi ERP', desc: 'Pencocokan otomatis ke akun, rekanan, dan faktur ERP (Auto Match, Suggestion, Not Found)', color: 'emerald' },
         ].map((item, i) => (
           <motion.div
             key={item.num}
@@ -1224,16 +1329,21 @@ function NlpPreviewPage({
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-semibold backdrop-blur-sm">
             <Brain size={14} />
-            Tahap 1 & 2 Selesai: Ekstraksi Tabel (Arya) & Confidence Score NLP (Abror)
+            Ekstraksi & Klasifikasi Selesai
           </div>
           <h2 className="text-xl font-bold pt-1">
             {results.length} Baris Transaksi Berhasil Diekstrak dari {fileName}
           </h2>
-          <p className="text-xs text-blue-100 max-w-2xl">
-            Terdapat <strong>{highConfCount} transaksi</strong> dengan Confidence Score <strong>≥ 0,72</strong> (JSON bersih sesuai kamus) dan{' '}
-            <strong>{lowConfCount} transaksi</strong> dengan skor <strong>&lt; 0,72</strong>. Klik tombol <strong>Lanjutkan</strong> untuk menjalankan{' '}
-            <strong>Forward Chaining (Modul KB Mario)</strong> ke database ERP perusahaan.
-          </p>
+          <div className="text-xs text-blue-100 space-y-0.5 leading-relaxed">
+            <p>
+              Terdapat <strong>{highConfCount} transaksi</strong> dengan tingkat keyakinan tinggi dan{' '}
+              <strong>{lowConfCount} transaksi</strong> yang memerlukan peninjauan lanjutan.
+            </p>
+            <p>
+              Periksa keterangan transaksi di bawah jika perlu diperbaiki, lalu klik{' '}
+              <strong>Lanjutkan</strong> untuk mencocokkan ke sistem ERP.
+            </p>
+          </div>
         </div>
 
         <button
@@ -1296,10 +1406,10 @@ function NlpPreviewPage({
         <div className="px-6 py-4 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold text-gray-900">
-              Tabel Hasil Ekstraksi Rekening Koran & Analisis Confidence Score NLP
+              Hasil Ekstraksi Transaksi & Klasifikasi NLP
             </h3>
             <p className="text-xs text-gray-400">
-              Anda dapat meninjau atau memperbaiki teks deskripsi mengacu pada rekening koran asli sebelum melanjutkan ke Forward Chaining ERP
+              Anda dapat meninjau atau memperbaiki keterangan transaksi sebelum melanjutkan ke tahap pencocokan ERP
             </p>
           </div>
           <span className="text-xs font-medium text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">
@@ -1406,6 +1516,7 @@ function ResultPage({
   onClearNotice,
   onConfirm,
   onReject,
+  onRevise,
   onRefreshStats,
   onBackToPreview,
 }: {
@@ -1416,6 +1527,7 @@ function ResultPage({
   onClearNotice: () => void
   onConfirm: (trx: TransactionResult) => void
   onReject: (trx: TransactionResult) => void
+  onRevise: (trx: TransactionResult) => void
   onRefreshStats: () => void
   onBackToPreview: () => void
 }) {
@@ -1459,7 +1571,7 @@ function ResultPage({
       {/* Header + Stats */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">Dashboard Rekonsiliasi ERP (Forward Chaining KB)</h2>
+          <h2 className="text-2xl font-bold text-gray-900">Dashboard Rekonsiliasi ERP</h2>
           <p className="text-sm text-gray-500 mt-1 flex flex-wrap items-center gap-2">
             <FileText size={14} />
             <span>{fileName}</span>
@@ -1476,7 +1588,7 @@ function ResultPage({
           onClick={onBackToPreview}
           className="self-start sm:self-auto px-3.5 py-2 text-xs font-medium text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-xl transition-colors"
         >
-          ← Lihat Tabel Ekstraksi & Skor NLP
+          ← Lihat Hasil Ekstraksi & NLP
         </button>
       </div>
 
@@ -1707,10 +1819,21 @@ function ResultPage({
                         </div>
                       )
                     ) : (
-                      <div className="flex flex-col items-center gap-0.5">
-                        <span className="text-xs font-medium text-gray-500">
-                          {row.status === 'confirmed' ? 'Tervalidasi' : 'Dikoreksi'}
-                        </span>
+                      <div className="flex flex-col items-center gap-1">
+                        <div className="flex items-center gap-1.5">
+                          <span className="text-[11px] font-medium text-gray-500">
+                            {row.status === 'confirmed' ? 'Tervalidasi' : 'Dikoreksi'}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => onRevise(row)}
+                            title="Revisi / Batalkan (Void ERP jika sudah terposting)"
+                            className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md text-[11px] font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 border border-rose-200/80 transition-colors cursor-pointer"
+                          >
+                            <RotateCcw size={11} />
+                            <span>Revisi</span>
+                          </button>
+                        </div>
                         {row.erp_payment_id && (
                           <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">
                             ERP #{row.erp_payment_id}
@@ -1753,6 +1876,7 @@ function App() {
   const [modalOpen, setModalOpen] = useState(false)
   const [modalMode, setModalMode] = useState<'konfirmasi' | 'tolak'>('konfirmasi')
   const [modalTransaction, setModalTransaction] = useState<TransactionResult | null>(null)
+  const [reviseTransaction, setReviseTransaction] = useState<TransactionResult | null>(null)
 
   const currentStep: StepKey =
     location.pathname === '/proses' ? 'processing' :
@@ -1979,6 +2103,54 @@ function App() {
     setModalOpen(false)
   }
 
+  const handleRevise = async (catatan?: string) => {
+    if (!reviseTransaction) return
+    try {
+      const resp = await fetch(`${API_BASE}/transaksi/${reviseTransaction.id}/revisi`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          catatan,
+          direvisi_oleh: 'user',
+        }),
+      })
+      if (resp.ok) {
+        const data = await resp.json()
+        setResults(prev => prev.map(r => {
+          if (r.id === reviseTransaction.id) {
+            return {
+              ...r,
+              status: mapStatus(String(data.status || 'suggestion')),
+              erp_posted: false,
+              erp_payment_id: null,
+            }
+          }
+          return r
+        }))
+        if (data.voided_payment_id && data.erp_voided) {
+          setActionNotice({
+            type: 'info',
+            message: `Transaksi dibuka kembali untuk revisi & ERP Payment #${data.voided_payment_id} berhasil dibatalkan (Void) di ERP.`,
+          })
+        } else if (data.voided_payment_id && data.erp_void_error) {
+          setActionNotice({
+            type: 'info',
+            message: `Transaksi dibuka kembali untuk revisi di database, namun Void ERP #${data.voided_payment_id} perlu dicek manual: ${data.erp_void_error}`,
+          })
+        } else {
+          setActionNotice({
+            type: 'info',
+            message: 'Transaksi dibuka kembali untuk revisi dan dicatat ke audit log.',
+          })
+        }
+        fetchStats()
+      }
+    } catch (err) {
+      console.error('Gagal revisi:', err)
+    }
+    setReviseTransaction(null)
+  }
+
   const handleReset = () => {
     setFileName('')
     setResults([])
@@ -1999,13 +2171,13 @@ function App() {
               <img src="/logo-sirekon.png" alt="SiRekon" className="h-full w-auto object-contain" />
             </div>
             <div className="hidden sm:block">
-              <h1 className="text-lg font-bold text-gray-900 tracking-tight">SiRekon</h1>
-              <p className="text-[11px] text-gray-400 -mt-0.5">Rekonsiliasi Bank (Table Recognition + NLP + Forward Chaining KB)</p>
+              <h1 className="text-lg font-bold text-gray-900 tracking-tight leading-tight">SiRekon</h1>
+              <p className="text-[11px] text-gray-400 whitespace-nowrap">Sistem Rekonsiliasi Bank</p>
             </div>
           </div>
           <StepIndicator currentStep={currentStep} />
-          <div className="flex items-center gap-3 shrink-0">
-            <div className="hidden sm:flex items-center gap-1.5 px-3 py-1 bg-slate-100 border border-slate-200/80 rounded-full text-xs font-medium text-slate-700">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <div className="hidden lg:flex items-center gap-1.5 px-3 py-1.5 bg-slate-100 border border-slate-200/80 rounded-full text-xs font-medium text-slate-700 whitespace-nowrap">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <User size={13} className="text-slate-500" />
               <span>Staf Keuangan</span>
@@ -2013,7 +2185,7 @@ function App() {
             {(currentStep === 'result' || currentStep === 'preview_nlp') && (
               <button
                 onClick={handleReset}
-                className="px-4 py-2 rounded-lg text-xs font-semibold text-gray-600 hover:text-gray-900 hover:bg-gray-100 transition-all duration-200"
+                className="px-3.5 py-1.5 rounded-lg text-xs font-semibold text-gray-700 bg-white border border-gray-200 hover:text-gray-900 hover:bg-gray-50 hover:border-gray-300 whitespace-nowrap transition-all duration-200 cursor-pointer"
               >
                 Upload PDF Baru
               </button>
@@ -2053,6 +2225,7 @@ function App() {
                 onClearNotice={() => setActionNotice(null)}
                 onConfirm={(trx) => openModal('konfirmasi', trx)}
                 onReject={(trx) => openModal('tolak', trx)}
+                onRevise={(trx) => setReviseTransaction(trx)}
                 onRefreshStats={fetchStats}
                 onBackToPreview={() => navigate('/preview-nlp')}
               />
@@ -2073,6 +2246,13 @@ function App() {
             onClose={() => setModalOpen(false)}
             onSwitchToCorrect={() => setModalMode('tolak')}
             onSubmit={handleAction}
+          />
+        )}
+        {reviseTransaction && (
+          <ReviseModal
+            transaction={reviseTransaction}
+            onClose={() => setReviseTransaction(null)}
+            onConfirmRevise={handleRevise}
           />
         )}
       </AnimatePresence>

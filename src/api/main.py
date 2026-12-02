@@ -163,6 +163,11 @@ class KonfirmasiInput(BaseModel):
     to_bank_id: Optional[int] = None
 
 
+class RevisiInput(BaseModel):
+    catatan: Optional[str] = None
+    direvisi_oleh: Optional[str] = "user"
+
+
 # ---- Endpoints ----
 
 @app.get("/")
@@ -1094,6 +1099,113 @@ def tolak_transaksi(transaksi_id: str, body: KonfirmasiInput):
         "transaksi_id": transaksi_id,
         "kode_akun": kode_akun_final,
         "nama_akun": nama_akun_final,
+    }
+
+
+@app.post("/api/transaksi/{transaksi_id}/revisi")
+def revisi_transaksi(transaksi_id: str, body: RevisiInput):
+    """
+    Membuka kembali transaksi yang sudah dikonfirmasi/dikoreksi agar dapat direvisi:
+    1. Jika transaksi sudah ter-posting ke ERP iDempiere (`erp_payment_id` ada) dan ERP mode LIVE,
+       otomatis memanggil `erp_client.void_payment(payment_id)` (doc-action: VO) agar jurnal lama batal resmi.
+    2. Mengembalikan status transaksi di Supabase ke status awal (`auto_match` / `suggestion` / `manual`),
+       mengosongkan `erp_payment_id`, dan menyimpan riwayat void/revisi ke `metadata`.
+    3. Mencatat jejak audit revisi di `feedback_log`.
+    """
+    sb = get_supabase()
+
+    res = sb.table("transaksi").select("*").eq("id", transaksi_id).execute()
+    if not res.data:
+        raise HTTPException(status_code=404, detail="Transaksi tidak ditemukan")
+
+    trx = res.data[0]
+    meta = dict(trx.get("metadata") or {}) if isinstance(trx.get("metadata"), dict) else {}
+
+    # 1. Void payment di ERP iDempiere jika sebelumnya sudah ter-posting
+    old_erp_id = trx.get("erp_payment_id")
+    erp_voided = False
+    erp_void_error: Optional[str] = None
+
+    if old_erp_id and ERP_POST_AVAILABLE and erp_client.is_live:
+        try:
+            erp_client.void_payment(int(old_erp_id))
+            erp_voided = True
+            logger.info(f"Void ERP payment berhasil: payment_id={old_erp_id}")
+        except Exception as e:
+            erp_void_error = str(e)
+            logger.warning(f"Void ERP payment gagal (payment_id={old_erp_id}): {e}")
+
+    # Simpan riwayat void & revisi di metadata
+    voided_ids = list(meta.get("voided_erp_payment_ids") or [])
+    if old_erp_id:
+        voided_ids.append({
+            "payment_id": str(old_erp_id),
+            "voided_in_erp": erp_voided,
+            "error": erp_void_error,
+        })
+    meta["voided_erp_payment_ids"] = voided_ids
+    meta["revisi_count"] = int(meta.get("revisi_count") or 0) + 1
+    meta["revisi_terakhir_oleh"] = body.direvisi_oleh or "user"
+    if body.catatan:
+        meta["catatan_revisi_terakhir"] = body.catatan
+
+    # Tentukan status awal yang dikembalikan
+    orig_ui = str(meta.get("status_ui") or "").lower()
+    if orig_ui == "auto_match":
+        restored_db = "auto_match"
+        restored_ui = "auto_match"
+    elif orig_ui == "suggestion":
+        restored_db = "suggestion"
+        restored_ui = "suggestion"
+    else:
+        restored_db = "manual"
+        restored_ui = "not_found"
+
+    # 2. Update transaksi di Supabase (kosongkan erp_payment_id agar bisa dipost ulang setelah revisi)
+    update_payload: Dict[str, Any] = {
+        "status": restored_db,
+        "metadata": meta,
+        "dikonfirmasi_pada": None,
+        "dikonfirmasi_oleh": None,
+    }
+    if old_erp_id is not None:
+        update_payload["erp_payment_id"] = None
+
+    try:
+        sb.table("transaksi").update(update_payload).eq("id", transaksi_id).execute()
+    except Exception:
+        # Fallback jika kolom erp_payment_id belum ada di tabel
+        update_payload.pop("erp_payment_id", None)
+        sb.table("transaksi").update(update_payload).eq("id", transaksi_id).execute()
+
+    # 3. Catat audit revisi di feedback_log (gunakan aksi 'tolak' agar sesuai CHECK constraint PostgreSQL)
+    try:
+        catatan_parts = ["REVISI"]
+        if old_erp_id:
+            catatan_parts.append(
+                f"void_erp=#{old_erp_id} ({'OK' if erp_voided else 'skip/err'})"
+            )
+        if body.catatan:
+            catatan_parts.append(body.catatan)
+        sb.table("feedback_log").insert({
+            "client_id": CLIENT_ID,
+            "transaksi_id": transaksi_id,
+            "aksi": "tolak",
+            "kode_akun_lama": trx.get("kode_akun_erp"),
+            "kode_akun_baru": None,
+            "catatan": " | ".join(catatan_parts),
+        }).execute()
+    except Exception as e:
+        logger.warning(f"Catat feedback log revisi dilewati: {e}")
+
+    return {
+        "status": restored_ui,
+        "status_db": restored_db,
+        "transaksi_id": transaksi_id,
+        "voided_payment_id": str(old_erp_id) if old_erp_id else None,
+        "erp_voided": erp_voided,
+        "erp_void_error": erp_void_error,
+        "revisi_count": meta["revisi_count"],
     }
 
 
