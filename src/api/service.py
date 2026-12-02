@@ -29,11 +29,46 @@ def get_nlp_model():
             if len(loaded) == 3:
                 _nlp_model, _nlp_threshold, _nlp_vectorizer = loaded
             elif len(loaded) == 2:
-                _nlp_model, _nlp_vectorizer = loaded
-                _nlp_threshold = 0.72
+                _nlp_model, _nlp_threshold = loaded
+                _nlp_vectorizer = None
         except Exception as e:
             print(f"Warning: Model NLP tidak dapat dimuat ({e}), fallback KB-only.")
     return _nlp_model, _nlp_threshold, _nlp_vectorizer
+
+
+def reload_nlp_model(retrain_from_supabase: bool = False):
+    """
+    Muat ulang model NLP ke memori.
+    - Setelah user mengoreksi transaksi: reload model terbaru hasil retrain.
+    - Saat startup (Azure/cloud): jika tabel Supabase `nlp_feedback` berisi koreksi,
+      otomatis melatih ulang model di memori agar pengetahuan tidak hilang pasca redeploy.
+    """
+    global _nlp_model, _nlp_threshold, _nlp_vectorizer
+    _nlp_model = None
+    _nlp_vectorizer = None
+
+    if retrain_from_supabase:
+        try:
+            from feedback_learning import muat_feedback, latih_ulang_dengan_feedback
+            fb = muat_feedback()
+            if not fb.empty:
+                model_baru = latih_ulang_dengan_feedback(simpan=True)
+                _nlp_model = model_baru
+                _nlp_vectorizer = None
+                # Ambil threshold dari file/config
+                try:
+                    from routing import load_model
+                    loaded = load_model()
+                    if len(loaded) >= 2 and isinstance(loaded[1], (int, float)):
+                        _nlp_threshold = float(loaded[1])
+                except Exception:
+                    _nlp_threshold = 0.72
+                print(f"Info: Model NLP disinkronkan dari {len(fb)} koreksi Supabase nlp_feedback.")
+                return _nlp_model, _nlp_threshold, _nlp_vectorizer
+        except Exception as e:
+            print(f"Notice: Sinkronisasi awal nlp_feedback dilewati ({e}), memuat model dasar.")
+
+    return get_nlp_model()
 
 
 def _clean_mutasi(val: Any) -> float:
@@ -89,7 +124,21 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
     """
     sb = get_supabase()
     model, threshold, vectorizer = get_nlp_model()
-    
+
+    # Muat memori koreksi NLP sekali per batch (dari Supabase `nlp_feedback` / fallback CSV)
+    memori_koreksi: Dict[str, str] = {}
+    try:
+        from feedback_learning import peta_memori_koreksi
+        memori_koreksi = peta_memori_koreksi()
+    except Exception:
+        memori_koreksi = {}
+
+    resolve_erp_target_fn = None
+    try:
+        from kategori_keuangan import resolve_erp_target as resolve_erp_target_fn
+    except Exception:
+        resolve_erp_target_fn = None
+
     results = []
     running_saldo = 500000000.0  # Default saldo awal simulasi jika saldo tidak disertakan
 
@@ -129,32 +178,47 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
         tanggal_raw = trx.get("tanggal") or trx.get("tgl") or trx.get("waktu_transaksi") or "-"
         tanggal_iso = _parse_iso_date(tanggal_raw)
 
-        # 1. Jalankan Modul NLP (Abror)
+        # 1. Jalankan Modul NLP (Abror) — cek memori koreksi Supabase dulu, baru model SVM
         nlp_output = trx.get("nlp_output")
         if not nlp_output and model and keterangan:
             try:
                 from kamus_istilah import normalisasi_teks
                 teks_clean = normalisasi_teks(keterangan)
-                if vectorizer is None:
-                    # Model CoA baru (Pipeline)
-                    inp_teks = f"arah{jenis.lower()} " + teks_clean
-                    proba = model.predict_proba([inp_teks])[0]
-                else:
-                    # Model lama
-                    from routing import preprocess_pipeline
-                    teks_clean = preprocess_pipeline(keterangan)
-                    X = vectorizer.transform([teks_clean])
-                    proba = model.predict_proba(X)[0]
+                inp_teks = f"arah{jenis.lower()} " + teks_clean
 
-                idx = proba.argmax()
-                kategori_ml = str(model.classes_[idx])
-                confidence = float(proba[idx])
+                if inp_teks in memori_koreksi:
+                    kategori_ml = str(memori_koreksi[inp_teks])
+                    confidence = 0.99
+                    sumber_label = "feedback_memory"
+                else:
+                    if vectorizer is None:
+                        # Model CoA baru (Pipeline)
+                        proba = model.predict_proba([inp_teks])[0]
+                    else:
+                        # Model lama
+                        from routing import preprocess_pipeline
+                        teks_clean = preprocess_pipeline(keterangan)
+                        X = vectorizer.transform([teks_clean])
+                        proba = model.predict_proba(X)[0]
+
+                    idx = proba.argmax()
+                    kategori_ml = str(model.classes_[idx])
+                    confidence = float(proba[idx])
+                    sumber_label = "model"
+
+                erp_target = (
+                    resolve_erp_target_fn(kategori_ml, jenis, keterangan)
+                    if resolve_erp_target_fn
+                    else None
+                )
                 nlp_output = {
                     "teks_asli": keterangan,
                     "teks_bersih": teks_clean,
                     "kategori_nlp": kategori_ml,
                     "confidence": round(confidence, 4),
                     "confidence_tinggi": confidence >= threshold,
+                    "sumber_label": sumber_label,
+                    "erp_target": erp_target,
                 }
             except Exception:
                 nlp_output = None
@@ -224,11 +288,14 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
                     "kb_status": kb_status,
                     "status_ui": status_ui,
                     "kategori_nlp": kategori_nlp_val,
+                    "sumber_label": nlp_output.get("sumber_label") if nlp_output else None,
+                    "erp_target": nlp_output.get("erp_target") if nlp_output else None,
                     "debit": debit_raw,
                     "kredit": kredit_raw,
                     "saldo": saldo_raw,
                     "nama_pihak": kb_result.get("nama_pihak"),
                     "invoice_no": kb_result.get("invoice_no"),
+                    "invoice_id": kb_result.get("invoice_id"),
                     "invoice_status": kb_result.get("invoice_status"),
                 },
             }
@@ -259,6 +326,7 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
             "metode": kb_result.get("metode") or "-",
             "nama_pihak": kb_result.get("nama_pihak"),
             "invoice_no": kb_result.get("invoice_no"),
+            "invoice_id": kb_result.get("invoice_id"),
             "invoice_status": kb_result.get("invoice_status"),
             "conf": conf_val,
             "confidence_tinggi": conf_tinggi,
