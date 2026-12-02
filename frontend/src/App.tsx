@@ -231,6 +231,7 @@ function ActionModal({
   coaList,
   bankAccounts,
   onClose,
+  onSwitchToCorrect,
   onSubmit,
 }: {
   isOpen: boolean
@@ -239,6 +240,7 @@ function ActionModal({
   coaList: CoaItem[]
   bankAccounts: ErpBankAccount[]
   onClose: () => void
+  onSwitchToCorrect?: () => void
   onSubmit: (payload: ActionSubmitPayload) => Promise<void> | void
 }) {
   const [postingMode, setPostingMode] = useState<PostingMode>('charge')
@@ -486,9 +488,11 @@ function ActionModal({
                   : 'Koreksi Pemetaan Akun ERP'}
             </h3>
             <p className="text-xs text-gray-500 mt-0.5">
-              {isKonfirmasi
+              {isNotFound
                 ? 'Pilih pola pencocokan ERP: Akun CoA/Charge, Rekanan & Open Invoice, atau Transfer Antar Rekening'
-                : 'Pilih akun ERP yang tepat untuk memperbarui Knowledge Base & NLP (Feedback Loop)'}
+                : isKonfirmasi
+                  ? 'Setujui rekomendasi akun sistem dan lengkapi detail posting ke ERP iDempiere'
+                  : 'Tolak rekomendasi sistem & pilih akun ERP yang benar untuk melatih ulang KB & NLP'}
             </p>
           </div>
         </div>
@@ -538,8 +542,8 @@ function ActionModal({
             )}
           </div>
 
-          {/* Pemilih 3 Pola ERP (khusus mode Konfirmasi / Pencocokan Manual) */}
-          {isKonfirmasi && (
+          {/* Pemilih 3 Pola ERP (hanya untuk Not Found — pada Validasi, pola mengikuti rekomendasi sistem) */}
+          {isKonfirmasi && isNotFound && (
             <div>
               <label className="block text-xs font-semibold text-gray-800 mb-2">
                 Pola Pencocokan & Posting ERP
@@ -574,13 +578,48 @@ function ActionModal({
             </div>
           )}
 
-          {/* POLA 1: Akun CoA / Charge (atau mode Tolak/Koreksi) */}
-          {(!isKonfirmasi || postingMode === 'charge') && (
+          {/* Mode Validasi (Auto Match / Suggestion) pada pola Charge: tampilkan rekomendasi read-only agar murni sinyal konfirmasi positif */}
+          {isKonfirmasi && !isNotFound && postingMode === 'charge' && (
+            <div className="bg-emerald-50/60 border border-emerald-200/80 rounded-xl p-4 space-y-2">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-semibold text-emerald-900 flex items-center gap-1.5">
+                  <CheckCircle2 size={15} className="text-emerald-600" />
+                  Rekomendasi Akun ERP yang Disetujui
+                </span>
+                <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700">
+                  Pola: Akun CoA / Charge
+                </span>
+              </div>
+              <div className="bg-white rounded-lg border border-emerald-200/70 px-3 py-2.5 flex items-center justify-between gap-3">
+                <div>
+                  <div className="font-mono text-xs font-bold text-gray-900">{transaction.kode_akun}</div>
+                  <div className="text-xs text-gray-600">{transaction.nama_akun}</div>
+                </div>
+                <Check size={16} className="text-emerald-600 shrink-0" />
+              </div>
+              {onSwitchToCorrect && (
+                <div className="flex items-center justify-between pt-1 text-[11px] text-gray-500">
+                  <span>Rekomendasi akun dari sistem ternyata keliru?</span>
+                  <button
+                    type="button"
+                    onClick={onSwitchToCorrect}
+                    className="font-semibold text-amber-700 hover:text-amber-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+                  >
+                    <Pencil size={11} />
+                    Pindah ke Koreksi Akun
+                  </button>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* POLA 1: Picker Akun CoA / Charge (khusus Not Found atau mode Tolak/Koreksi) */}
+          {(!isKonfirmasi || (isNotFound && postingMode === 'charge')) && (
             <div>
               <label className="block text-xs font-semibold text-gray-800 mb-1.5">
-                {requireAccountSelection
-                  ? 'Pilih / Cari Akun CoA dari Sistem ERP Perusahaan (Wajib)'
-                  : 'Akun CoA ERP Terpilih (Dapat diubah jika perlu)'}
+                {!isKonfirmasi
+                  ? 'Pilih Akun CoA ERP Pengganti yang Benar (Wajib)'
+                  : 'Pilih / Cari Akun CoA dari Sistem ERP Perusahaan (Wajib)'}
               </label>
 
               <div className="relative mb-2">
@@ -867,6 +906,21 @@ function ActionModal({
               <p className="text-[11px] text-gray-500">
                 Akan dipetakan ke akun <span className="font-mono font-semibold text-gray-700">1.1.02.98 - Cross Account Bank</span> dan dipost via proses Bank Transfer di ERP iDempiere.
               </p>
+            </div>
+          )}
+
+          {/* Link cepat pindah ke Koreksi jika mode Validasi pada pola Invoice / Transfer Bank */}
+          {isKonfirmasi && !isNotFound && postingMode !== 'charge' && onSwitchToCorrect && (
+            <div className="flex items-center justify-between px-3 py-2 bg-amber-50/60 border border-amber-200/70 rounded-xl text-[11px] text-amber-900">
+              <span>Rekomendasi pola / akun sistem keliru?</span>
+              <button
+                type="button"
+                onClick={onSwitchToCorrect}
+                className="font-semibold text-amber-700 hover:text-amber-800 hover:underline inline-flex items-center gap-1 cursor-pointer"
+              >
+                <Pencil size={11} />
+                Pindah ke Koreksi Akun
+              </button>
             </div>
           )}
 
@@ -2017,6 +2071,7 @@ function App() {
             coaList={coaList}
             bankAccounts={bankAccounts}
             onClose={() => setModalOpen(false)}
+            onSwitchToCorrect={() => setModalMode('tolak')}
             onSubmit={handleAction}
           />
         )}
