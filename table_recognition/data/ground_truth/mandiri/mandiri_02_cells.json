@@ -1,0 +1,47 @@
+{
+  "file": "mandiri_02.pdf",
+  "cells": [
+    {
+      "row_index": 1,
+      "tanggal_waktu": "01 Jun 2026 11:07:52 WIB",
+      "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+      "nominal": "+4.000.000,00",
+      "saldo": "4.019.070,80"
+    },
+    {
+      "row_index": 2,
+      "tanggal_waktu": "01 Jun 2026 11:13:27 WIB",
+      "keterangan": "Biaya transfer BI Fast",
+      "nominal": "-2.500,00",
+      "saldo": "4.016.570,80"
+    },
+    {
+      "row_index": 3,
+      "tanggal_waktu": "01 Jun 2026 11:13:27 WIB",
+      "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+      "nominal": "-3.987.500,00",
+      "saldo": "29.070,80"
+    },
+    {
+      "row_index": 4,
+      "tanggal_waktu": "03 Jun 2026 07:34:12 WIB",
+      "keterangan": "Biaya administrasi kartu debit",
+      "nominal": "-6.000,00",
+      "saldo": "23.070,80"
+    },
+    {
+      "row_index": 5,
+      "tanggal_waktu": "30 Jun 2026 23:59:00 WIB",
+      "keterangan": "Biaya administrasi rekening",
+      "nominal": "-6.000,00",
+      "saldo": "17.070,80"
+    },
+    {
+      "row_index": 6,
+      "tanggal_waktu": "30 Jun 2026 23:59:00 WIB",
+      "keterangan": "Biaya saldo minimum",
+      "nominal": "-5.000,00",
+      "saldo": "12.070,80"
+    }
+  ]
+}

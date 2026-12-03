@@ -98,23 +98,6 @@ class TestGTRusak(unittest.TestCase):
         self.assertTrue(ev["dilewati"]["bni_01"].startswith("GT_RUSAK (baris 2"))
 
 
-class TestEvaluasiBCAAsli(unittest.TestCase):
-    def test_bca_f1_satu(self):
-        """Dengan GT BCA yang sudah benar, seluruh transaksi harus cocok (F1 = 1)."""
-        root = os.path.dirname(os.path.dirname(__file__))
-        gt_dir, raw = os.path.join(root, "data", "ground_truth"), os.path.join(root, "data", "raw", "bca")
-        if not (os.path.isdir(os.path.join(gt_dir, "bca")) and os.path.isdir(raw)):
-            self.skipTest("GT atau PDF BCA tidak ada")
-        from src.pipeline_digital import process_pdf
-        hasil = [process_pdf(os.path.join(raw, f"bca_0{n}.pdf")) for n in range(1, 7)]
-        ev = evaluate_semua(hasil, gt_dir)
-        self.assertEqual(len(ev["per_file"]), 6)
-        for nama, r in ev["per_file"].items():
-            self.assertEqual(r["f1"], 1.0, f"{nama}: {r['salah'][:3]}")
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class TestEvaluateSel(unittest.TestCase):
@@ -138,3 +121,7 @@ class TestEvaluateSel(unittest.TestCase):
                          [{"tanggal_waktu": "", "keterangan": "", "nominal": "", "saldo": ""}] * 2)
         self.assertTrue(r["baris_tidak_sama"])
         self.assertEqual(r["n_dibandingkan"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

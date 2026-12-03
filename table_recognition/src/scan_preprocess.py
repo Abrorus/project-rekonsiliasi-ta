@@ -6,10 +6,17 @@ import cv2
 import numpy as np
 
 
-def render_pages(pdf_path, dpi=200):
+def render_pages(pdf_path, dpi=200, max_lebar=2600):
     """PDF -> daftar gambar BGR (satu per halaman). Perlu Poppler untuk pdf2image."""
     from pdf2image import convert_from_path
-    return [cv2.cvtColor(np.array(p), cv2.COLOR_RGB2BGR) for p in convert_from_path(pdf_path, dpi=dpi)]
+    out = []
+    for p in convert_from_path(pdf_path, dpi=dpi):
+        a = cv2.cvtColor(np.array(p), cv2.COLOR_RGB2BGR)
+        if a.shape[1] > max_lebar:     # halaman landscape lebar (BSI): perkecil agar OCR tetap cepat
+            f = max_lebar / a.shape[1]
+            a = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+        out.append(a)
+    return out
 
 
 def normalisasi(img_bgr):
@@ -54,3 +61,16 @@ def siapkan_halaman(img_bgr):
     """Pipeline prapemrosesan satu halaman -> (gray_normal, img_bgr_terluruskan, sudut)."""
     n = normalisasi(img_bgr)
     return luruskan(n, img_bgr)
+
+
+def hapus_garis(gray, panjang=60):
+    """Hapus garis tabel panjang (horizontal/vertikal) agar tidak mengganggu OCR sel."""
+    inv = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY_INV | cv2.THRESH_OTSU)[1]
+    garis = np.zeros_like(inv)
+    for k in (cv2.getStructuringElement(cv2.MORPH_RECT, (panjang, 1)),
+              cv2.getStructuringElement(cv2.MORPH_RECT, (1, panjang))):
+        garis = cv2.bitwise_or(garis, cv2.morphologyEx(inv, cv2.MORPH_OPEN, k))
+    garis = cv2.dilate(garis, np.ones((3, 3), np.uint8))
+    out = gray.copy()
+    out[garis > 0] = 255
+    return out

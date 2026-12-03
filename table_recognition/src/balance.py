@@ -150,7 +150,7 @@ def koreksi_rantai(rows, saldo_awal=None, saldo_akhir=None):
     return out, koreksi
 
 
-def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0):
+def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0, saldo_opsional=False):
     """Koreksi global berbasis pemrograman dinamis (menggantikan keputusan baris-per-baris).
 
     rows : daftar dict {'nominal': [(nilai, suara), ...], 'saldo': [(nilai, suara), ...]} berisi
@@ -269,6 +269,8 @@ def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0):
         for jenis in ("nominal", "saldo"):
             obs = r[jenis]
             utama = round(max(obs, key=lambda t: t[1])[0], 2) if obs else None
+            if saldo_opsional and jenis == "saldo" and utama is None:
+                continue   # saldo memang tidak dicetak pada baris ini (BCA): diturunkan dari rantai
             if utama is None or abs(utama - h[jenis]) > TOL:
                 dekat = (_lev(_digits(utama), _digits(h[jenis])) <= 2) if utama is not None else False
                 koreksi.append({"indeks": i, "jenis": jenis, "dari": utama, "ke": h[jenis], "pasti": dekat})

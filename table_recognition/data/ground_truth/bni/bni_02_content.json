@@ -3,394 +3,379 @@
   "transactions": [
     {
       "row_index": 1,
-      "waktu_transaksi": "2026-01-01",
+      "waktu_transaksi": "2026-01-01T04:00:25",
       "keterangan": "Pencairan BUNGA DEPOSITO",
-      "debit": 0.00,
-      "kredit": 7817.00,
-      "saldo": 28237.00
+      "debit": 0.0,
+      "kredit": 7817.0,
+      "saldo": 28237.0
     },
     {
       "row_index": 2,
-      "waktu_transaksi": "2026-01-01",
+      "waktu_transaksi": "2026-01-01T04:18:57",
       "keterangan": "Pencairan DEPOSITO",
-      "debit": 0.00,
-      "kredit": 4090829.00,
-      "saldo": 4119066.00
+      "debit": 0.0,
+      "kredit": 4090829.0,
+      "saldo": 4119066.0
     },
     {
       "row_index": 3,
-      "waktu_transaksi": "2026-01-01",
+      "waktu_transaksi": "2026-01-01T19:21:17",
       "keterangan": "Transfer BNI - PT AIRPAY INTERNATIONAL INDONESIA",
-      "debit": 0.00,
-      "kredit": 500000.00,
-      "saldo": 4619066.00
+      "debit": 0.0,
+      "kredit": 500000.0,
+      "saldo": 4619066.0
     },
     {
       "row_index": 4,
-      "waktu_transaksi": "2026-01-01",
+      "waktu_transaksi": "2026-01-01T19:25:34",
       "keterangan": "Virtual Account COMFIN-SPAYLATER-AXXXXXXXXXXXXXXX",
-      "debit": 3367901.00,
-      "kredit": 0.00,
-      "saldo": 1251165.00
+      "debit": 3367901.0,
+      "kredit": 0.0,
+      "saldo": 1251165.0
     },
     {
       "row_index": 5,
-      "waktu_transaksi": "2026-01-01",
+      "waktu_transaksi": "2026-01-01T20:34:33",
       "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
-      "debit": 0.00,
-      "kredit": 4000000.00,
-      "saldo": 5251165.00
+      "debit": 0.0,
+      "kredit": 4000000.0,
+      "saldo": 5251165.0
     },
     {
       "row_index": 6,
-      "waktu_transaksi": "2026-01-02",
+      "waktu_transaksi": "2026-01-02T08:57:36",
       "keterangan": "Virtual Account PT FINNET INDONESIA - FINPAY-MYTELKOMSEL",
-      "debit": 101000.00,
-      "kredit": 0.00,
-      "saldo": 5150165.00
+      "debit": 101000.0,
+      "kredit": 0.0,
+      "saldo": 5150165.0
     },
     {
       "row_index": 7,
-      "waktu_transaksi": "2026-01-03",
+      "waktu_transaksi": "2026-01-03T10:23:04",
       "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
-      "debit": 71451.00,
-      "kredit": 0.00,
-      "saldo": 5078714.00
+      "debit": 71451.0,
+      "kredit": 0.0,
+      "saldo": 5078714.0
     },
     {
       "row_index": 8,
-      "waktu_transaksi": "2026-01-03",
+      "waktu_transaksi": "2026-01-03T10:23:04",
       "keterangan": "Biaya EWALLET TOP UP GOPAY",
-      "debit": 1000.00,
-      "kredit": 0.00,
-      "saldo": 5077714.00
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 5077714.0
     },
     {
       "row_index": 9,
-      "waktu_transaksi": "2026-01-03",
+      "waktu_transaksi": "2026-01-03T18:27:58",
       "keterangan": "Transfer PERMATA - XENDIT AJAIB ARYA WI",
-      "debit": 100000.00,
-      "kredit": 0.00,
-      "saldo": 4977714.00
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 4977714.0
     },
     {
       "row_index": 10,
-      "waktu_transaksi": "2026-01-03",
+      "waktu_transaksi": "2026-01-03T18:27:58",
       "keterangan": "Biaya Transfer Antarbank",
-      "debit": 6500.00,
-      "kredit": 0.00,
-      "saldo": 4971214.00
+      "debit": 6500.0,
+      "kredit": 0.0,
+      "saldo": 4971214.0
     },
     {
       "row_index": 11,
-      "waktu_transaksi": "2026-01-05",
+      "waktu_transaksi": "2026-01-05T12:44:59",
       "keterangan": "Pembayaran Qris MIE AYAM ROCK N ROLL - DENPASAR",
-      "debit": 25300.00,
-      "kredit": 0.00,
-      "saldo": 4945914.00
+      "debit": 25300.0,
+      "kredit": 0.0,
+      "saldo": 4945914.0
     },
-
-
-
-
-
     {
       "row_index": 12,
-      "waktu_transaksi": "2026-01-05",
+      "waktu_transaksi": "2026-01-05T17:20:59",
       "keterangan": "Lainnya GOPAY",
-      "debit": 100000.00,
-      "kredit": 0.00,
-      "saldo": 4845914.00
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 4845914.0
     },
     {
       "row_index": 13,
-      "waktu_transaksi": "2026-01-05",
+      "waktu_transaksi": "2026-01-05T17:20:59",
       "keterangan": "Lainnya BIAYA ADMIN (GOPAY)",
-      "debit": 1000.00,
-      "kredit": 0.00,
-      "saldo": 4844914.00
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4844914.0
     },
     {
       "row_index": 14,
-      "waktu_transaksi": "2026-01-06",
+      "waktu_transaksi": "2026-01-06T12:06:23",
       "keterangan": "Transfer MANDIRI - NI PUTU MUTIARA DIVA",
-      "debit": 22000.00,
-      "kredit": 0.00,
-      "saldo": 4822914.00
+      "debit": 22000.0,
+      "kredit": 0.0,
+      "saldo": 4822914.0
     },
     {
       "row_index": 15,
-      "waktu_transaksi": "2026-01-06",
+      "waktu_transaksi": "2026-01-06T12:06:23",
       "keterangan": "Biaya Transfer BI-FAST",
-      "debit": 2500.00,
-      "kredit": 0.00,
-      "saldo": 4820414.00
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 4820414.0
     },
     {
       "row_index": 16,
-      "waktu_transaksi": "2026-01-07",
+      "waktu_transaksi": "2026-01-07T21:11:48",
       "keterangan": "Pembayaran Qris LALAPAN JAMUR CRISPY TA - DENPASAR",
-      "debit": 23000.00,
-      "kredit": 0.00,
-      "saldo": 4797414.00
+      "debit": 23000.0,
+      "kredit": 0.0,
+      "saldo": 4797414.0
     },
     {
       "row_index": 17,
-      "waktu_transaksi": "2026-01-08",
+      "waktu_transaksi": "2026-01-08T11:46:10",
       "keterangan": "Transfer MANDIRI - NI PUTU MUTIARA DIVA",
-      "debit": 0.00,
-      "kredit": 20000.00,
-      "saldo": 4817414.00
+      "debit": 0.0,
+      "kredit": 20000.0,
+      "saldo": 4817414.0
     },
     {
       "row_index": 18,
-      "waktu_transaksi": "2026-01-08",
+      "waktu_transaksi": "2026-01-08T12:08:22",
       "keterangan": "Pembayaran Qris MIE AYAM ROCK N ROLL - DENPASAR",
-      "debit": 34100.00,
-      "kredit": 0.00,
-      "saldo": 4783314.00
+      "debit": 34100.0,
+      "kredit": 0.0,
+      "saldo": 4783314.0
     },
     {
       "row_index": 19,
-      "waktu_transaksi": "2026-01-08",
+      "waktu_transaksi": "2026-01-08T20:00:23",
       "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
-      "debit": 73500.00,
-      "kredit": 0.00,
-      "saldo": 4709814.00
+      "debit": 73500.0,
+      "kredit": 0.0,
+      "saldo": 4709814.0
     },
     {
       "row_index": 20,
-      "waktu_transaksi": "2026-01-08",
+      "waktu_transaksi": "2026-01-08T20:00:23",
       "keterangan": "Biaya EWALLET TOP UP GOPAY",
-      "debit": 1000.00,
-      "kredit": 0.00,
-      "saldo": 4708814.00
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4708814.0
     },
     {
       "row_index": 21,
-      "waktu_transaksi": "2026-01-09",
+      "waktu_transaksi": "2026-01-09T17:20:22",
       "keterangan": "Pembayaran Qris SEVEN BARBER - DENPASAR",
-      "debit": 80000.00,
-      "kredit": 0.00,
-      "saldo": 4628814.00
+      "debit": 80000.0,
+      "kredit": 0.0,
+      "saldo": 4628814.0
     },
     {
       "row_index": 22,
-      "waktu_transaksi": "2026-01-10",
+      "waktu_transaksi": "2026-01-10T18:30:53",
       "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
-      "debit": 43062.00,
-      "kredit": 0.00,
-      "saldo": 4585762.00
+      "debit": 43052.0,
+      "kredit": 0.0,
+      "saldo": 4585762.0
     },
     {
       "row_index": 23,
-      "waktu_transaksi": "2026-01-10",
+      "waktu_transaksi": "2026-01-10T18:30:53",
       "keterangan": "Biaya EWALLET TOP UP GOPAY",
-      "debit": 1000.00,
-      "kredit": 0.00,
-      "saldo": 4584762.00
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4584762.0
     },
     {
       "row_index": 24,
-      "waktu_transaksi": "2026-01-12",
+      "waktu_transaksi": "2026-01-12T11:22:38",
       "keterangan": "Pembayaran Qris TOKO KOPI JAYA DPS - DENPASAR",
-      "debit": 78000.00,
-      "kredit": 0.00,
-      "saldo": 4506762.00
+      "debit": 78000.0,
+      "kredit": 0.0,
+      "saldo": 4506762.0
     },
     {
       "row_index": 25,
-      "waktu_transaksi": "2026-01-12",
+      "waktu_transaksi": "2026-01-12T18:26:30",
       "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
-      "debit": 83500.00,
-      "kredit": 0.00,
-      "saldo": 4423262.00
+      "debit": 83500.0,
+      "kredit": 0.0,
+      "saldo": 4423262.0
     },
     {
       "row_index": 26,
-      "waktu_transaksi": "2026-01-12",
+      "waktu_transaksi": "2026-01-12T18:26:30",
       "keterangan": "Biaya EWALLET TOP UP GOPAY",
-      "debit": 1000.00,
-      "kredit": 0.00,
-      "saldo": 4422262.00
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4422262.0
     },
-
-
-
-
-
     {
       "row_index": 27,
-      "waktu_transaksi": "2026-01-26",
-      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
-      "debit": 800000.00,
-      "kredit": 0.00,
-      "saldo": 394947.00
+      "waktu_transaksi": "2026-01-13T12:10:22",
+      "keterangan": "Pembayaran Qris WARUNG LUNAK BALI THE JOG - DENPASAR",
+      "debit": 38000.0,
+      "kredit": 0.0,
+      "saldo": 4384262.0
     },
     {
       "row_index": 28,
-      "waktu_transaksi": "2026-01-26",
-      "keterangan": "Biaya Transfer BI-FAST",
-      "debit": 2500.00,
-      "kredit": 0.00,
-      "saldo": 392447.00
+      "waktu_transaksi": "2026-01-13T17:20:15",
+      "keterangan": "Lainnya GOPAY",
+      "debit": 65260.0,
+      "kredit": 0.0,
+      "saldo": 4319002.0
     },
     {
       "row_index": 29,
-      "waktu_transaksi": "2026-01-26",
-      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
-      "debit": 0.00,
-      "kredit": 1300000.00,
-      "saldo": 1692447.00
+      "waktu_transaksi": "2026-01-13T17:20:15",
+      "keterangan": "Lainnya BIAYA ADMIN (GOPAY)",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4318002.0
     },
     {
       "row_index": 30,
-      "waktu_transaksi": "2026-01-27",
-      "keterangan": "Ewallet TOP UP GOPAY 6282134852903",
-      "debit": 50000.00,
-      "kredit": 0.00,
-      "saldo": 1642447.00
+      "waktu_transaksi": "2026-01-13T19:09:11",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 135000.0,
+      "kredit": 0.0,
+      "saldo": 4183002.0
     },
     {
       "row_index": 31,
-      "waktu_transaksi": "2026-01-27",
+      "waktu_transaksi": "2026-01-13T19:09:11",
       "keterangan": "Biaya EWALLET TOP UP GOPAY",
-      "debit": 1000.00,
-      "kredit": 0.00,
-      "saldo": 1641447.00
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4182002.0
     },
     {
       "row_index": 32,
-      "waktu_transaksi": "2026-01-27",
-      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
-      "debit": 600000.00,
-      "kredit": 0.00,
-      "saldo": 1041447.00
+      "waktu_transaksi": "2026-01-14T12:03:53",
+      "keterangan": "Pembayaran Qris WARUNG LUNAK BALI THE JOG - DENPASAR",
+      "debit": 22000.0,
+      "kredit": 0.0,
+      "saldo": 4160002.0
     },
     {
       "row_index": 33,
-      "waktu_transaksi": "2026-01-27",
-      "keterangan": "Biaya Transfer BI-FAST",
-      "debit": 2500.00,
-      "kredit": 0.00,
-      "saldo": 1038947.00
+      "waktu_transaksi": "2026-01-15T11:11:59",
+      "keterangan": "Pembayaran Qris TOKO KOPI JAYA DPS - DENPASAR",
+      "debit": 48000.0,
+      "kredit": 0.0,
+      "saldo": 4112002.0
     },
     {
       "row_index": 34,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
-      "debit": 800000.00,
-      "kredit": 0.00,
-      "saldo": 238947.00
+      "waktu_transaksi": "2026-01-15T12:07:33",
+      "keterangan": "Pembayaran Qris WARUNG LUNAK BALI THE JOG - DENPASAR",
+      "debit": 16000.0,
+      "kredit": 0.0,
+      "saldo": 4096002.0
     },
     {
       "row_index": 35,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Transfer BI-FAST",
-      "debit": 2500.00,
-      "kredit": 0.00,
-      "saldo": 236447.00
+      "waktu_transaksi": "2026-01-17T13:54:22",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 80000.0,
+      "kredit": 0.0,
+      "saldo": 4016002.0
     },
     {
       "row_index": 36,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Rekening",
-      "debit": 11000.00,
-      "kredit": 0.00,
-      "saldo": 225447.00
+      "waktu_transaksi": "2026-01-17T13:54:22",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 4015002.0
     },
     {
       "row_index": 37,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 221447.00
+      "waktu_transaksi": "2026-01-17T14:05:04",
+      "keterangan": "Transfer MANDIRI - NI PUTU MUTIARA DIVA",
+      "debit": 0.0,
+      "kredit": 24000.0,
+      "saldo": 4039002.0
     },
     {
       "row_index": 38,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 217447.00
+      "waktu_transaksi": "2026-01-20T09:46:13",
+      "keterangan": "Transfer BCA - LUH PUTU PANDE PERMITASA",
+      "debit": 0.0,
+      "kredit": 22000.0,
+      "saldo": 4061002.0
     },
     {
       "row_index": 39,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 213447.00
+      "waktu_transaksi": "2026-01-21T14:02:58",
+      "keterangan": "Pembayaran Qris KOPI ABU TALIB TABANAN - TABANAN",
+      "debit": 13000.0,
+      "kredit": 0.0,
+      "saldo": 4048002.0
     },
     {
       "row_index": 40,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 209447.00
+      "waktu_transaksi": "2026-01-27T18:05:54",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "debit": 0.0,
+      "kredit": 800000.0,
+      "saldo": 4848002.0
     },
     {
       "row_index": 41,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 205447.00
+      "waktu_transaksi": "2026-01-27T18:48:25",
+      "keterangan": "Transfer BCA - MAULANA MUHAMMAD AD - DZ",
+      "debit": 723000.0,
+      "kredit": 0.0,
+      "saldo": 4125002.0
     },
-
-
-
-
-
     {
       "row_index": 42,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 201447.00
+      "waktu_transaksi": "2026-01-27T18:48:25",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 4122502.0
     },
     {
       "row_index": 43,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 197447.00
+      "waktu_transaksi": "2026-01-28T16:00:23",
+      "keterangan": "Transfer BCA - NASWA HAWA SAFIRA PERMAN",
+      "debit": 0.0,
+      "kredit": 100000.0,
+      "saldo": 4222502.0
     },
     {
       "row_index": 44,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 193447.00
+      "waktu_transaksi": "2026-01-29T10:24:19",
+      "keterangan": "Virtual Account SINAR DIGITAL TERDEPAN PT - XDT-AJAIB ARYA WIRAGUN",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 4122502.0
     },
     {
       "row_index": 45,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 189447.00
+      "waktu_transaksi": "2026-01-30T12:09:42",
+      "keterangan": "Transfer BNI - BELLA CITRA AYU",
+      "debit": 0.0,
+      "kredit": 30000.0,
+      "saldo": 4152502.0
     },
     {
       "row_index": 46,
-      "waktu_transaksi": "2026-01-28",
-      "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 185447.00
+      "waktu_transaksi": "2026-01-31T23:59:59",
+      "keterangan": "Biaya Admin Rekening",
+      "debit": 11000.0,
+      "kredit": 0.0,
+      "saldo": 4141502.0
     },
     {
       "row_index": 47,
-      "waktu_transaksi": "2026-01-28",
+      "waktu_transaksi": "2026-01-31T23:59:59",
       "keterangan": "Biaya Admin Kartu",
-      "debit": 4000.00,
-      "kredit": 0.00,
-      "saldo": 181447.00
+      "debit": 4000.0,
+      "kredit": 0.0,
+      "saldo": 4137502.0
     }
   ]
 }

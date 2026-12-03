@@ -1,0 +1,101 @@
+{
+  "file": "bni_03.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2026-03-01T14:19:35",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "debit": 150000.0,
+      "kredit": 0.0,
+      "saldo": 71447.0
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2026-03-01T14:19:35",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 68947.0
+    },
+    {
+      "row_index": 3,
+      "waktu_transaksi": "2026-03-02T06:51:58",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "debit": 0.0,
+      "kredit": 4000000.0,
+      "saldo": 4068947.0
+    },
+    {
+      "row_index": 4,
+      "waktu_transaksi": "2026-03-02T11:27:10",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "debit": 2730000.0,
+      "kredit": 0.0,
+      "saldo": 1338947.0
+    },
+    {
+      "row_index": 5,
+      "waktu_transaksi": "2026-03-02T11:27:10",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1336447.0
+    },
+    {
+      "row_index": 6,
+      "waktu_transaksi": "2026-03-02T11:27:51",
+      "keterangan": "Lainnya TOP UP LIFE GOALS",
+      "debit": 1250000.0,
+      "kredit": 0.0,
+      "saldo": 86447.0
+    },
+    {
+      "row_index": 7,
+      "waktu_transaksi": "2026-03-07T18:37:46",
+      "keterangan": "Lainnya KARTU 5264220043775679 SPBU 51.601118,PAKUWONSUR A",
+      "debit": 30000.0,
+      "kredit": 0.0,
+      "saldo": 56447.0
+    },
+    {
+      "row_index": 8,
+      "waktu_transaksi": "2026-03-11T09:55:58",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "debit": 0.0,
+      "kredit": 25000.0,
+      "saldo": 81447.0
+    },
+    {
+      "row_index": 9,
+      "waktu_transaksi": "2026-03-11T18:21:49",
+      "keterangan": "Lainnya KARTU 5264220043775679 SPBU 51.601118,PAKUWONSUR A",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 61447.0
+    },
+    {
+      "row_index": 10,
+      "waktu_transaksi": "2026-03-15T07:56:55",
+      "keterangan": "Transfer BCA - KEVIN ADI SANTOSO",
+      "debit": 0.0,
+      "kredit": 65000.0,
+      "saldo": 126447.0
+    },
+    {
+      "row_index": 11,
+      "waktu_transaksi": "2026-03-31T23:59:59",
+      "keterangan": "Biaya Admin Rekening",
+      "debit": 11000.0,
+      "kredit": 0.0,
+      "saldo": 115447.0
+    },
+    {
+      "row_index": 12,
+      "waktu_transaksi": "2026-03-31T23:59:59",
+      "keterangan": "Biaya Admin Kartu",
+      "debit": 4000.0,
+      "kredit": 0.0,
+      "saldo": 111447.0
+    }
+  ]
+}
