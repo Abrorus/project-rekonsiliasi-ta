@@ -1,4 +1,4 @@
-﻿"""
+"""
 siapkan_data_coa.py
 ===================
 LANGKAH 1 pipeline baru Pool 2 (berbasis CoA asli dari Pak Depta).
@@ -75,14 +75,39 @@ def buat_peta_coa(coa):
 #    yakin=False berarti kata kuncinya masih tebakan -> masuk daftar tanya Pak Depta
 # ---------------------------------------------------------------------
 ATURAN = [
+    # --- 18 Label Granular Baru (Konfirmasi Avolut 3 Des 2026) — diprioritaskan sebelum fallback ---
+    # 1. Perpajakan (PPh & PPN spesifik)
+    ("PPH21", r"\bpph\s*(?:pasal|psl|art\.?)?\s*21\b", True, "kata PPh 21"),
+    ("PPH15", r"\bpph\s*(?:pasal|psl|art\.?)?\s*15\b", True, "kata PPh 15"),
+    ("PPH23", r"\bpph\s*(?:pasal|psl|art\.?)?\s*23\b", True, "kata PPh 23"),
+    ("PPH26", r"\bpph\s*(?:pasal|psl|art\.?)?\s*26\b", True, "kata PPh 26"),
+    ("PPH4_2", r"\bpph\s*(?:pasal|psl|art\.?)?\s*4\s*[\(_\s-]*2\)?|\bpph\s*final\b", True, "kata PPh 4(2) / PPh Final"),
+    ("PPH29", r"\bpph\s*(?:pasal|psl|art\.?)?\s*29\b", True, "kata PPh 29"),
+    ("PPNM", r"\bppn\s*(?:masukan|in|m)\b|\bppnm\b", True, "kata PPN Masukan / PPNM"),
+    ("PPNK", r"\bppn\s*(?:keluaran|out|k)\b|\bppnk\b", True, "kata PPN Keluaran / PPNK"),
+    # 2. BPJS spesifik
+    ("BPJSKES", r"bpjs\s*(?:kesehatan|kes|ks)\b|\bbpjskes\b", True, "kata BPJS Kesehatan"),
+    ("BPJSKET", r"bpjs\s*(?:ketenagakerjaan|ket|tk)\b|\bbpjsket\b|\bbpjstk\b|pjstk|jamsostek|\bbpu\b", True, "kata BPJS Ketenagakerjaan"),
+    # 3. Biaya Bank & Materai spesifik
+    ("MTR", r"\bmaterai\b|\bmeterai\b|\bmtr\b|stamp\s*duty|bea\s*materai", True, "kata materai / stamp duty"),
+    ("SALDO_MIN", r"saldo\s*min(?:imum)?|minimum\s*balance|denda\s*saldo", True, "kata biaya saldo minimum"),
+    ("TOLAKAN", r"tolakan|kliring\s*tolak|retur\s*kliring|biaya\s*tolak|reject\s*kliring", True, "kata tolakan kliring"),
+    ("ADM", r"\bbiaya adm\b|\badmin\s*bank\b|\badm\s*bank\b|administrasi\s*bank", True, "kata biaya administrasi bank"),
+    ("BUNGA", r"\bbunga\s*bank\b|\bbunga\s*pinjaman\b|\bjasa\s*giro\b|interest\s*expense", True, "kata bunga bank"),
+    # 4. Sewa & Cold Storage spesifik
+    ("SEWA_CS", r"sewa\s*(?:cold\s*storage|cs)\b|cold\s*storage\s*rent", True, "kata sewa cold storage"),
+    ("COLD_STORAGE", r"cold\s*storage", True, "kata biaya cold storage"),
+    ("JASA_SEWA", r"jasa\s*sewa|rental\s*service", True, "kata jasa sewa"),
+
+    # --- Fallback & Kategori Dasar ---
     ("BANK_CHARGE", r"\bbiaya adm|biaya transfer|biaya tolakan|biaya surat|biaya txn|\bba jasa|transaction fee", True,
      "kata 'biaya adm / transfer / tolakan'"),
     ("TAX", r"\bppn\b|\bpph\b|\bpajak\b|penerimaan negara|\bdjp\b", True, "kata pajak/PPN/penerimaan negara"),
-    ("EMP_BENEFIT", r"bpjs|pjstk|jamsostek|\bbpu\b", True, "kata BPJS"),
+    ("EMP_BENEFIT", r"bpjs", True, "kata BPJS umum"),
     ("SALARY", r"\bgaji|payroll|lembur|lmbr|\bthr|\bupah|honor|insentif|\bbonus", True, "kata gaji/lembur/THR"),
     ("SALARY", r"tkbm", False, "(?) TKBM = tenaga kerja bongkar muat -> upah"),
     ("PETTY_CASH", r"p(e)?cash|petty|rembes|reimburs|kasbon|ksbon", False, "(?) kas kecil / reimburse / kasbon"),
-    ("EMP_BENEFIT", r"\btk\b", False, "(?) 'TK' + kode cabang + bulan, diduga BPJS Ketenagakerjaan"),
+    ("BPJSKET", r"\btk\b", False, "(?) 'TK' + kode cabang + bulan -> BPJS Ketenagakerjaan"),
     ("UTILITIES", r"\bpln\b|listrik|pdam|\btoken\b", True, "kata listrik/PLN/PDAM"),
     ("COMMUNICATION", r"pulsa|telepon|\btelp\b|internet|wifi|indihome|kuota", True, "kata pulsa/telepon/internet"),
     ("TRANSPORT", r"\bbbm\b|bensin|\bsolar\b|parkir|\btol\b|ongkir|transport", True, "kata BBM/bensin/transport"),
@@ -90,7 +115,7 @@ ATURAN = [
      "(?) perbaikan/renovasi -> Repair & Maintenance"),
     ("OTHER_EXPENSE", r"sumbangan|smbangan|donasi|parcel|hadiah|disnaker|training|pelatihan|iklan", False,
      "(?) donasi/parcel/hadiah -> Others Expenses"),
-    ("OFFICE_GENERAL", r"\batk\b|stampel|stempel|materai|beverage|cleaning|konsumsi|snack|pantry|fotokopi|printing|\bmeals?\b|office cost",
+    ("OFFICE_GENERAL", r"\batk\b|stampel|stempel|beverage|cleaning|konsumsi|snack|pantry|fotokopi|printing|\bmeals?\b|office cost",
      False, "(?) ATK/konsumsi/kebersihan kantor"),
     ("EMP_BENEFIT", r"seragam|srgm|\bapd\b", False, "(?) perlengkapan karyawan -> Employee Benefit"),
     ("TRAVEL", r"\bdinas\b|tiket|hotel|travel|bustrip|business trip", False, "(?) perjalanan dinas"),
@@ -209,7 +234,9 @@ def beri_label_mandiri(catatan, lawan, jenis, mutasi, jenis_baris):
     # 1. baris sistem bank
     if jenis_baris == "sistem":
         if catatan == "biaya adm":
-            return "BANK_CHARGE", "baris sistem: Biaya Adm", True, "aturan_kata_kunci"
+            return "ADM", "baris sistem: Biaya Adm", True, "aturan_kata_kunci"
+        if catatan == "bunga":
+            return "BUNGA", "baris sistem: Bunga", True, "aturan_kata_kunci"
         return "BANK_INTEREST", f"baris sistem: {catatan}", True, "aturan_kata_kunci"
 
     # 2. aturan kata kunci pada catatan
@@ -302,10 +329,18 @@ def proses_bca():
         alasan, sumber = f"migrasi dari kode lama {kode}", "migrasi_lama"
 
         milik_sendiri = any(p in ket.upper() for p in PEMILIK_REKENING["bca"])
-        if kode in {"6-5000", "4-2000", "6-9000", "4-5000", "6-1100"} and (milik_sendiri or "SALDO MIN" in ket.upper()):
+        if kode in {"6-5000", "4-2000", "6-9000", "4-5000", "6-1100"} and milik_sendiri:
             label = "INTERNAL_TRANSFER"
-            alasan = "nama pemilik rekening / 'saldo min' pada keterangan = transfer ke rekening sendiri"
+            alasan = "nama pemilik rekening pada keterangan = transfer ke rekening sendiri"
             sumber = "aturan_kata_kunci"
+        elif kode in {"6-6000", "6-7000", "6-1100", "6-8000"}:
+            cocok = cocok_aturan(ket)
+            if cocok and cocok[0] in {
+                "BPJSKES", "BPJSKET", "PPH21", "PPH15", "PPH23", "PPH26", "PPH4_2", "PPH29",
+                "PPNM", "PPNK", "MTR", "SALDO_MIN", "TOLAKAN", "ADM", "BUNGA",
+            }:
+                label, _, alasan = cocok
+                sumber = "aturan_kata_kunci"
 
         tgl = f"{int(r['tahun'])}-{int(r['bulan']):02d}-{r['tanggal'][:2]}"
         baris.append({

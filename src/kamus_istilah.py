@@ -66,6 +66,11 @@ KAMUS_RIIL = {
     # istilah khas BNI, BRI, BSI
     "nisbah": "bunga", "bagihasil": "bunga",
     "briva": "pembayaran", "autodebet": "bayar",
+    # istilah baru konfirmasi Avolut (3 Des 2026): materai, BPJS, tolakan, sewa cold storage
+    "mtr": "materai", "meterai": "materai", "stamp": "materai",
+    "bpjskes": "bpjskesehatan", "bpjsket": "bpjsketenagakerjaan",
+    "tolak": "tolakan", "reject": "tolakan", "kliring": "tolakan",
+    "ppnm": "ppnmasukan", "ppnk": "ppnkeluaran",
 }
 
 # kata yang dibuang karena tidak menentukan kategori (boilerplate bank, bulan, kode lokasi)
@@ -82,10 +87,35 @@ jakarta jkt bali sby surabaya jombang jember jmber ssr bbg mbs cta ces def airma
 # catatan: 'lekko' = artefak anonimisasi di file dummy; kode lokasi/cabang (ssr, bbg, mbs, ...) = tebakan (?)
 
 
+# Pola frasa bernomor/majemuk yang harus dibakukan SEBELUM angka dihapus
+_POLA_PRA_ANGKA = [
+    (re.compile(r"\bpph\s*(?:pasal|psl|art\.?)?\s*21\b"), " pphduasatu "),
+    (re.compile(r"\bpph\s*(?:pasal|psl|art\.?)?\s*15\b"), " pphlimabelas "),
+    (re.compile(r"\bpph\s*(?:pasal|psl|art\.?)?\s*23\b"), " pphduatiga "),
+    (re.compile(r"\bpph\s*(?:pasal|psl|art\.?)?\s*26\b"), " pphduaenam "),
+    (re.compile(r"\bpph\s*(?:pasal|psl|art\.?)?\s*4\s*[\(_\s-]*2\)?"), " pphempatdua "),
+    (re.compile(r"\bpph\s*final\b"), " pphempatdua "),
+    (re.compile(r"\bpph\s*(?:pasal|psl|art\.?)?\s*29\b"), " pphduasembilan "),
+    (re.compile(r"\bppn\s*(?:masukan|in|m)\b"), " ppnmasukan "),
+    (re.compile(r"\bppn\s*(?:keluaran|out|k)\b"), " ppnkeluaran "),
+    (re.compile(r"\bbpjs\s*(?:kesehatan|kes|ks)\b"), " bpjskesehatan "),
+    (re.compile(r"\bbpjs\s*(?:ketenagakerjaan|ket|tk)\b"), " bpjsketenagakerjaan "),
+    (re.compile(r"\b(?:bpjstk|pjstk|jamsostek)\b"), " bpjsketenagakerjaan "),
+    (re.compile(r"\bsewa\s*(?:cold\s*storage|cs)\b"), " sewacoldstorage "),
+    (re.compile(r"\bcold\s*storage\s*rent\b"), " sewacoldstorage "),
+    (re.compile(r"\bcold\s*storage\b"), " coldstorage "),
+    (re.compile(r"\bjasa\s*sewa\b"), " jasasewa "),
+    (re.compile(r"\bsaldo\s*min(?:imum)?\b"), " saldominimum "),
+    (re.compile(r"\bminimum\s*balance\b"), " saldominimum "),
+]
+
+
 def normalisasi_teks(teks):
-    """Rapikan teks keterangan transaksi untuk model: huruf kecil, buang angka/simbol,
-    ganti singkatan memakai KAMUS_RIIL, buang stopword."""
+    """Rapikan teks keterangan transaksi untuk model: huruf kecil, pertahankan kode pasal pajak & frasa spesifik,
+    buang angka/simbol non-informatif, ganti singkatan memakai KAMUS_RIIL, buang stopword."""
     t = str(teks).lower()
+    for pola, ganti in _POLA_PRA_ANGKA:
+        t = pola.sub(ganti, t)
     t = re.sub(r"\d+", " ", t)          # angka (tanggal, nominal, nomor referensi) tidak informatif
     t = re.sub(r"[^a-z\s]", " ", t)
     hasil = []

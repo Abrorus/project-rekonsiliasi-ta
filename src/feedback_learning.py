@@ -196,7 +196,7 @@ def latih_ulang_dengan_feedback(mode="kata+huruf", simpan=True):
     latih = semua[["keterangan", "jenis", "label", "teks_model"]].copy()
     if sint is not None:
         hitung = latih["label"].value_counts()
-        langka = set(hitung[hitung < MIN_PER_LABEL].index)
+        langka = {lbl for lbl in set(sint["label"]) if hitung.get(lbl, 0) < MIN_PER_LABEL}
         if langka:
             tambahan = sint[sint["label"].isin(langka)][["keterangan", "jenis", "label", "teks_model"]]
             latih = pd.concat([latih, tambahan], ignore_index=True)
