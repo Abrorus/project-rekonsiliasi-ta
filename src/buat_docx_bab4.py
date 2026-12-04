@@ -1,14 +1,14 @@
 """
 buat_docx_bab4.py
 =================
-Mengonversi dokumen Proposal menjadi Buku Tugas Akhir Final (Bab 1 s.d. Bab 5) dengan format XML
-yang 100% mengikuti template ITS pada Bab 2 dan Bab 3:
-  - Heading1 memakai numId=21 ilvl=0 -> otomatis muncul "BAB 4 HASIL DAN PEMBAHASAN" & "BAB 5 KESIMPULAN DAN SARAN"
-  - Heading2 memakai numId=21 ilvl=1 -> otomatis muncul "4.1", "4.2", ..., "5.1", "5.2"
-  - Heading3 memakai numId=21 ilvl=2 -> otomatis muncul "4.5.1"
-  - DAFTAR PUSTAKA & LAMPIRAN diberi numId=0 ilvl=0 -> tidak bernomor bab
-  - Paragraf isi memakai indentasi alinea firstLine=720 left=284 seperti Bab 3
-  - Gambar grafik PNG ditanamkan langsung ke dalam word/media/ dan word/_rels/document.xml.rels
+Mengonversi dokumen Proposal menjadi Buku Tugas Akhir Final (Bab 1 s.d. Bab 5) dengan standar ITS:
+  - Font Times New Roman, 12 pt (tabel 10 pt), line spacing 1.5 (line=360), kertas A4 & margin default ITS
+  - Highlight kuning (w:highlight val="yellow") pada bagian Bab 1-5 yang disesuaikan dari rencana awal proposal
+    (ditandai sintaks ==...== di Markdown, serta penyesuaian otomatis di Bab 1.3 & Bab 3.2)
+  - Pengisian otomatis Daftar Gambar & Daftar Tabel, serta updateFields=true di settings.xml agar Daftar Isi
+    otomatis memperbarui nomor halaman saat dibuka di Microsoft Word
+  - Heading1/2/3 memakai numId=21 agar BAB 4, 4.1-4.8, BAB 5, 5.1-5.2 bernomor identik dengan Bab 2-3
+  - Gambar grafik PNG tertanam langsung ke dalam word/media/
 
 Jalankan:  venv\\Scripts\\python.exe src\\buat_docx_bab4.py
 """
@@ -52,16 +52,16 @@ ABSTRAK_ID_FINAL = (
     "cerdas SIREKON (Pool 2). Modul ini mengombinasikan tahapan text preprocessing (normalisasi, tokenisasi, "
     "kamus sinonim perbankan, dan stopword removal), ekstraksi fitur gabungan TF-IDF word n-gram (1-2) serta "
     "character n-gram (3-5), dan algoritme Support Vector Machine (SVM) terkalibrasi untuk memetakan transaksi "
-    "ke dalam sub-kategori Chart of Accounts (CoA) pada arus cash in (kredit) dan cash out (debit). Untuk "
-    "menangani transaksi ambigu, diterapkan mekanisme confidence threshold yang mengalihkan prediksi "
-    "berkepercayaan rendah ke modul Knowledge Base (Pool 3) guna divalidasi menggunakan aturan forward chaining "
-    "berbasis data ERP. Hasil pengujian 5-fold Stratified Cross-Validation pada data transaksi riil menunjukkan "
-    "bahwa kombinasi TF-IDF dan SVM Linear mencapai akurasi 95,5% dan Macro-F1 0,895, mengungguli Random Forest "
-    "(Macro-F1 0,776), SBERT (0,780), dan FinBERT (0,771; signifikan secara statistik dengan p = 0,0168). Pada "
-    "nilai ambang optimal 0,72, modul NLP mengklasifikasikan 82,80% transaksi secara otomatis dengan tingkat "
-    "akurasi 99,57% serta menyaring 93,3% kesalahan prediksi ke Pool 3. Integrasi hibrida antara Pool 2 dan "
-    "Pool 3 menghasilkan Overall System Coverage sebesar 94,62% dengan akurasi gabungan 98,11%, sehingga hanya "
-    "menyisakan 5,38% transaksi yang memerlukan konfirmasi manual staf keuangan."
+    "ke dalam 21 sub-kategori Chart of Accounts (CoA) yang diselaraskan dengan 27 objek Charge ERP iDempiere 13. "
+    "Untuk menangani transaksi ambigu, diterapkan mekanisme confidence threshold yang mengalihkan prediksi "
+    "berkepercayaan rendah ke modul Knowledge Base (Pool 3) serta mekanisme pembelajaran berkelanjutan "
+    "(feedback loop) tersimpan pada Supabase (nlp_feedback). Hasil pengujian 5-fold Stratified Cross-Validation "
+    "pada data transaksi riil menunjukkan kombinasi TF-IDF dan SVM Linear mencapai akurasi 95,5% dan Macro-F1 "
+    "0,895, mengungguli Random Forest (Macro-F1 0,776), SBERT (0,780), dan FinBERT (0,771; signifikan dengan "
+    "p = 0,0168). Pada ambang optimal 0,72, modul NLP mengklasifikasikan 82,80% transaksi secara otomatis dengan "
+    "akurasi 99,57% serta menyaring 93,3% kesalahan prediksi ke Pool 3, menghasilkan Overall System Coverage "
+    "sebesar 94,62% (akurasi gabungan 98,11%). Pada pengujian active learning 5 putaran, mekanisme feedback loop "
+    "meningkatkan akurasi transaksi baru (hold-out) dari 65,59% menjadi 88,17%."
 )
 
 ABSTRAK_EN_FINAL = (
@@ -73,17 +73,42 @@ ABSTRAK_EN_FINAL = (
     "system SIREKON (Pool 2). The module combines text preprocessing (normalization, tokenization, banking synonym "
     "dictionary, and stopword removal), hybrid TF-IDF feature extraction using word n-grams (1-2) and character "
     "n-grams (3-5), and a calibrated Support Vector Machine (SVM) classifier to map transaction narrations into "
-    "Chart of Accounts (CoA) sub-categories across cash in (credit) and cash out (debit) flows. To handle ambiguous "
-    "transactions, a confidence threshold mechanism routes low-confidence predictions to the Knowledge Base module "
-    "(Pool 3) for cross-validation using ERP-based forward chaining rules. Evaluation using 5-fold Stratified "
-    "Cross-Validation on real transaction data demonstrates that the TF-IDF and Linear SVM combination achieves "
-    "95.5% accuracy and a Macro-F1 score of 0.895, outperforming Random Forest (Macro-F1 0.776), SBERT (0.780), "
+    "21 Chart of Accounts (CoA) sub-categories aligned with 27 Charge objects in iDempiere 13 ERP. To handle "
+    "ambiguous transactions, a confidence threshold mechanism routes low-confidence predictions to the Knowledge "
+    "Base module (Pool 3), complemented by a persistent feedback loop stored in Supabase (nlp_feedback). Evaluation "
+    "using 5-fold Stratified Cross-Validation on real transaction data demonstrates that TF-IDF with Linear SVM "
+    "achieves 95.5% accuracy and a Macro-F1 score of 0.895, outperforming Random Forest (0.776), SBERT (0.780), "
     "and FinBERT (0.771; statistically significant at p = 0.0168). At the optimal threshold of 0.72, the NLP module "
-    "automatically classifies 82.80% of transactions with 99.57% accuracy while successfully filtering 93.3% of "
-    "misclassifications to Pool 3. The hybrid integration of Pool 2 and Pool 3 achieves an Overall System Coverage "
-    "of 94.62% with a combined accuracy of 98.11%, leaving only 5.38% of transactions requiring manual review by "
-    "finance staff."
+    "automatically classifies 82.80% of transactions with 99.57% accuracy while filtering 93.3% of misclassifications "
+    "to Pool 3, achieving an Overall System Coverage of 94.62% (combined accuracy 98.11%). In a 5-round active "
+    "learning evaluation, the feedback loop improves hold-out accuracy on unseen transactions from 65.59% to 88.17%."
 )
+
+DAFTAR_GAMBAR_ITEMS = [
+    "Gambar 2.1 Desain Arsitektur Sistem Terintegrasi 3 Pool SIREKON",
+    "Gambar 2.2 Alur Proses Detail Pipeline NLP Modul Pool 2",
+    "Gambar 3.1 Diagram Metodologi Penelitian",
+    "Gambar 4.1 Confusion Matrix 5-Fold Cross-Validation pada 14 Sub-Kategori CoA",
+    "Gambar 4.2 Perbandingan Performa Model Klasifikasi pada 5-Fold Cross-Validation",
+    "Gambar 4.3 Kurva Optimasi Confidence Threshold terhadap Akurasi, Macro-F1, dan Coverage",
+]
+
+DAFTAR_TABEL_ITEMS = [
+    "Tabel 2.1 Klaster Klasifikasi Teks Keuangan dan Perbankan",
+    "Tabel 2.2 Klaster Perbandingan Algoritme Machine Learning Finansial",
+    "Tabel 2.3 Keterkaitan Penelitian 3 (Aluffi et al., 2025)",
+    "Tabel 4.1 Daftar Modul dan Berkas Implementasi Pool 2",
+    "Tabel 4.2 Distribusi Sampel Data Transaksi Riil per Sub-Kategori CoA",
+    "Tabel 4.3 Hasil Pengukuran Performa Tahap Praproses Teks dan Ekstraksi Fitur",
+    "Tabel 4.4 Perbandingan Kinerja Klasifikasi terhadap Baseline pada 5-Fold Cross-Validation",
+    "Tabel 4.5 Kinerja Klasifikasi per Sub-Kategori CoA pada Model Terbaik",
+    "Tabel 4.6 Perbandingan Performa Empat Model Klasifikasi pada 5-Fold Cross-Validation",
+    "Tabel 4.7 Perbandingan Kernel Linear dan RBF pada Berbagai Skema Validasi dan Fitur",
+    "Tabel 4.8 Hasil Pencarian Nilai Ambang Confidence Threshold",
+    "Tabel 4.9 Hasil Pengukuran Performa Confidence Routing dan Integrasi Knowledge Base",
+    "Tabel 4.10 Hasil Evaluasi Pembelajaran Berkelanjutan (Active Learning) 5 Putaran pada Hold-Out Teks Baru",
+    "Tabel 4.11 Hasil Evaluasi Lintas-Bank dan Kompatibilitas Format Lima Bank",
+]
 
 
 def w(tag):
@@ -91,8 +116,7 @@ def w(tag):
 
 
 def bersihkan_latex(teks):
-    """Ubah notasi LaTeX sederhana ($\\alpha = 0,05$, dll.) menjadi karakter Unicode bersih untuk Word."""
-    teks = teks.replace(r"\alpha", "α").replace(r"\tau^*", "τ*").replace(r"\tau", "τ")
+    teks = teks.replace(r"\alpha", "α").replace(r"\tau^*", "τ∗").replace(r"\tau", "τ")
     teks = re.sub(r"\$([^$]+)\$", r"\1", teks)
     return teks
 
@@ -101,7 +125,33 @@ def get_p_text(p):
     return "".join(t.text or "" for t in p.findall(f".//{w('t')}")).strip()
 
 
-def set_p_text_keep_first_rpr(p, new_text):
+def _apply_tnr_rpr(rPr, size_half_pt=24, bold=False, italic=False, highlight=False):
+    rFonts = rPr.find(w("rFonts"))
+    if rFonts is None:
+        rFonts = ET.SubElement(rPr, w("rFonts"))
+    rFonts.set(w("ascii"), "Times New Roman")
+    rFonts.set(w("hAnsi"), "Times New Roman")
+    rFonts.set(w("cs"), "Times New Roman")
+    sz = rPr.find(w("sz"))
+    if sz is None:
+        sz = ET.SubElement(rPr, w("sz"))
+    sz.set(w("val"), str(size_half_pt))
+    szCs = rPr.find(w("szCs"))
+    if szCs is None:
+        szCs = ET.SubElement(rPr, w("szCs"))
+    szCs.set(w("val"), str(size_half_pt))
+    if bold:
+        ET.SubElement(rPr, w("b"))
+        ET.SubElement(rPr, w("bCs"))
+    if italic:
+        ET.SubElement(rPr, w("i"))
+        ET.SubElement(rPr, w("iCs"))
+    if highlight:
+        hl = ET.SubElement(rPr, w("highlight"))
+        hl.set(w("val"), "yellow")
+
+
+def set_p_text_keep_first_rpr(p, new_text, highlight=False):
     runs = p.findall(w("r"))
     first_rpr = None
     if runs:
@@ -111,11 +161,27 @@ def set_p_text_keep_first_rpr(p, new_text):
     for r in list(runs):
         p.remove(r)
     new_r = ET.SubElement(p, w("r"))
-    if first_rpr is not None:
-        new_r.append(first_rpr)
+    rPr = first_rpr if first_rpr is not None else ET.Element(w("rPr"))
+    if highlight:
+        old_hl = rPr.find(w("highlight"))
+        if old_hl is not None:
+            rPr.remove(old_hl)
+        hl = ET.SubElement(rPr, w("highlight"))
+        hl.set(w("val"), "yellow")
+    new_r.append(rPr)
     t = ET.SubElement(new_r, w("t"))
     t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
     t.text = new_text
+
+
+def append_highlighted_note(p, note_text):
+    """Tambahkan kalimat penyesuaian berlatar kuning di akhir paragraf Bab 1-3 yang sudah ada."""
+    r = ET.SubElement(p, w("r"))
+    rPr = ET.SubElement(r, w("rPr"))
+    _apply_tnr_rpr(rPr, size_half_pt=24, highlight=True)
+    t = ET.SubElement(r, w("t"))
+    t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+    t.text = " " + note_text
 
 
 def set_num_pr(pPr, num_id, ilvl):
@@ -134,7 +200,6 @@ def ubah_proposal_jadi_buku_ta(body):
     for p in body.findall(f".//{w('p')}"):
         teks = get_p_text(p)
         pPr = p.find(w("pPr"))
-        # Pastikan Heading1 non-bab (LEMBAR PENGESAHAN, ABSTRAK, DAFTAR ISI, DAFTAR PUSTAKA, LAMPIRAN) diberi numId=0
         if pPr is not None:
             ps = pPr.find(w("pStyle"))
             if ps is not None and ps.attrib.get(w("val")) == "Heading1":
@@ -154,15 +219,53 @@ def ubah_proposal_jadi_buku_ta(body):
         elif "Disetujui oleh Tim Penguji Proposal Tugas Akhir" in teks:
             set_p_text_keep_first_rpr(p, "Disetujui oleh Tim Penguji Tugas Akhir :")
         elif teks == "Juni, 2026":
-            set_p_text_keep_first_rpr(p, "November, 2026")
+            set_p_text_keep_first_rpr(p, "Desember, 2026", highlight=True)
         elif teks.startswith("Proses rekonsiliasi keuangan penting untuk menjaga konsistensi"):
-            set_p_text_keep_first_rpr(p, ABSTRAK_ID_FINAL)
+            set_p_text_keep_first_rpr(p, ABSTRAK_ID_FINAL, highlight=True)
         elif teks.startswith("The financial reconciliation process is crucial for maintaining"):
-            set_p_text_keep_first_rpr(p, ABSTRAK_EN_FINAL)
+            set_p_text_keep_first_rpr(p, ABSTRAK_EN_FINAL, highlight=True)
         elif "Dalam penyusunan proposal tugas akhir ini" in teks:
             set_p_text_keep_first_rpr(p, teks.replace("Dalam penyusunan proposal tugas akhir ini", "Dalam penyusunan tugas akhir ini"))
         elif "mengusulkan pengembangan modul Natural Language Processing" in teks:
             set_p_text_keep_first_rpr(p, teks.replace("mengusulkan pengembangan", "mengembangkan").replace("Modul NLP akan menerapkan", "Modul NLP menerapkan"))
+        # --- PENYESUAIAN REALITA DI BAB 1.3 (BATASAN MASALAH) DENGAN HIGHLIGHT KUNING ---
+        elif teks.startswith("Penelitian hanya mendeteksi rekening koran dari bank BCA"):
+            append_highlighted_note(
+                p,
+                "[PENYESUAIAN IMPLEMENTASI] Data transaksi riil yang tersedia dari perusahaan mitra mencakup rekening aktif BCA dan Mandiri (606 baris); berdasarkan konfirmasi mitra (23 November 2026) bahwa rekening BSI tidak tersedia dan mutasi BRI kurang variatif, pengujian kompatibilitas format BNI, BRI, dan BSI dilengkapi menggunakan pembangkitan data simulasi berpola standar bank mengacu pada Aluffi et al. (2025)."
+            )
+        elif teks.startswith("Klasifikasi transaksi dibatasi pada dua kategori utama"):
+            append_highlighted_note(
+                p,
+                "[PENYESUAIAN IMPLEMENTASI] Pada implementasi aktual, kategori diturunkan secara terstruktur ke dalam 21 sub-kategori berbasis Chart of Accounts (CoA) mitra (17 aktif di model awal dan 4 siap pakai lewat feedback learning) yang telah diselaraskan dengan 27 objek Charge pada ERP iDempiere 13 Avolut."
+            )
+        elif teks.startswith("Keluaran akhir dari penelitian ini berupa modul NLP yang dikemas"):
+            append_highlighted_note(
+                p,
+                "[PENYESUAIAN IMPLEMENTASI] Modul NLP diintegrasikan secara langsung (in-memory) pada backend FastAPI (di-deploy pada Microsoft Azure) yang melayani antarmuka web React (Vercel) bersama modul Pool 1 dan Pool 3, dilengkapi penyimpanan pembelajaran koreksi persisten pada Supabase (nlp_feedback)."
+            )
+        # --- PENYESUAIAN REALITA DI BAB 3 (METODOLOGI) DENGAN HIGHLIGHT KUNING ---
+        elif teks.startswith("Untuk mengukur tingkat kesepakatan antara peneliti dan domain expert"):
+            append_highlighted_note(
+                p,
+                "[PENYESUAIAN IMPLEMENTASI] Pada pelaksanaan aktual bersama mitra, validasi dilaksanakan melalui peninjauan langsung (expert walkthrough) pada 23 November 2026 dan konfirmasi resmi 27 objek Charge ERP pada 27 November 2026; lembar 121 sampel Excel tetap disiapkan apabila diperlukan perhitungan numerik Cohen's Kappa formal."
+            )
+        elif teks == "Kernel: RBF (Radial Basis Function)":
+            set_p_text_keep_first_rpr(
+                p,
+                "Kernel: RBF (rancangan awal) dan Linear (terpilih secara empiris pada Bab 4.5.1 karena mengungguli RBF di seluruh skenario uji dengan selisih Macro-F1 0,09-0,15).",
+                highlight=True,
+            )
+        elif teks.startswith("FinBERT digunakan untuk menguji apakah domain-specific language model"):
+            append_highlighted_note(
+                p,
+                "[PENYESUAIAN IMPLEMENTASI] Pada evaluasi dataset riil (558 baris), SBERT dan FinBERT digunakan sebagai ekstraktor embedding dengan Logistic Regression agar tidak mengalami overfitting."
+            )
+        elif teks.startswith("Strategi hybrid ini memastikan bahwa meskipun model SVM kurang percaya diri"):
+            append_highlighted_note(
+                p,
+                "[PENAMBAHAN IMPLEMENTASI] Sesuai arahan mitra dan dosen pembimbing, sistem juga dilengkapi mekanisme pembelajaran berkelanjutan (feedback loop) pada tabel Supabase nlp_feedback sehingga setiap koreksi pengguna (baik confidence >= 0,72 maupun < 0,72) langsung melatih ulang model."
+            )
 
     # Hapus Subbab 3.3 Rencana Jadwal Pelaksanaan Penelitian + Tabel 3.1 di Bab 3
     children = list(body)
@@ -180,63 +283,105 @@ def ubah_proposal_jadi_buku_ta(body):
             body.remove(el)
 
 
-def tambah_runs(p, teks):
-    teks = bersihkan_latex(teks)
-    pola = re.compile(r"(\*\*\*[^*]+\*\*\*|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)")
-    pos = 0
-    for m in pola.finditer(teks):
-        if m.start() > pos:
-            _run(p, teks[pos:m.start()])
-        seg = m.group(0)
-        if seg.startswith("***"):
-            _run(p, seg[3:-3], bold=True, italic=True)
-        elif seg.startswith("**"):
-            _run(p, seg[2:-2], bold=True)
-        elif seg.startswith("*"):
-            _run(p, seg[1:-1], italic=True)
-        else:
-            _run(p, seg[1:-1], italic=True)
-        pos = m.end()
-    if pos < len(teks):
-        _run(p, teks[pos:])
+def sisipkan_daftar_gambar_dan_tabel(body):
+    """Mengisi halaman DAFTAR GAMBAR dan DAFTAR TABEL tepat di bawah Heading1 masing-masing."""
+    def _buat_baris_daftar(teks):
+        p = ET.Element(w("p"))
+        pPr = ET.SubElement(p, w("pPr"))
+        sp = ET.SubElement(pPr, w("spacing"))
+        sp.set(w("before"), "0")
+        sp.set(w("after"), "60")
+        sp.set(w("line"), "360")
+        sp.set(w("lineRule"), "auto")
+        r = ET.SubElement(p, w("r"))
+        rPr = ET.SubElement(r, w("rPr"))
+        _apply_tnr_rpr(rPr, size_half_pt=24)
+        t = ET.SubElement(r, w("t"))
+        t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
+        t.text = teks
+        return p
+
+    # Insert DAFTAR TABEL dulu (indeks lebih besar agar tidak menggeser DAFTAR GAMBAR)
+    for target_heading, items in [("DAFTAR TABEL", DAFTAR_TABEL_ITEMS), ("DAFTAR GAMBAR", DAFTAR_GAMBAR_ITEMS)]:
+        children = list(body)
+        for idx, el in enumerate(children):
+            t = "".join(x.text or "" for x in el.findall(f".//{w('t')}")).strip().upper()
+            if t == target_heading and idx < 120:
+                for off, item in enumerate(items, start=1):
+                    body.insert(idx + off, _buat_baris_daftar(item))
+                break
 
 
-def _run(p, teks, bold=False, italic=False):
+def _run(p, teks, bold=False, italic=False, highlight=False, size_half_pt=24):
     if not teks:
         return
     r = ET.SubElement(p, w("r"))
     rPr = ET.SubElement(r, w("rPr"))
-    if bold:
-        ET.SubElement(rPr, w("b"))
-        ET.SubElement(rPr, w("bCs"))
-    if italic:
-        ET.SubElement(rPr, w("i"))
-        ET.SubElement(rPr, w("iCs"))
+    _apply_tnr_rpr(rPr, size_half_pt=size_half_pt, bold=bold, italic=italic, highlight=highlight)
     t = ET.SubElement(r, w("t"))
     t.set("{http://www.w3.org/XML/1998/namespace}space", "preserve")
     t.text = teks
 
 
+def tambah_runs(p, teks, highlight_all=False, size_half_pt=24):
+    """Parse ==highlight kuning==, ***bold italic***, **bold**, *italic*, dan `code`."""
+    teks = bersihkan_latex(teks)
+    # Pisah berdasarkan ==...== terlebih dahulu (non-greedy agar tanda '=' di dalam tetap tertangkap)
+    segmen_hl = re.split(r"(==.*?==)", teks)
+    pola_fmt = re.compile(r"(\*\*\*.*?\*\*\*|\*\*.*?\*\*|\*[^*\n]+?\*|`[^`\n]+?`)")
+    for seg_h in segmen_hl:
+        if not seg_h:
+            continue
+        is_hl = highlight_all or (seg_h.startswith("==") and seg_h.endswith("=="))
+        isi = seg_h[2:-2] if (seg_h.startswith("==") and seg_h.endswith("==")) else seg_h
+        pos = 0
+        for m in pola_fmt.finditer(isi):
+            if m.start() > pos:
+                _run(p, isi[pos:m.start()], highlight=is_hl, size_half_pt=size_half_pt)
+            seg = m.group(0)
+            if seg.startswith("***"):
+                _run(p, seg[3:-3], bold=True, italic=True, highlight=is_hl, size_half_pt=size_half_pt)
+            elif seg.startswith("**"):
+                inner_b = seg[2:-2]
+                sub_pos = 0
+                for sm in re.finditer(r"(\*[^*\n]+?\*|`[^`\n]+?`)", inner_b):
+                    if sm.start() > sub_pos:
+                        _run(p, inner_b[sub_pos:sm.start()], bold=True, highlight=is_hl, size_half_pt=size_half_pt)
+                    _run(p, sm.group(0)[1:-1], bold=True, italic=True, highlight=is_hl, size_half_pt=size_half_pt)
+                    sub_pos = sm.end()
+                if sub_pos < len(inner_b):
+                    _run(p, inner_b[sub_pos:], bold=True, highlight=is_hl, size_half_pt=size_half_pt)
+            elif seg.startswith("*"):
+                _run(p, seg[1:-1], italic=True, highlight=is_hl, size_half_pt=size_half_pt)
+            else:
+                _run(p, seg[1:-1], italic=True, highlight=is_hl, size_half_pt=size_half_pt)
+            pos = m.end()
+        if pos < len(isi):
+            _run(p, isi[pos:], highlight=is_hl, size_half_pt=size_half_pt)
+
+
 def buat_heading_bab(judul):
-    """Persis menyamai XML BAB 2 TINJAUAN PUSTAKA & BAB 3 METODOLOGI (numId=21, ilvl=0)."""
     p = ET.Element(w("p"))
     pPr = ET.SubElement(p, w("pPr"))
     ps = ET.SubElement(pPr, w("pStyle"))
     ps.set(w("val"), "Heading1")
     set_num_pr(pPr, 21, 0)
+    sp = ET.SubElement(pPr, w("spacing"))
+    sp.set(w("before"), "0")
+    sp.set(w("after"), "240")
+    sp.set(w("line"), "360")
+    sp.set(w("lineRule"), "auto")
     ind = ET.SubElement(pPr, w("ind"))
     ind.set(w("left"), "0")
     ind.set(w("firstLine"), "708")
-    # Page break sebelum judul Bab baru
     r_br = ET.SubElement(p, w("r"))
     br = ET.SubElement(r_br, w("br"))
     br.set(w("type"), "page")
-    tambah_runs(p, judul)
+    tambah_runs(p, judul, size_half_pt=24)
     return p
 
 
 def buat_heading_subbab(judul, level=2):
-    """Persis menyamai XML Subbab 3.1/3.2 (level=2 -> ilvl=1) dan 3.2.1 (level=3 -> ilvl=2)."""
     p = ET.Element(w("p"))
     pPr = ET.SubElement(p, w("pPr"))
     ps = ET.SubElement(pPr, w("pStyle"))
@@ -245,63 +390,71 @@ def buat_heading_subbab(judul, level=2):
     sp = ET.SubElement(pPr, w("spacing"))
     sp.set(w("before"), "240")
     sp.set(w("after"), "120")
+    sp.set(w("line"), "360")
+    sp.set(w("lineRule"), "auto")
     ind = ET.SubElement(pPr, w("ind"))
     ind.set(w("left"), "1004")
     if level == 2:
         ind.set(w("hanging"), "720")
     else:
         rPr = ET.SubElement(pPr, w("rPr"))
-        ET.SubElement(rPr, w("b"))
-        ET.SubElement(rPr, w("bCs"))
-    tambah_runs(p, judul)
+        _apply_tnr_rpr(rPr, size_half_pt=24, bold=True)
+    tambah_runs(p, judul, size_half_pt=24)
     return p
 
 
 def buat_paragraf_isi(teks, judul_tabel=False, butir_list=False, center=False):
-    """Persis menyamai XML paragraf isi di Bab 3 (ind left=284, firstLine=720)."""
     p = ET.Element(w("p"))
     pPr = ET.SubElement(p, w("pPr"))
     sp = ET.SubElement(pPr, w("spacing"))
+    sp.set(w("line"), "360")  # 1.5 spacing (240 = single, 360 = 1.5)
+    sp.set(w("lineRule"), "auto")
     if judul_tabel:
         sp.set(w("before"), "180")
         sp.set(w("after"), "60")
         ind = ET.SubElement(pPr, w("ind"))
         ind.set(w("left"), "284")
-        tambah_runs(p, f"**{teks}**")
+        bersih = teks.strip()
+        if bersih.startswith("**") and bersih.endswith("**"):
+            bersih = bersih[2:-2]
+        elif bersih.startswith("*") and bersih.endswith("*"):
+            bersih = bersih[1:-1]
+        tambah_runs(p, f"**{bersih}**", size_half_pt=24)
         return p
     elif center:
-        sp.set(w("before"), "80")
-        sp.set(w("after"), "160")
+        sp.set(w("before"), "60")
+        sp.set(w("after"), "180")
         jc = ET.SubElement(pPr, w("jc"))
         jc.set(w("val"), "center")
-        tambah_runs(p, teks)
+        tambah_runs(p, teks, size_half_pt=24)
         return p
     elif butir_list:
-        sp.set(w("before"), "80")
-        sp.set(w("after"), "80")
+        sp.set(w("before"), "60")
+        sp.set(w("after"), "60")
+        jc = ET.SubElement(pPr, w("jc"))
+        jc.set(w("val"), "both")
         ind = ET.SubElement(pPr, w("ind"))
         ind.set(w("left"), "644")
         ind.set(w("hanging"), "360")
-        tambah_runs(p, teks)
+        tambah_runs(p, teks, size_half_pt=24)
         return p
     else:
-        sp.set(w("before"), "120")
+        sp.set(w("before"), "0")
         sp.set(w("after"), "120")
+        jc = ET.SubElement(pPr, w("jc"))
+        jc.set(w("val"), "both")
         ind = ET.SubElement(pPr, w("ind"))
         ind.set(w("left"), "284")
         ind.set(w("firstLine"), "720")
-        tambah_runs(p, teks)
+        tambah_runs(p, teks, size_half_pt=24)
         return p
 
 
 def buat_paragraf_gambar(r_id, img_path, doc_pr_id):
-    """Membuat elemen w:p yang berisi w:drawing inline untuk gambar PNG."""
     data = Path(img_path).read_bytes()
     w_px, h_px = struct.unpack("!II", data[16:24])
-    # Lebar gambar di halaman Word ~ 14.5 cm = 5220000 EMU
     cx = 5220000
     cy = int(cx * (h_px / max(1, w_px)))
-
     xml_str = (
         f'<w:p xmlns:w="{W_NS}" xmlns:wp="{WP_NS}" xmlns:a="{A_NS}" xmlns:pic="{PIC_NS}" xmlns:r="{R_NS}">'
         f'<w:pPr><w:spacing w:before="160" w:after="60"/><w:jc w:val="center"/></w:pPr>'
@@ -352,15 +505,16 @@ def buat_tabel(rows):
             sp = ET.SubElement(pPr, w("spacing"))
             sp.set(w("before"), "40")
             sp.set(w("after"), "40")
+            sp.set(w("line"), "276")
+            sp.set(w("lineRule"), "auto")
             if idx == 0:
-                tambah_runs(p, f"**{cell}**")
+                tambah_runs(p, f"**{cell}**", size_half_pt=20)
             else:
-                tambah_runs(p, cell)
+                tambah_runs(p, cell, size_half_pt=20)
     return tbl
 
 
 def parse_markdown(md_teks, daftar_gambar):
-    """Mengubah teks Markdown Bab 4 & Bab 5 menjadi daftar elemen XML Word."""
     elemen = []
     lines = md_teks.splitlines()
     i = 0
@@ -396,7 +550,6 @@ def parse_markdown(md_teks, daftar_gambar):
             elemen.append(buat_heading_subbab(judul, level=3))
             i += 1
         elif line.startswith("> "):
-            # Catatan internal draf dilewati pada dokumen Word resmi
             i += 1
         elif line.startswith("|"):
             rows = []
@@ -407,7 +560,7 @@ def parse_markdown(md_teks, daftar_gambar):
                 i += 1
             if rows:
                 elemen.append(buat_tabel(rows))
-        elif re.match(r"^Tabel\s+4\.\d+\s+", line):
+        elif re.match(r"^\*{0,2}Tabel\s+4\.\d+\s+", line):
             elemen.append(buat_paragraf_isi(line, judul_tabel=True))
             i += 1
         elif re.match(r"^\d+\.\s+", line):
@@ -423,19 +576,20 @@ def buat_html(md_teks):
     html = [
         "<!doctype html><html><head><meta charset='utf-8'><title>Abstrak, Bab 4 & Bab 5 - Siap Copy Paste ke Word</title>",
         "<style>body{font-family:'Times New Roman',serif;font-size:12pt;line-height:1.5;max-width:820px;margin:2em auto;text-align:justify}",
-        "h1,h2,h3{font-family:'Times New Roman',serif;text-align:left} table{border-collapse:collapse;width:100%;margin:12pt 0;font-size:11pt}",
+        "h1,h2,h3{font-family:'Times New Roman',serif;text-align:left} table{border-collapse:collapse;width:100%;margin:12pt 0;font-size:10.5pt}",
         "th,td{border:1px solid #000;padding:4px 8px;text-align:left} th{background:#f2f2f2;font-weight:bold}",
-        "figure{text-align:center;margin:16pt 0} figcaption{font-size:11pt;font-weight:bold;margin-top:6pt}</style></head><body>"
+        "mark{background:#fff59d;padding:0 2px} figure{text-align:center;margin:16pt 0} figcaption{font-size:11pt;font-weight:bold;margin-top:6pt}</style></head><body>"
     ]
     lines = md_teks.splitlines()
     i = 0
 
     def fmt(s):
         s = bersihkan_latex(s)
-        s = re.sub(r"\*\*\*([^*]+)\*\*\*", r"<b><i>\1</i></b>", s)
-        s = re.sub(r"\*\*([^*]+)\*\*", r"<b>\1</b>", s)
-        s = re.sub(r"\*([^*]+)\*", r"<i>\1</i>", s)
-        s = re.sub(r"`([^`]+)`", r"<i>\1</i>", s)
+        s = re.sub(r"==(.*?)==", r"<mark>\1</mark>", s)
+        s = re.sub(r"\*\*\*(.*?)\*\*\*", r"<b><i>\1</i></b>", s)
+        s = re.sub(r"\*\*(.*?)\*\*", r"<b>\1</b>", s)
+        s = re.sub(r"\*([^*\n]+?)\*", r"<i>\1</i>", s)
+        s = re.sub(r"`([^`\n]+?)`", r"<i>\1</i>", s)
         return s
 
     while i < len(lines):
@@ -499,13 +653,15 @@ def main():
     with zipfile.ZipFile(SRC_DOCX, "r") as zin:
         xml_bytes = zin.read("word/document.xml")
         rels_bytes = zin.read("word/_rels/document.xml.rels")
+        settings_bytes = zin.read("word/settings.xml")
         semua_item = {name: zin.read(name) for name in zin.namelist()
-                      if name not in ("word/document.xml", "word/_rels/document.xml.rels")}
+                      if name not in ("word/document.xml", "word/_rels/document.xml.rels", "word/settings.xml")}
 
     root = ET.fromstring(xml_bytes)
     body = root.find(w("body"))
 
     ubah_proposal_jadi_buku_ta(body)
+    sisipkan_daftar_gambar_dan_tabel(body)
 
     idx_insert = len(body) - 1
     for idx, child in enumerate(list(body)):
@@ -516,6 +672,12 @@ def main():
 
     for offset, el in enumerate(elemen):
         body.insert(idx_insert + offset, el)
+
+    # Aktifkan auto-updateFields saat Word dibuka agar Daftar Isi langsung refresh nomor halaman
+    settings_root = ET.fromstring(settings_bytes)
+    if settings_root.find(w("updateFields")) is None:
+        uf = ET.SubElement(settings_root, w("updateFields"))
+        uf.set(w("val"), "true")
 
     # Tambahkan relationship gambar baru ke word/_rels/document.xml.rels
     ET.register_namespace("", REL_PKG_NS)
@@ -529,6 +691,7 @@ def main():
 
     xml_out = ET.tostring(root, encoding="utf-8", xml_declaration=True)
     rels_out = ET.tostring(rels_root, encoding="utf-8", xml_declaration=True)
+    settings_out = ET.tostring(settings_root, encoding="utf-8", xml_declaration=True)
 
     for target_docx in [OUT_FINAL_DOCX, OUT_DOCX]:
         try:
@@ -537,6 +700,7 @@ def main():
                     zout.writestr(name, content)
                 zout.writestr("word/document.xml", xml_out)
                 zout.writestr("word/_rels/document.xml.rels", rels_out)
+                zout.writestr("word/settings.xml", settings_out)
             print(f"DOCX Buku TA Final tersimpan                     : {target_docx}")
         except PermissionError:
             alt = target_docx.with_name(target_docx.stem + "_Terbaru.docx")
@@ -545,6 +709,7 @@ def main():
                     zout.writestr(name, content)
                 zout.writestr("word/document.xml", xml_out)
                 zout.writestr("word/_rels/document.xml.rels", rels_out)
+                zout.writestr("word/settings.xml", settings_out)
             print(f"File sedang dibuka di Word, disimpan ke          : {alt}")
 
 

@@ -21,13 +21,40 @@
   .flow { font-family: Consolas, monospace; font-size: 9.6pt; background: #f6f6f6; border: 1px solid #ccc; padding: 8px 10px; white-space: pre-wrap; border-radius: 4px; page-break-inside: avoid; }
   ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
   li { margin: 2px 0; }
+  .hl { background: #fff59d; padding: 1px 4px; border-radius: 2px; font-weight: bold; }
   .q { font-weight: bold; color: #8a1c1c; margin-top: 10px; }
   .big { font-size: 12.5pt; font-weight: bold; }
 </style></head><body>
 
 <h1>Panduan Memahami Tugas Akhir Saya</h1>
 <div class="sub">Abrorus Shobah (5026231145) &middot; SIREKON Pool 2 &middot; Modul NLP untuk Klasifikasi Keterangan Transaksi Rekening Koran<br>
-Dibuat untuk persiapan sidang. Bahasa dibuat sesederhana mungkin; semua istilah dijelaskan saat pertama muncul.</div>
+<b>Edisi Update Bimbingan Bu Vivin &amp; Persiapan Sidang (Desember 2026)</b> &middot; Bahasa sederhana, semua angka terbaru &amp; daftar highlight kuning Buku TA.</div>
+
+<div class="box yel">
+<b>PANDUAN CEPAT BIMBINGAN BESOK KE BU VIVIN:</b><br>
+Di buku TA terbaru (<code>docs/Buku_TA_Final_Bab1_sd_Bab5.docx</code>), semua bagian yang <b>berubah dari rencana awal proposal</b> sudah diberi <span class="hl">highlight warna kuning</span> agar kamu gampang menunjukkannya ke Bu Vivin. Lihat <b>Bagian 0</b> di bawah ini untuk daftar lengkap poin kuning + cara menyampaikannya!
+</div>
+
+<h2>0. Daftar Poin Highlight Kuning di Buku TA (Bahan Bimbingan Besok)</h2>
+<p>Ini adalah <b>7 penyesuaian riil</b> yang terjadi saat pengerjaan dibandingkan proposal awal. Semuanya sudah ditulis jujur dengan opsi terbaik secara akademis dan diberi <span class="hl">latar kuning</span> di Bab 1, Bab 3, Bab 4, Bab 5, dan Abstrak:</p>
+<table>
+<tr><th>No</th><th>Lokasi di Buku TA</th><th>Rencana Awal (Proposal)</th><th>Kondisi Riil &amp; Opsi Terbaik yang Ditulis</th><th>Yang Perlu Ditanyakan / Dikonfirmasi ke Bu Vivin</th></tr>
+<tr><td><b>1</b></td><td>Bab 1.3, Bab 4.7, Bab 5</td><td>Data riil dari 5 bank (BCA, Mandiri, BNI, BRI, BSI).</td><td>Data riil mitra hanya <b>BCA (337) &amp; Mandiri (269) = 606 baris</b>. Saat meeting 23 Nov 2026, Pak Deptha mengonfirmasi BSI tidak tersedia &amp; BRI tidak variatif. Opsi terbaik: <b>BNI/BRI/BSI diuji dengan 270 data simulasi berpola standar bank</b> (mengacu Aluffi et al., 2025) untuk <i>uji kompatibilitas format &amp; zero-shot</i> (akurasi 84,4%&ndash;93,3%), bukan diklaim sebagai data riil.</td><td>Apakah penulisan jujur "data riil BCA+Mandiri + uji kompatibilitas simulasi BNI/BRI/BSI" di Bab 1.3 &amp; 4.7 sudah pas?</td></tr>
+<tr><td><b>2</b></td><td>Abstrak, Bab 1.3, Bab 4.1, Bab 4.8</td><td>2 kategori utama (<i>cash in</i> / <i>cash out</i>) &rarr; CoA umum.</td><td>Diturunkan menjadi <b>21 sub-kategori CoA</b> (17 aktif di model awal + 4 siap pakai lewat <i>feedback learning</i>) yang sudah <b>diselaraskan resmi dengan 27 objek Charge ERP iDempiere 13 Avolut</b> (konfirmasi tertulis 27 Nov 2026, termasuk kode akun <code>BANK_CHARGE 8.2.00.08</code> &amp; <code>BANK_INTEREST 8.2.00.10 / 1.1.08.08</code>).</td><td>Apakah penyelarasan 21 label NLP &rarr; 27 Charge iDempiere ini perlu dilampirkan tabel pemetaannya di Lampiran?</td></tr>
+<tr><td><b>3</b></td><td>Bab 3.2, Bab 4.5.1</td><td>SVM menggunakan kernel <b>RBF</b>.</td><td>Diimplementasikan &amp; diuji keduanya (<code>eksperimen_perbaikan.py</code>). <b>Kernel Linear menang telak di semua 4 skenario uji</b> dengan selisih Macro-F1 0,09&ndash;0,15 (0,873 vs 0,782; teks baru 0,737 vs 0,586). Dipilih Linear berbasis bukti empiris.</td><td>Apakah penyajian bukti empiris Linear vs RBF di Bab 4.5.1 sudah cukup kuat menjustifikasi perubahan dari RBF di proposal?</td></tr>
+<tr><td><b>4</b></td><td>Bab 3.2, Bab 4.4, Bab 4.8</td><td>Fine-tuning penuh SBERT &amp; FinBERT.</td><td>Dengan data riil 558 baris dan tanpa GPU, fine-tuning penuh rawan <i>overfitting</i>. Opsi terbaik: dievaluasi sebagai <b>ekstraktor fitur semantik (frozen embedding) + Logistic Regression</b>; dicatat transparan di keterbatasan &amp; saran lanjutan (IndoBERT).</td><td>Apakah penjelasan pemilihan <i>frozen embedding</i> sebagai pembanding di Bab 3 &amp; 4.4 sudah jelas?</td></tr>
+<tr><td><b>5</b></td><td>Bab 3.2, Bab 4.8</td><td>Validasi 20% sampel oleh pakar dengan perhitungan numerik <b>Cohen's Kappa</b>.</td><td>Pak Deptha sudah melakukan <b>validasi kualitatif langsung (<i>expert walkthrough</i>)</b> pada 23 Nov 2026 + Avolut mengonfirmasi 27 Charge ERP pada 27 Nov 2026, namun belum mengisi kolom Excel <code>label_validator</code>. <b>Jangan mengarang angka Kappa!</b> Lembar 121 sampel tetap siap jika wajib ada angka numerik.</td><td><b>Pertanyaan kunci:</b> Apakah <i>expert walkthrough</i> + konfirmasi tertulis ERP Avolut sudah cukup, atau Bu Vivin mewajibkan angka numerik Cohen's Kappa sebelum sidang?</td></tr>
+<tr><td><b>6</b></td><td>Abstrak, Bab 1.3, Bab 3.2, Bab 4.6B, Bab 5</td><td>Modul NLP statis sebagai prototipe web.</td><td>Sudah di-upgrade menjadi <b>sistem live terintegrasi</b>: React (<b>Vercel</b>) + FastAPI (<b>Azure</b>) + <b>Supabase (<code>nlp_feedback</code>)</b> + Sandbox <b>ERP iDempiere 13</b>. Ditambah mekanisme <b>pembelajaran berkelanjutan (<i>feedback loop / active learning</i>)</b> yang meningkatkan akurasi teks baru dari <b>65,59% &rarr; 88,17%</b> dalam 5 putaran!</td><td>Apakah penambahan subbab 4.6B (<i>Active Learning</i>) &amp; arsitektur produksi Vercel+Azure+Supabase sudah baik sebagai nilai tambah TA?</td></tr>
+<tr><td><b>7</b></td><td>Halaman Pengesahan &amp; Daftar Isi/Tabel/Gambar</td><td>Tanggal Juni 2026; Daftar Tabel &amp; Daftar Gambar masih kosong.</td><td>Diperbarui menjadi <b>Desember, 2026</b>; Daftar Gambar (6 item) &amp; Daftar Tabel (14 item) sudah diisi lengkap; Word diset <code>updateFields=true</code> agar Daftar Isi otomatis memperbarui nomor halaman saat dibuka.</td><td>Cek apakah format judul Bab 4&ndash;5, nomor tabel/gambar, dan margin A4 sudah sesuai template ITS.</td></tr>
+</table>
+
+<div class="box warn">
+<b>PERINGATAN PENTING SAAT BICARA DENGAN BU VIVIN (JANGAN SAMPAI SALAH UCAP LAGI!):</b>
+<ul>
+<li><b>JANGAN</b> pernah bilang "data dummy BNI/BRI/BSI dibuat dari FinBERT"! Yang benar: <b>data simulasi BNI/BRI/BSI dibuat pakai skrip pola format standar bank</b> (<code>src/simulasi_5bank_coa.py</code>) mengacu pada Aluffi et al. (2025). <b>FinBERT</b> adalah model <i>deep learning</i> pembanding untuk klasifikasi.</li>
+<li><b>JANGAN</b> mengarang angka Cohen's Kappa. Akui jujur bahwa validasi yang sudah terlaksana adalah <i>expert walkthrough</i> (23 Nov) dan konfirmasi 27 Charge ERP (27 Nov), dan lembar 121 sampel Excel siap jika Bu Vivin mewajibkan angka Kappa formal.</li>
+</ul>
+</div>
 
 <div class="box tip">
 <b>Tolong baca ini dulu.</b> Merasa bingung di tengah TA itu normal, karena TA kamu menggabungkan 5 hal sekaligus (data keuangan, pelabelan, NLP, machine learning, statistik). Kamu tidak perlu paham semuanya sedalam peneliti NLP. Yang perlu kamu kuasai untuk sidang adalah:
@@ -55,7 +82,7 @@ Semua itu ada di dokumen ini. Dua minggu belajar rutin sudah cukup (rencananya a
 <tr><td><b>2</b></td><td><b>Kamu (Abror)</b></td><td><b>NLP: menebak kategori akun dari teks keterangan + confidence</b></td><td>Daftar baris &rarr; daftar baris + <code>label</code>, <code>confidence</code>, <code>status</code></td></tr>
 <tr><td>3</td><td>Mario</td><td>Knowledge base + UI + cocokkan ke ERP, tangani transaksi yang kamu ragukan</td><td>Hasil Pool 2 &rarr; transaksi terkonfirmasi untuk rekonsiliasi</td></tr>
 </table>
-<p>Penyambungnya: backend FastAPI milik Mario memanggil fungsi Arya, lalu hasilnya langsung dioper ke fungsimu <code>klasifikasi_batch()</code> di <code>src/proses_json.py</code>. Tidak perlu server terpisah.</p>
+<p><b>Status Implementasi Live (Desember 2026):</b> Sistem SIREKON sudah <b>live end-to-end</b>: antarmuka web React berjalan di <b>Vercel</b> (<code>sirekon-rekonsiliasi.vercel.app</code>), backend FastAPI (yang memanggil fungsi Arya &rarr; fungsimu <code>klasifikasi_batch()</code> di <code>src/proses_json.py</code> secara <i>in-memory</i> &rarr; Pool 3 Mario) berjalan di <b>Microsoft Azure</b>, database &amp; memori belajar NLP tersimpan di <b>Supabase</b> (tabel <code>nlp_feedback</code>), dan integrasi pembayaran sudah diuji langsung ke <b>Sandbox ERP iDempiere 13 Avolut</b> (<code>dev-recon.midsuit.com</code>).</p>
 
 <h2>3. Satu transaksi, dari awal sampai akhir</h2>
 <p>Cara paling mudah memahami TA kamu: ikuti <b>satu baris</b> sampai selesai.</p>
@@ -89,7 +116,7 @@ LANGKAH E - Keputusan (routing)
 <table>
 <tr><th>Istilah</th><th>Arti sederhana</th></tr>
 <tr><td><b>Rekonsiliasi</b></td><td>Mencocokkan dua catatan (rekening koran bank vs catatan internal perusahaan) untuk memastikan angkanya sama.</td></tr>
-<tr><td><b>CoA (Chart of Accounts)</b></td><td>Daftar kode akun akuntansi milik perusahaan. Avolut punya 313 akun. Kamu merangkumnya jadi 19 kelompok (<code>SALARY</code>, <code>PAYABLE_VENDOR</code>, dst.).</td></tr>
+<tr><td><b>CoA (Chart of Accounts)</b></td><td>Daftar kode akun akuntansi milik perusahaan. Avolut punya 313 akun. Kamu memetakannya ke <b>21 sub-kategori NLP</b> (17 aktif di model awal + 4 siap pakai lewat <i>feedback learning</i>) yang sudah diselaraskan resmi dengan <b>27 objek Charge ERP iDempiere 13 Avolut</b>.</td></tr>
 <tr><td><b>NLP</b></td><td>Cabang AI agar komputer bisa membaca dan mengolah bahasa manusia. Di TA kamu: membaca teks keterangan transaksi.</td></tr>
 <tr><td><b>Klasifikasi</b></td><td>Tugas memasukkan sebuah data ke salah satu kelompok yang sudah ditentukan (di sini: memilih 1 dari belasan kategori akun).</td></tr>
 <tr><td><b>Machine learning</b></td><td>Program "belajar" dari contoh berlabel (teks + kategori yang benar), lalu menebak data baru. Tidak ditulis aturan satu per satu.</td></tr>
@@ -110,7 +137,8 @@ LANGKAH E - Keputusan (routing)
 <tr><td><b>Threshold (ambang)</b></td><td>Batas confidence. Di atas batas = otomatis; di bawah batas = dicek manusia/Pool 3. Punyamu 0,72.</td></tr>
 <tr><td><b>Cross-validation (5-fold)</b></td><td>Cara menguji adil: data dibagi 5 bagian; 4 bagian untuk belajar, 1 bagian untuk ujian, diulang 5 kali bergantian sampai setiap baris pernah jadi soal ujian.</td></tr>
 <tr><td><b>Imbalanced data</b></td><td>Jumlah contoh antar kategori timpang. Punyamu: <code>PAYABLE_VENDOR</code> 164 baris, sedangkan beberapa kategori hanya 5.</td></tr>
-<tr><td><b>Kappa (Cohen's)</b></td><td>Ukuran kesepakatan dua penilai setelah memperhitungkan faktor kebetulan. Dipakai untuk membuktikan labelmu dan label Pak Depta sejalan.</td></tr>
+<tr><td><b>Kappa (Cohen's)</b></td><td>Ukuran kesepakatan dua penilai setelah memperhitungkan faktor kebetulan. Di proposal direncanakan untuk validasi 20% sampel; pada pelaksanaan aktual terlaksana <i>expert walkthrough</i> &amp; konfirmasi resmi 27 Charge ERP (lembar 121 sampel tetap siap jika wajib dihitung).</td></tr>
+<tr><td><b>Feedback Loop / Active Learning</b></td><td>Mekanisme belajar berkelanjutan: saat user mengoreksi kategori yang salah di halaman Manual Review, koreksi itu disimpan ke <b>Supabase (<code>nlp_feedback</code>)</b>, diberi bobot 3&times; (<code>BOBOT_FEEDBACK = 3</code>), lalu model SVM dilatih ulang dan di-reload otomatis sehingga transaksi serupa berikutnya langsung ditebak benar.</td></tr>
 </table>
 
 <h2>5. Dari mana angka-angka itu? (Metrik dijelaskan pakai contoh)</h2>
@@ -150,8 +178,8 @@ LANGKAH E - Keputusan (routing)
 <li><b>Sparsity 99,28%</b> = hampir semua sel tabel angka bernilai 0 (rata-rata hanya sekitar 5 kata aktif per transaksi dari 754 kemungkinan). Landasan: García-Méndez dkk. (2020) menunjukkan teks pendek perbankan memang sparse, dan SVM cocok untuk kondisi itu (Cortes &amp; Vapnik, 1995).</li>
 </ul>
 
-<h3>5.6 Cohen's Kappa (belum ada angkanya, menunggu Pak Depta)</h3>
-<p>Dua orang melabeli 100 baris. Mereka kebetulan akan setuju sebagian walau asal tebak. Kappa membuang bagian "setuju karena kebetulan" itu. Skala Landis &amp; Koch (1977): 0,61-0,80 = <i>substansial</i>, 0,81-1,00 = hampir sempurna. Target proposalmu: &ge; 0,61. Skrip: <code>hitung_kappa.py</code>, bahan: <code>sampel_validasi_20persen.xlsx</code> (121 baris).</p>
+<h3>5.6 Validasi Pakar Domain &amp; Cohen's Kappa</h3>
+<p>Cohen's Kappa mengukur kesepakatan dua penilai setelah membuang faktor "setuju karena kebetulan" (Landis &amp; Koch, 1977: 0,61&ndash;0,80 = <i>substansial</i>). Pada pelaksanaan aktual, Pak Deptha melakukan <b>validasi kualitatif langsung (<i>expert walkthrough</i>)</b> pada 23 November 2026 dan tim Avolut (Pak Tegar) mengirimkan <b>konfirmasi teknis tertulis 27 objek Charge ERP</b> pada 27 November 2026. Namun kolom <code>label_validator</code> pada Excel <code>sampel_validasi_20persen.xlsx</code> (121 baris) belum diisi tertulis, sehingga angka Kappa belum dihitung. <b>Tanyakan ke Bu Vivin besok</b> apakah <i>expert walkthrough</i> + konfirmasi 27 Charge sudah cukup atau perlu meminta Pak Deptha mengisi lembar 121 sampel tersebut.</p>
 
 <h2>6. Kenapa 4 model dibandingkan, dan kenapa SVM yang dipilih?</h2>
 <p>Tujuan membandingkan bukan untuk "membuat 4 sistem", melainkan <b>membuktikan bahwa pilihan SVM bukan sekadar selera</b>. Kamu menguji dua kelompok pendekatan:</p>
@@ -210,6 +238,26 @@ Syarat 70% adalah <b>kebijakan kepraktisan yang kamu tetapkan</b> (bukan dari li
 </div>
 <p><b>Confidence itu dari mana?</b> SVM biasa hanya mengeluarkan "skor jarak ke garis". Kamu memakai kalibrasi (<code>CalibratedClassifierCV</code>) untuk mengubah skor itu menjadi probabilitas 0-1. Proposalmu menyebut sigmoid, implementasinya memakai kalibrasi sklearn yang prinsipnya serupa.</p>
 
+<h2>7B. Pembelajaran Berkelanjutan (Feedback Loop / Active Learning)</h2>
+<p>Ini fitur penting yang membuat modul NLP-mu <b>benar-benar bisa belajar dari koreksi pengguna</b> di produksi, bukan model statis:</p>
+<div class="flow">1. User mengoreksi kategori transaksi yang salah di WebApp (endpoint /konfirmasi atau /tolak)
+2. Backend memanggil catat_koreksi_tunggal() di src/proses_json.py
+   - Bisa menerima label NLP ("SALARY") MAUPUN kode akun CoA ("7.1.01.01") -&gt; otomatis dikonversi lewat resolve_label_nlp()
+3. Koreksi disimpan permanen ke database Supabase tabel `nlp_feedback` (ada fallback CSV lokal jika offline)
+4. Model SVM dilatih ulang cepat dengan bobot koreksi 3x (BOBOT_FEEDBACK = 3) agar pola baru langsung dipelajari
+5. Backend memanggil reload_nlp_model() -&gt; transaksi serupa berikutnya langsung ditebak benar (tidak hilang walau server Azure restart!)</div>
+<p><b>Bukti Eksperimen 5 Putaran (<code>src/uji_active_learning.py</code> pada 93 teks baru / <i>hold-out</i>):</b></p>
+<table>
+<tr><th>Putaran</th><th>Total Data Latih</th><th>Jumlah Dikoreksi</th><th>Akurasi Hold-Out</th><th>Macro-F1 Hold-Out</th></tr>
+<tr><td>Putaran 0 (Model Awal)</td><td>84</td><td>0</td><td>65,59%</td><td>0,4992</td></tr>
+<tr><td>Putaran 1</td><td>105</td><td>21 transaksi</td><td>63,44%</td><td>0,5718</td></tr>
+<tr><td>Putaran 2</td><td>129</td><td>24 transaksi</td><td>67,74%</td><td>0,7218</td></tr>
+<tr><td>Putaran 3</td><td>137</td><td>8 transaksi</td><td>67,74%</td><td>0,7218</td></tr>
+<tr><td>Putaran 4</td><td>140</td><td>3 transaksi</td><td><b>88,17%</b></td><td><b>0,7929</b></td></tr>
+<tr><td><b>Putaran 5 (Akhir)</b></td><td><b>145</b></td><td><b>5 transaksi (total 61)</b></td><td><b>88,17% (+22,58%)</b></td><td><b>0,7929 (+0,2937)</b></td></tr>
+</table>
+<div class="box"><b>Nilai jual saat bimbingan/sidang:</b> Meskipun data latih awal hanya 558 baris (sehingga akurasi teks baru awalnya 65,59%), mekanisme <i>feedback loop</i> persisten di Supabase membuktikan model terus membaik hingga <b>88,17%</b> hanya dalam 5 siklus koreksi ringan, dan beban review manual terus menyusut!</div>
+
 <h2>8. Rangkuman hasil: angka, sumber, artinya</h2>
 <table>
 <tr><th>Angka</th><th>Artinya</th><th>Sumber (skrip &rarr; file)</th></tr>
@@ -221,6 +269,8 @@ Syarat 70% adalah <b>kebijakan kepraktisan yang kamu tetapkan</b> (bukan dari li
 <tr><td>Teks baru: akurasi 84,3%, F1 0,737</td><td>Skenario ketat, teks identik tidak boleh bocor</td><td><code>hasil_eksperimen_perbaikan.csv</code></td></tr>
 <tr><td>Threshold 0,72: coverage 82,8%, akurasi 99,57%</td><td>Titik optimal pencarian</td><td><code>hasil_threshold_coa.csv</code></td></tr>
 <tr><td>KB Resolution 68,75%; Overall Coverage 94,62%; akurasi gabungan 98,11%</td><td>Dari 96 transaksi yang dirujuk, 66 terselesaikan aturan simulasi Pool 3</td><td><code>hasil_metrik_routing_kb.csv</code></td></tr>
+<tr><td>Active learning 5 putaran: akurasi 65,59% &rarr; 88,17%, F1 0,4992 &rarr; 0,7929</td><td>Bukti <i>feedback loop</i> belajar dari koreksi user pada 93 teks baru</td><td><code>uji_active_learning.py</code></td></tr>
+<tr><td>21 label NLP &rarr; 27 Charge ERP iDempiere 13</td><td>Penyelarasan resmi akun &amp; integrasi sandbox <code>dev-recon.midsuit.com</code></td><td><code>kategori_keuangan.py</code>, <code>erp_sandbox_client.py</code></td></tr>
 <tr><td>Zero-shot BNI/BRI/BSI: akurasi 84-93%</td><td>Model dilatih di BCA+Mandiri, diuji di data simulasi tiga bank itu</td><td><code>hasil_evaluasi_5bank.csv</code></td></tr>
 </table>
 
@@ -266,8 +316,9 @@ Syarat 70% adalah <b>kebijakan kepraktisan yang kamu tetapkan</b> (bukan dari li
 <p>Data timpang. Baseline sederhana saja sudah akurasi 56% tetapi F1 0,106. Macro-F1 memberi bobot sama pada semua kategori.</p>
 <div class="q">Apa itu p-value 0,0168?</div>
 <p>Peluang selisih sebesar itu terjadi kebetulan hanya sekitar 1,7%. Karena di bawah 0,05, perbedaan SVM dan FinBERT dianggap nyata.</p>
-<div class="q">Apa saja yang belum selesai?</div>
-<p>Nilai kappa (menunggu validasi Pak Depta), integrasi dan pengujian langsung bersama Pool 3 (angka KB masih simulasi), serta data riil bank selain BCA dan Mandiri. Jujur menyebut ini menunjukkan kamu paham batas penelitianmu.</p>
+<div class="q">Apa saja yang sudah selesai vs keterbatasan yang tersisa?</div>
+<p><b>Sudah selesai &amp; live:</b> pipeline NLP lengkap, perbandingan 4 model + uji statistik, optimasi threshold 0,72, <i>feedback loop</i> persisten di Supabase (<code>nlp_feedback</code>), penyelarasan 21 label &rarr; 27 Charge iDempiere 13, serta integrasi penuh dengan Pool 1 &amp; Pool 3 yang sudah live di Vercel + Azure.<br>
+<b>Keterbatasan yang dicatat jujur:</b> validasi pakar baru berbentuk <i>expert walkthrough</i> &amp; konfirmasi 27 Charge (belum angka numerik Cohen's Kappa), angka KB Resolution 68,75% berasal dari simulasi aturan, dan data riil baru mencakup BCA &amp; Mandiri (BNI/BRI/BSI masih simulasi format).</p>
 
 <h2>11. Rencana belajar sampai sidang (Desember)</h2>
 <table>
@@ -301,8 +352,10 @@ Syarat 70% adalah <b>kebijakan kepraktisan yang kamu tetapkan</b> (bukan dari li
 <tr><td>Linear vs RBF, teks baru</td><td><code>src/eksperimen_perbaikan.py</code></td></tr>
 <tr><td>Threshold 0,72</td><td><code>src/threshold_coa.py</code>, <code>data/hasil_threshold_coa.csv</code></td></tr>
 <tr><td>Metrik routing dan KB</td><td><code>src/evaluasi_routing_kb.py</code></td></tr>
+<tr><td>Pemetaan 21 label NLP &rarr; 27 Charge ERP &amp; konversi CoA</td><td><code>src/kategori_keuangan.py</code>, <code>src/erp_sandbox_client.py</code></td></tr>
+<tr><td>Feedback learning (Supabase <code>nlp_feedback</code>) &amp; Active Learning</td><td><code>src/feedback_learning.py</code>, <code>src/uji_active_learning.py</code></td></tr>
 <tr><td>Integrasi dengan Mario/Arya</td><td><code>src/proses_json.py</code></td></tr>
-<tr><td>Isi buku</td><td><code>docs/Buku_TA_Final_Bab1_sd_Bab5.docx</code></td></tr>
+<tr><td>Isi buku (dengan highlight kuning)</td><td><code>docs/Buku_TA_Final_Bab1_sd_Bab5.docx</code></td></tr>
 </table>
 
 <p class="sub">Kamu sudah membangun pipeline NLP lengkap, membandingkan 4 model dengan uji statistik, dan menentukan ambang keputusan secara empiris. Yang tersisa adalah memahami dan menceritakannya, dan itu bisa dilatih.</p>
