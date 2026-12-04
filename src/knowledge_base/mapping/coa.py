@@ -13,7 +13,8 @@ COA_PATH = BASE_DIR / "data" / "CoA.xlsx"
 #   - Uang keluar ke vendor     → debit Hutang Dagang 2.1.01.01, bukan expense
 #   - Transfer antar rekening   → 1.1.02.98 (Cross Account Bank)
 #
-# Akun yang belum ada di CoA mitra diberi tanda PERLU_REVIEW.
+# Akun yang belum ada di CoA mitra sebelumnya diberi tanda PERLU_REVIEW.
+# Per 3 Des 2026 sebagian besar sudah dikonfirmasi Avolut.
 # ---------------------------------------------------------------------------
 MAPPING_LAMA_KE_COA = {
     # Pajak — Tax Payable summary (2.1.05) ada, tapi posting hanya VAT-Out (2.1.05.01).
@@ -31,10 +32,10 @@ MAPPING_LAMA_KE_COA = {
     # BBM/Tol: 6.2.04.01 (transport produksi) vs 7.1.04.01 (transport sales). Default produksi.
     "6-3100": "6.2.04.01",    # Transport-Transport.Out (produksi)
 
-    # Perbankan — tidak ada akun biaya bank, bunga, atau tolakan di CoA mitra
-    "6-1100": "8.2.00.08",    # Bank Charge (biaya admin bank)
-    "6-8000": "8.2.00.08",    # Bank Charge (biaya tolakan)
-    "4-3000": "8.2.00.10",    # Bank Interest (bunga bank/jasa giro)
+    # Perbankan — kode akun dari konfirmasi Avolut (3 Des 2026)
+    "6-1100": "7.3.01.10",    # Bank Administration Fee (biaya admin bank)
+    "6-8000": "1.1.02.98",    # Cross Account Bank (tolakan kliring/transfer)
+    "4-3000": "7.3.01.14",    # Bank Interest Expense (bunga bank/jasa giro)
 
     # Vendor & Customer (contra account / akun lawan)
     "6-5000": "2.1.01.01",    # Trade Payable - 3rd Party (bayar vendor)
@@ -70,10 +71,30 @@ MAPPING_LABEL_NLP_KE_COA = {
     "OTHER_EXPENSE": "7.3.01.08",       # Other Expenses
     "TRAVEL": "7.1.03.01",             # Travel Expense (Operating Expenses)
     "INSURANCE": "7.1.09.01",          # Insurance (Operating Expenses)
-    "TAX": "2.1.05.01",                # VAT Out (PPN Keluaran)
-    "BANK_CHARGE": "8.2.00.08",        # Bank Charge
-    "BANK_INTEREST": "8.2.00.10",      # Bank Interest
+    "TAX": "2.1.05.01",                # VAT Out (PPN Keluaran) — fallback umum
+    "BANK_CHARGE": "7.3.01.10",        # Bank Administration Fee
+    "BANK_INTEREST": "7.3.01.14",      # Bank Interest Expense
     "EMP_BENEFIT": "7.1.02.01",        # Employee Benefit (Operating Expenses)
+
+    # Label baru dari konfirmasi Avolut (3 Des 2026)
+    "ADM": "7.3.01.10",               # Biaya administrasi bank
+    "MTR": "7.3.01.11",               # Materai
+    "BPJSKES": "7.3.01.12",           # BPJS Kesehatan
+    "BPJSKET": "7.3.01.13",           # BPJS Ketenagakerjaan
+    "PPH21": "2.1.04.01",             # Withholding Tax Art.21-Employee
+    "PPH15": "2.1.04.03",             # Withholding Tax Art.15
+    "PPH23": "2.1.04.04",             # Withholding Tax Art.23
+    "PPH26": "2.1.04.05",             # Withholding Tax Art.26
+    "PPH4_2": "2.1.04.06",            # Withholding Tax Art.4(2)
+    "PPH29": "2.1.04.07",             # Withholding Tax Art.29
+    "PPNM": "1.1.08.09",              # Prepaid Tax: VAT in-Local (PPN Masukan)
+    "PPNK": "2.1.05.01",              # Tax Payable: VAT-Out (PPN Keluaran)
+    "TOLAKAN": "1.1.02.98",           # Cross Account Bank (tolakan kliring)
+    "BUNGA": "7.3.01.14",             # Bank Interest Expense
+    "SEWA_CS": "7.3.01.15",           # Cold Storage Rent
+    "COLD_STORAGE": "7.3.01.16",      # Cold Storage Expense
+    "JASA_SEWA": "7.3.01.17",         # General Rental Service
+    "SALDO_MIN": "7.3.01.18",         # Minimum Balance Fee
 }
 
 # Akun bank per institusi (sisi bank dari jurnal)

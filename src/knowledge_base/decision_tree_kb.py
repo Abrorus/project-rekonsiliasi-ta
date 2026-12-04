@@ -28,16 +28,28 @@ except ImportError:
 
 DECISION_TREE = {
     "perpajakan_negara": {
-        "keywords": ["penerimaan negara", "pajak", "setoran negara", "pph", "ppn", "mpn"],
+        "keywords": ["penerimaan negara", "pajak", "setoran negara", "pph", "ppn", "mpn",
+                     "pph 21", "pph 23", "pph 15", "pph 26", "pph 29", "pph 4"],
         "sub_rules": [
-            (["penerimaan negara", "pajak", "setoran negara", "pph", "ppn", "mpn"], "PERLU_REVIEW")  # Pajak — akun posting belum pasti di CoA mitra
+            (["pph 21", "pph21"], "2.1.04.01"),           # Withholding Tax Art.21
+            (["pph 15", "pph15"], "2.1.04.03"),           # Withholding Tax Art.15
+            (["pph 23", "pph23"], "2.1.04.04"),           # Withholding Tax Art.23
+            (["pph 26", "pph26"], "2.1.04.05"),           # Withholding Tax Art.26
+            (["pph 4", "pph4(2)", "pph 4(2)"], "2.1.04.06"),  # Withholding Tax Art.4(2)
+            (["pph 29", "pph29"], "2.1.04.07"),           # Withholding Tax Art.29
+            (["ppn masukan", "ppn in", "ppnm"], "1.1.08.09"),  # PPN Masukan
+            (["ppn keluaran", "ppn out", "ppnk"], "2.1.05.01"),  # PPN Keluaran
+            (["pph"], "2.1.04.01"),                       # PPh default → Art.21
+            (["ppn", "mpn"], "2.1.05.01"),                # PPN default → Keluaran
+            (["penerimaan negara", "pajak", "setoran negara"], "2.1.05.01")  # Pajak umum → PPN Keluaran
         ]
     },
     "bpjs": {
-        # 'bpjs kesehat' tetap dipertahankan karena keterangan BCA terpotong ("07004/BPJS KESEHAT")
         "keywords": ["bpjs", "bpjs tk", "bpjs kesehat", "bpjs kesehatan", "jamsostek"],
         "sub_rules": [
-            (["bpjs tk", "bpjs kesehat", "bpjs kesehatan", "bpjs", "jamsostek"], "PERLU_REVIEW")  # BPJS — akun belum ada di CoA mitra
+            (["bpjs tk", "jamsostek", "bpjs ketenagakerjaan"], "7.3.01.13"),  # BPJS Ketenagakerjaan
+            (["bpjs kesehat", "bpjs kesehatan"], "7.3.01.12"),                # BPJS Kesehatan
+            (["bpjs"], "7.3.01.12")                                           # BPJS default → Kesehatan
         ]
     },
     "setoran_tunai": {
@@ -53,16 +65,18 @@ DECISION_TREE = {
             "jasa giro", "bunga simpanan", "saldo min", "peng saldo min"
         ],
         "sub_rules": [
-            (["biaya adm", "adm bank", "biaya transfer", "biaya txn", "ba jasa", "admin", "biaya bank", "saldo min", "peng saldo min"], "PERLU_REVIEW"),  # Biaya Admin Bank
-            (["tolakan", "nd-biaya tolakan", "nd-lainnya"], "PERLU_REVIEW"),  # Biaya Tolakan
-            (["bunga bank", "jasa giro", "bunga simpanan"], "PERLU_REVIEW")   # Bunga Bank
+            (["saldo min", "peng saldo min"], "7.3.01.18"),                   # Minimum Balance Fee
+            (["materai", "mtr", "meterai"], "7.3.01.11"),                     # Stamp Duty
+            (["biaya adm", "adm bank", "biaya transfer", "biaya txn", "ba jasa", "admin", "biaya bank"], "7.3.01.10"),  # Bank Administration Fee
+            (["tolakan", "nd-biaya tolakan", "nd-lainnya"], "1.1.02.98"),     # Cross Account Bank (tolakan)
+            (["bunga bank", "jasa giro", "bunga simpanan"], "7.3.01.14")      # Bank Interest Expense
         ]
     },
     "pendapatan_sewa": {
         "keywords": ["sewa cs", "cold storage", "jasa sewa", "sewa tempat"],
         "context_rules": [
-            {"jenis": "CR", "kode": "PERLU_REVIEW"},  # Pendapatan Sewa Cold Storage / Tempat
-            {"jenis": "DB", "kode": "PERLU_REVIEW"}   # Biaya Sewa
+            {"jenis": "CR", "kode": "7.3.01.15"},  # Cold Storage Rent (pendapatan sewa)
+            {"jenis": "DB", "kode": "7.3.01.16"}   # Cold Storage Expense (biaya)
         ]
     },
     "operasional": {
@@ -183,8 +197,8 @@ def klasifikasi_kb(input_data, jenis=None, mutasi=None, nlp_output=None):
                             "teks_input": teks,
                             "jenis": jenis_norm,
                             "mutasi": mutasi,
-                            "kode_akun": "PERLU_REVIEW",
-                            "kategori_prediksi": "PERLU_REVIEW - Biaya Administrasi Perbankan",
+                            "kode_akun": "7.3.01.10",
+                            "kategori_prediksi": "7.3.01.10 - Bank Administration Fee",
                             "status": "KB_TEREALISASI",
                             "metode": f"KB Tree (perbankan -> Biaya Admin Transfer)"
                         }
@@ -205,8 +219,6 @@ def klasifikasi_kb(input_data, jenis=None, mutasi=None, nlp_output=None):
                     if jenis_norm == c_rule["jenis"]:
                         kode_akun = c_rule["kode"]
                         nama_akun = KATEGORI.get(kode_akun, {}).get("nama", "Akun Belum Terdaftar")
-                        if kode_akun == "PERLU_REVIEW":
-                            nama_akun = "Akun Belum Tersedia di CoA Mitra"
                         return {
                             "teks_input": teks,
                             "jenis": jenis_norm,
@@ -233,8 +245,6 @@ def klasifikasi_kb(input_data, jenis=None, mutasi=None, nlp_output=None):
                 for ciri_khas, kode_akun in data["sub_rules"]:
                     if _cek_keyword(ciri_khas):
                         nama_akun = KATEGORI.get(kode_akun, {}).get("nama", "Unknown")
-                        if kode_akun == "PERLU_REVIEW":
-                            nama_akun = "Akun Belum Tersedia di CoA Mitra"
                         return {
                             "teks_input": teks,
                             "jenis": jenis_norm,
