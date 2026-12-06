@@ -32,10 +32,29 @@ REPAIR_MAINT,Perbaikan & Pemeliharaan,keluar,6.2.15,Repair & Maintenance,Expense
 REPAIR_MAINT,Perbaikan & Pemeliharaan,keluar,7.1.15,Repair & Maintenance,Expense,OK
 OTHER_EXPENSE,"Biaya Lain-lain (donasi, hadiah, pelatihan, dll)",keluar,6.4.01,Others Expenses,Expense,OK
 OTHER_EXPENSE,"Biaya Lain-lain (donasi, hadiah, pelatihan, dll)",keluar,7.3.01,Others Expenses,Expense,OK
-TAX,Pajak & Setoran Negara,keluar,2.1.04,Withholding Tax,Liability,OK
-TAX,Pajak & Setoran Negara,keluar,2.1.05,Tax Payable,Liability,OK
-TAX,Pajak & Setoran Negara,keluar,1.1.08,Prepaid Tax,Asset,OK
-BANK_CHARGE,"Biaya Bank (admin, transfer, tolakan)",keluar,,,,BELUM ADA DI COA - tanyakan ke Pak Depta
+TAX,Pajak & Setoran Negara (Fallback Umum),keluar,2.1.04,Withholding Tax,Liability,OK
+TAX,Pajak & Setoran Negara (Fallback Umum),keluar,2.1.05,Tax Payable,Liability,OK
+TAX,Pajak & Setoran Negara (Fallback Umum),keluar,1.1.08,Prepaid Tax,Asset,OK
+BANK_CHARGE,Biaya Bank (Fallback Umum),keluar,7.3.01.10,,,KUNCI TIDAK DITEMUKAN DI COA
+BANK_CHARGE,Biaya Bank (Fallback Umum),keluar,8.2.00.08,,,KUNCI TIDAK DITEMUKAN DI COA
+PPH21,Withholding Tax Art.21-Employee (PPh 21),keluar,2.1.04.01,Withholding Tax:Art.21-Employee,Liability,OK
+PPH15,Withholding Tax Art.15 (PPh 15),keluar,2.1.04.03,Withholding Tax:Art.15,Liability,OK
+PPH23,Withholding Tax Art.23 (PPh 23),keluar,2.1.04.04,Withholding Tax:Art.23,Liability,OK
+PPH26,Withholding Tax Art.26 (PPh 26),keluar,2.1.04.05,Withholding Tax:Art.26,Liability,OK
+PPH4_2,Withholding Tax Art.4(2) (PPh Final),keluar,2.1.04.06,Withholding Tax:Art.4(2),Liability,OK
+PPH29,Withholding Tax Art.29 (PPh 29),keluar,2.1.04.07,Withholding Tax:Art.29,Liability,OK
+PPNM,Prepaid Tax: VAT in-Local (PPN Masukan),keluar,1.1.08.09,Prepaid Tax:VAT in-Local,Asset,OK
+PPNK,Tax Payable: VAT-Out (PPN Keluaran),keluar,2.1.05.01,Tax Payable:VAT-Out,Liability,OK
+BPJSKES,BPJS Kesehatan,keluar,7.3.01.12,,,KUNCI TIDAK DITEMUKAN DI COA
+BPJSKET,BPJS Ketenagakerjaan,keluar,7.3.01.13,,,KUNCI TIDAK DITEMUKAN DI COA
+ADM,Bank Administration Fee (Biaya Admin Bank),keluar,7.3.01.10,,,KUNCI TIDAK DITEMUKAN DI COA
+MTR,Stamp Duty (Materai),keluar,7.3.01.11,,,KUNCI TIDAK DITEMUKAN DI COA
+BUNGA,Bank Interest Expense (Bunga Bank),dua_arah,7.3.01.14,,,KUNCI TIDAK DITEMUKAN DI COA
+SALDO_MIN,Minimum Balance Fee (Biaya Saldo Minimum),keluar,7.3.01.18,,,KUNCI TIDAK DITEMUKAN DI COA
+TOLAKAN,Cross Account Bank (Tolakan Kliring/Transfer),dua_arah,1.1.02.98,Cross Account Bank**,Asset,OK
+SEWA_CS,Cold Storage Rent (Sewa Cold Storage),keluar,7.3.01.15,,,KUNCI TIDAK DITEMUKAN DI COA
+COLD_STORAGE,Cold Storage Expense (Biaya Cold Storage),keluar,7.3.01.16,,,KUNCI TIDAK DITEMUKAN DI COA
+JASA_SEWA,General Rental Service (Jasa Sewa Umum),keluar,7.3.01.17,,,KUNCI TIDAK DITEMUKAN DI COA
 RECEIVABLE_CUSTOMER,Penerimaan dari Customer (Piutang),masuk,1.1.04,Account Receivable,Asset,OK
 REVENUE_OTHER,Pendapatan Jasa/Lain-lain,masuk,4.1.01,Revenue,Revenue,OK
 CASH_DEPOSIT,Setoran Tunai,masuk,1.1.1.01,Cash on Hand:IDR,Asset,OK
@@ -44,4 +63,6 @@ LOAN,Pinjaman & Intercompany,dua_arah,1.1.04.02,Account Receivable Related Party
 PETTY_CASH,"Kas Kecil, Uang Muka & Reimburse",dua_arah,1.1.1.97,Petty Cash,Asset,OK
 PETTY_CASH,"Kas Kecil, Uang Muka & Reimburse",dua_arah,1.1.09.03,Advances - Operational,Asset,OK
 INTERNAL_TRANSFER,Transfer Antar Rekening Sendiri,dua_arah,1.1.02.98,Cross Account Bank**,Asset,OK
-BANK_INTEREST,Bunga & Pajak Bunga Bank,dua_arah,,,,BELUM ADA DI COA - tanyakan ke Pak Depta
+BANK_INTEREST,Bunga & Pajak Bunga Bank (Fallback Umum),dua_arah,7.3.01.14,,,KUNCI TIDAK DITEMUKAN DI COA
+BANK_INTEREST,Bunga & Pajak Bunga Bank (Fallback Umum),dua_arah,8.2.00.10,,,KUNCI TIDAK DITEMUKAN DI COA
+BANK_INTEREST,Bunga & Pajak Bunga Bank (Fallback Umum),dua_arah,1.1.08.08,Prepaid Income Tax Art.4(2),Asset,OK

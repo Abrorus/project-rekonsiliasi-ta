@@ -1,9 +1,9 @@
 eksperimen,metode,akurasi,macro_f1
-A-CV,baseline arah,0.5627240143369175,0.10619642182095955
-A-CV,TF-IDF kata + SVM,0.9516129032258065,0.8933303211195199
-A-CV,TF-IDF kata+huruf + SVM,0.9551971326164874,0.8951090082082205
-A-CV,"mode terbaik, baris yakin saja",0.9744186046511628,0.9679772281982844
-B-lintas-bank,bca->mandiri (tanpa sintesis),0.5688073394495413,0.36963783403656825
-B-lintas-bank,mandiri->bca (tanpa sintesis),0.4695121951219512,0.36395251785217475
-B-lintas-bank,bca->mandiri (dengan sintesis),0.54,0.41169492300081734
-B-lintas-bank,mandiri->bca (dengan sintesis),0.4420731707317073,0.3182383652947618
+A-CV,baseline arah,0.578268876611418,0.10059537949315445
+A-CV,TF-IDF kata + SVM,0.9502762430939227,0.8985585506257239
+A-CV,TF-IDF kata+huruf + SVM,0.9576427255985267,0.9292584887306293
+A-CV,"mode terbaik, baris yakin saja",0.9691211401425178,0.9355121972205728
+B-lintas-bank,bca->mandiri (tanpa sintesis),0.47058823529411764,0.3925678488178488
+B-lintas-bank,mandiri->bca (tanpa sintesis),0.44,0.5014477077050828
+B-lintas-bank,bca->mandiri (dengan sintesis),0.54,0.46692196692196686
+B-lintas-bank,mandiri->bca (dengan sintesis),0.4246153846153846,0.3787189126662811

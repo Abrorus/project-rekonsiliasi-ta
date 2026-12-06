@@ -70,17 +70,155 @@ def muat_riil():
     return tambah_teks_model(df).reset_index(drop=True), semua
 
 
+def muat_sintesis_label_baru():
+    """Contoh sintesis berpola mutasi bank Indonesia untuk 18 label granular baru Avolut (3 Des 2026)."""
+    contoh = [
+        # 1. Perpajakan (PPh & PPN)
+        ("PPH21", "DB", "BYR PAJAK PPH 21 KARYAWAN MPN G3"),
+        ("PPH21", "DB", "SETORAN PPH PASAL 21 MASA JANUARI DJP"),
+        ("PPH21", "DB", "PEMBAYARAN PPH21 EMPLOYEE TAX PAYABLE"),
+        ("PPH21", "DB", "TRSF PPH 21 GAJI KARYAWAN BULAN FEB"),
+        ("PPH21", "DB", "MPN PAJAK PENGHASILAN PPH 21 KANTOR"),
+        ("PPH21", "DB", "WITHHOLDING TAX ART 21 PPH 21"),
+
+        ("PPH15", "DB", "BYR PAJAK PPH 15 PELAYARAN MPN G3"),
+        ("PPH15", "DB", "SETORAN PPH PASAL 15 MASA MARET DJP"),
+        ("PPH15", "DB", "PEMBAYARAN PPH15 WITHHOLDING TAX ART 15"),
+        ("PPH15", "DB", "TRSF PPH 15 JASA PENGANGKUTAN"),
+        ("PPH15", "DB", "MPN PAJAK PPH 15 PENERIMAAN NEGARA"),
+        ("PPH15", "DB", "SETOR PPH PSL 15 FINAL PELAYARAN"),
+
+        ("PPH23", "DB", "BYR PAJAK PPH 23 JASA VENDOR MPN G3"),
+        ("PPH23", "DB", "SETORAN PPH PASAL 23 MASA APRIL DJP"),
+        ("PPH23", "DB", "PEMBAYARAN PPH23 WITHHOLDING TAX ART 23"),
+        ("PPH23", "DB", "TRSF PPH 23 POTONGAN JASA KONSULTAN"),
+        ("PPH23", "DB", "MPN PAJAK PPH 23 ATAS JASA SEWA"),
+        ("PPH23", "DB", "SETOR PPH PSL 23 JASA TEKNIK"),
+
+        ("PPH26", "DB", "BYR PAJAK PPH 26 LUAR NEGERI MPN G3"),
+        ("PPH26", "DB", "SETORAN PPH PASAL 26 MASA MEI DJP"),
+        ("PPH26", "DB", "PEMBAYARAN PPH26 WITHHOLDING TAX ART 26"),
+        ("PPH26", "DB", "TRSF PPH 26 JASA SUBKONTRAKTOR ASING"),
+        ("PPH26", "DB", "MPN PAJAK PPH 26 ROYALTI LUAR NEGERI"),
+        ("PPH26", "DB", "SETOR PPH PSL 26 WAJIB PAJAK LUAR NEGERI"),
+
+        ("PPH4_2", "DB", "BYR PAJAK PPH 4(2) FINAL SEWA GEDUNG MPN"),
+        ("PPH4_2", "DB", "SETORAN PPH PASAL 4 AYAT 2 FINAL DJP"),
+        ("PPH4_2", "DB", "PEMBAYARAN PPH FINAL SEWA KANTOR"),
+        ("PPH4_2", "DB", "TRSF PPH4_2 WITHHOLDING TAX ART 4(2)"),
+        ("PPH4_2", "DB", "MPN PAJAK PPH 4 2 JASA KONSTRUKSI"),
+        ("PPH4_2", "DB", "SETOR PPH FINAL 4(2) SEWA TANAH BANGUNAN"),
+
+        ("PPH29", "DB", "BYR PAJAK PPH 29 KURANG BAYAR TAHUNAN MPN"),
+        ("PPH29", "DB", "SETORAN PPH PASAL 29 SPT TAHUNAN BADAN"),
+        ("PPH29", "DB", "PEMBAYARAN PPH29 WITHHOLDING TAX ART 29"),
+        ("PPH29", "DB", "TRSF PPH 29 PAJAK BADAN KURANG BAYAR"),
+        ("PPH29", "DB", "MPN PAJAK PPH 29 PENERIMAAN NEGARA"),
+        ("PPH29", "DB", "SETOR PPH PSL 29 SPT TAHUNAN"),
+
+        ("PPNM", "DB", "BYR PPN MASUKAN PEMBELIAN BARANG VENDOR"),
+        ("PPNM", "DB", "PEMBAYARAN PPNM PREPAID TAX VAT IN LOCAL"),
+        ("PPNM", "DB", "TRSF PPN IN FAKTUR PAJAK MASUKAN"),
+        ("PPNM", "DB", "PPN MASUKAN ATAS INVOICE SUPPLIER"),
+        ("PPNM", "DB", "PAJAK PPN M MASUKAN LOKAL"),
+        ("PPNM", "DB", "BYR PPNM VAT IN PEMBELIAN MATERIAL"),
+
+        ("PPNK", "DB", "BYR PPN KELUARAN MASA JANUARI MPN G3"),
+        ("PPNK", "DB", "SETORAN PPNK TAX PAYABLE VAT OUT DJP"),
+        ("PPNK", "DB", "PEMBAYARAN PPN OUT FAKTUR PAJAK KELUARAN"),
+        ("PPNK", "DB", "TRSF PPN KELUARAN KURANG BAYAR BULANAN"),
+        ("PPNK", "DB", "MPN PAJAK PPN K KELUARAN NEGARA"),
+        ("PPNK", "DB", "SETOR PPNK VAT OUT PENJUALAN"),
+
+        # 2. BPJS
+        ("BPJSKES", "DB", "BYR BPJS KESEHATAN KARYAWAN BULAN JAN"),
+        ("BPJSKES", "DB", "BPJS KS CTA JAN25 SANTOSA JAYA"),
+        ("BPJSKES", "DB", "PEMBAYARAN BPJSKES IURAN KESEHATAN"),
+        ("BPJSKES", "DB", "TRSF BPJS KES KANTOR SURABAYA"),
+        ("BPJSKES", "DB", "VA BPJS KESEHATAN BADAN USAHA"),
+        ("BPJSKES", "DB", "AUTODEBET BPJS KS KARYAWAN"),
+
+        ("BPJSKET", "DB", "BYR BPJS KETENAGAKERJAAN KARYAWAN JAN"),
+        ("BPJSKET", "DB", "BPJS TK JHT JKK JKM BULAN FEB"),
+        ("BPJSKET", "DB", "PEMBAYARAN BPJSKET IURAN TENAGA KERJA"),
+        ("BPJSKET", "DB", "TRSF BPJSTK JAMSOSTEK KARYAWAN"),
+        ("BPJSKET", "DB", "PJSTK KANTOR PUSAT BULAN MARET"),
+        ("BPJSKET", "DB", "VA BPJS KETENAGAKERJAAN BPU"),
+
+        # 3. Biaya Bank & Materai
+        ("ADM", "DB", "BIAYA ADM BULANAN REKENING GIRO"),
+        ("ADM", "DB", "BIAYA ADMINISTRASI BANK MANDIRI"),
+        ("ADM", "DB", "ADM BANK BULAN JANUARI"),
+        ("ADM", "DB", "BANK ADMINISTRATION FEE MONTHLY"),
+        ("ADM", "DB", "POTONGAN BIAYA ADM REKENING BCA"),
+        ("ADM", "DB", "BIAYA ADM TRANSFER BULANAN"),
+
+        ("MTR", "DB", "BIAYA MATERAI REKENING KORAN"),
+        ("MTR", "DB", "BEA MATERAI ELEKTRONIK E-METERAI"),
+        ("MTR", "DB", "STAMP DUTY FEE BANK"),
+        ("MTR", "DB", "PEMBELIAN MATERAI 10000 DOKUMEN"),
+        ("MTR", "DB", "BIAYA MTR SURAT KUASA BANK"),
+        ("MTR", "DB", "POTONGAN BEA METERAI TRANSAKSI"),
+
+        ("BUNGA", "CR", "BUNGA GIRO BULANAN BANK"),
+        ("BUNGA", "CR", "JASA GIRO REKENING PERUSAHAAN"),
+        ("BUNGA", "DB", "BIAYA BUNGA BANK PINJAMAN"),
+        ("BUNGA", "DB", "BANK INTEREST EXPENSE MONTHLY"),
+        ("BUNGA", "CR", "BUNGA DEPOSITO DAN GIRO"),
+        ("BUNGA", "DB", "BEBAN BUNGA FASILITAS KREDIT BANK"),
+
+        ("SALDO_MIN", "DB", "BIAYA SALDO MINIMUM REKENING"),
+        ("SALDO_MIN", "DB", "DENDA SALDO MIN DIBAWAH KETENTUAN"),
+        ("SALDO_MIN", "DB", "MINIMUM BALANCE FEE BANK"),
+        ("SALDO_MIN", "DB", "POTONGAN BIAYA SALDO MINIMUM GIRO"),
+        ("SALDO_MIN", "DB", "PENALTI SALDO MINIMUM BULANAN"),
+        ("SALDO_MIN", "DB", "CHARGE MINIMUM BALANCE REKENING"),
+
+        ("TOLAKAN", "DB", "BIAYA TOLAKAN KLIRING CEK GIRO"),
+        ("TOLAKAN", "CR", "RETUR TOLAKAN KLIRING TRANSFER"),
+        ("TOLAKAN", "DB", "TOLAKAN SKNBI REKENING TIDAK AKTIF"),
+        ("TOLAKAN", "CR", "PENGEMBALIAN DANA TOLAKAN TRANSFER"),
+        ("TOLAKAN", "DB", "REJECT KLIRING BIAYA TOLAK WARKAT"),
+        ("TOLAKAN", "CR", "KOREKSI TOLAKAN BIFAST GAGAL"),
+
+        # 4. Sewa & Cold Storage
+        ("SEWA_CS", "DB", "BYR SEWA COLD STORAGE BULAN JANUARI"),
+        ("SEWA_CS", "DB", "PEMBAYARAN SEWA CS GUDANG PENDINGIN"),
+        ("SEWA_CS", "DB", "COLD STORAGE RENT MONTHLY INVOICE"),
+        ("SEWA_CS", "DB", "TRSF SEWA RUANG COLD STORAGE SBY"),
+        ("SEWA_CS", "DB", "TAGIHAN SEWA COLD STORAGE PERIODE FEB"),
+        ("SEWA_CS", "DB", "BIAYA SEWA CS PENYIMPANAN BEKU"),
+
+        ("COLD_STORAGE", "DB", "BIAYA OPERASIONAL COLD STORAGE"),
+        ("COLD_STORAGE", "DB", "COLD STORAGE EXPENSE HANDLING BONGKAR"),
+        ("COLD_STORAGE", "DB", "PEMBAYARAN BIAYA COLD STORAGE SUHU BEKU"),
+        ("COLD_STORAGE", "DB", "TRSF COLD STORAGE LISTRIK DAN CHILLER"),
+        ("COLD_STORAGE", "DB", "TAGIHAN COLD STORAGE EXPENSE HARIAN"),
+        ("COLD_STORAGE", "DB", "BEBAN PENYIMPANAN COLD STORAGE"),
+
+        ("JASA_SEWA", "DB", "BYR JASA SEWA KENDARAAN OPERASIONAL"),
+        ("JASA_SEWA", "DB", "PEMBAYARAN GENERAL RENTAL SERVICE"),
+        ("JASA_SEWA", "DB", "TRSF JASA SEWA ALAT BERAT FORKLIFT"),
+        ("JASA_SEWA", "DB", "TAGIHAN JASA SEWA GENSET DAN PERALATAN"),
+        ("JASA_SEWA", "DB", "INVOICE RENTAL SERVICE BULANAN"),
+        ("JASA_SEWA", "DB", "BIAYA JASA SEWA CONTAINER DAN PALLET"),
+    ]
+    df = pd.DataFrame(contoh, columns=["label", "jenis", "keterangan"])
+    df["bank"] = "sintesis_avolut"
+    return tambah_teks_model(df[["keterangan", "jenis", "label", "bank"]]).reset_index(drop=True)
+
+
 def muat_sintesis():
+    bagian = [muat_sintesis_label_baru()]
     f = DATA / "dataset_sintesis_v1.csv"
-    if not f.exists():
-        print("   (dataset_sintesis_v1.csv tidak ditemukan -> eksperimen dengan sintesis dilewati)")
-        return None
-    s = pd.read_csv(f)
-    s["label"] = s["kategori"].map(MAP_SINTESIS_KE_BARU)
-    s["jenis"] = s["jenis"].map({"cash_in": "CR", "cash_out": "DB"})
-    s["bank"] = "sintesis"
-    s = s.dropna(subset=["label", "jenis"])
-    return tambah_teks_model(s[["keterangan", "jenis", "label", "bank"]]).reset_index(drop=True)
+    if f.exists():
+        s = pd.read_csv(f)
+        s["label"] = s["kategori"].map(MAP_SINTESIS_KE_BARU)
+        s["jenis"] = s["jenis"].map({"cash_in": "CR", "cash_out": "DB"})
+        s["bank"] = "sintesis"
+        s = s.dropna(subset=["label", "jenis"])
+        bagian.append(tambah_teks_model(s[["keterangan", "jenis", "label", "bank"]]).reset_index(drop=True))
+    return pd.concat(bagian, ignore_index=True)
 
 
 # ---------------------------------------------------------------------
@@ -193,13 +331,16 @@ def model_final(semua, sint, mode):
     print("C. MODEL FINAL (data riil + sintesis HANYA untuk label langka, SVM terkalibrasi)")
     print("=" * 72)
     hitung = semua["label"].value_counts()
-    langka = set(hitung[hitung < MIN_PER_LABEL].index)
     latih = semua
-    if sint is not None and langka:
-        tambahan = sint[sint["label"].isin(langka)]
-        latih = pd.concat([semua, tambahan], ignore_index=True)
-        print(f"Sintesis ditambahkan untuk label langka: "
-              + ", ".join(f"{k}(+{(tambahan['label'] == k).sum()})" for k in sorted(langka) if (tambahan['label'] == k).any()))
+    if sint is not None:
+        # Sertakan label yang datanya < MIN_PER_LABEL DI DATA RIIL (termasuk yang masih 0 baris,
+        # seperti 18 label granular baru konfirmasi Avolut 3 Des 2026)
+        langka = {lbl for lbl in set(sint["label"]) if hitung.get(lbl, 0) < MIN_PER_LABEL}
+        if langka:
+            tambahan = sint[sint["label"].isin(langka)]
+            latih = pd.concat([semua, tambahan], ignore_index=True)
+            print(f"Sintesis ditambahkan untuk label langka/baru ({len(langka)} label): "
+                  + ", ".join(f"{k}(+{(tambahan['label'] == k).sum()})" for k in sorted(langka) if (tambahan['label'] == k).any()))
     total = latih["label"].value_counts()
     tak_cukup = total[total < 3]            # kalibrasi probabilitas butuh >= 3 contoh per label
     if len(tak_cukup):

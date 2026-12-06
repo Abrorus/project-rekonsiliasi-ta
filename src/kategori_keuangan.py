@@ -73,11 +73,56 @@ LABEL_COA = {
                        "coa": ["6.2.15", "7.1.15"]},
     "OTHER_EXPENSE":  {"nama": "Biaya Lain-lain (donasi, hadiah, pelatihan, dll)", "arah": "keluar",
                        "coa": ["6.4.01", "7.3.01"]},
-    "TAX":            {"nama": "Pajak & Setoran Negara", "arah": "keluar",
+    "TAX":            {"nama": "Pajak & Setoran Negara (Fallback Umum)", "arah": "keluar",
                        "coa": ["2.1.04", "2.1.05", "1.1.08"]},
-    "BANK_CHARGE":    {"nama": "Biaya Bank (admin, transfer, tolakan)", "arah": "keluar",
-                       "coa": ["8.2.00.08"],
-                       "catatan": "Terkonfirmasi Avolut (27 Nov 2026): B_EXPENSE / Charge ID 1000013"},
+    "BANK_CHARGE":    {"nama": "Biaya Bank (Fallback Umum)", "arah": "keluar",
+                       "coa": ["7.3.01.10", "8.2.00.08"],
+                       "catatan": "Terkonfirmasi Avolut (3 Des 2026): 7.3.01.10 (fallback 8.2.00.08 / Charge ID 1000013)"},
+
+    # ----- 18 LABEL GRANULAR BARU (KONFIRMASI AVOLUT 3 DES 2026, SINKRON KB MARIO 0fa7f7a) -----
+    # 1. Perpajakan (PPh & PPN)
+    "PPH21":          {"nama": "Withholding Tax Art.21-Employee (PPh 21)", "arah": "keluar",
+                       "coa": ["2.1.04.01"]},
+    "PPH15":          {"nama": "Withholding Tax Art.15 (PPh 15)", "arah": "keluar",
+                       "coa": ["2.1.04.03"]},
+    "PPH23":          {"nama": "Withholding Tax Art.23 (PPh 23)", "arah": "keluar",
+                       "coa": ["2.1.04.04"]},
+    "PPH26":          {"nama": "Withholding Tax Art.26 (PPh 26)", "arah": "keluar",
+                       "coa": ["2.1.04.05"]},
+    "PPH4_2":         {"nama": "Withholding Tax Art.4(2) (PPh Final)", "arah": "keluar",
+                       "coa": ["2.1.04.06"]},
+    "PPH29":          {"nama": "Withholding Tax Art.29 (PPh 29)", "arah": "keluar",
+                       "coa": ["2.1.04.07"]},
+    "PPNM":           {"nama": "Prepaid Tax: VAT in-Local (PPN Masukan)", "arah": "keluar",
+                       "coa": ["1.1.08.09"]},
+    "PPNK":           {"nama": "Tax Payable: VAT-Out (PPN Keluaran)", "arah": "keluar",
+                       "coa": ["2.1.05.01"]},
+
+    # 2. BPJS
+    "BPJSKES":        {"nama": "BPJS Kesehatan", "arah": "keluar",
+                       "coa": ["7.3.01.12"]},
+    "BPJSKET":        {"nama": "BPJS Ketenagakerjaan", "arah": "keluar",
+                       "coa": ["7.3.01.13"]},
+
+    # 3. Biaya Bank & Materai
+    "ADM":            {"nama": "Bank Administration Fee (Biaya Admin Bank)", "arah": "keluar",
+                       "coa": ["7.3.01.10"]},
+    "MTR":            {"nama": "Stamp Duty (Materai)", "arah": "keluar",
+                       "coa": ["7.3.01.11"]},
+    "BUNGA":          {"nama": "Bank Interest Expense (Bunga Bank)", "arah": "dua_arah",
+                       "coa": ["7.3.01.14"]},
+    "SALDO_MIN":      {"nama": "Minimum Balance Fee (Biaya Saldo Minimum)", "arah": "keluar",
+                       "coa": ["7.3.01.18"]},
+    "TOLAKAN":        {"nama": "Cross Account Bank (Tolakan Kliring/Transfer)", "arah": "dua_arah",
+                       "coa": ["1.1.02.98"]},
+
+    # 4. Sewa & Cold Storage
+    "SEWA_CS":        {"nama": "Cold Storage Rent (Sewa Cold Storage)", "arah": "keluar",
+                       "coa": ["7.3.01.15"]},
+    "COLD_STORAGE":   {"nama": "Cold Storage Expense (Biaya Cold Storage)", "arah": "keluar",
+                       "coa": ["7.3.01.16"]},
+    "JASA_SEWA":      {"nama": "General Rental Service (Jasa Sewa Umum)", "arah": "keluar",
+                       "coa": ["7.3.01.17"]},
 
     # ----- ARUS MASUK -----
     "RECEIVABLE_CUSTOMER": {"nama": "Penerimaan dari Customer (Piutang)", "arah": "masuk",
@@ -94,9 +139,9 @@ LABEL_COA = {
                           "coa": ["1.1.1.97", "1.1.09.03"]},
     "INTERNAL_TRANSFER": {"nama": "Transfer Antar Rekening Sendiri", "arah": "dua_arah",
                           "coa": ["1.1.02.98"]},
-    "BANK_INTEREST":     {"nama": "Bunga & Pajak Bunga Bank", "arah": "dua_arah",
-                          "coa": ["8.2.00.10", "1.1.08.08"],
-                          "catatan": "Terkonfirmasi Avolut (27 Nov 2026): CR=8.2.00.10 (1000014), DB=1.1.08.08 (1000015)"},
+    "BANK_INTEREST":     {"nama": "Bunga & Pajak Bunga Bank (Fallback Umum)", "arah": "dua_arah",
+                          "coa": ["7.3.01.14", "8.2.00.10", "1.1.08.08"],
+                          "catatan": "Terkonfirmasi Avolut (3 Des 2026): 7.3.01.14 (fallback 8.2.00.10 / 1.1.08.08)"},
 }
 
 # ---------------------------------------------------------------------
@@ -182,6 +227,29 @@ ERP_MAPPING_IDEMPIERE = {
     "INSURANCE":      {"pola": "charge", "charge_db": {"name": "INSURANCE", "id": 1000033, "akun": "7.1.09.01"}},
     "RENT":           {"pola": "charge_or_vendor", "charge_db": {"name": "RENT", "id": 1000034, "akun": "7.1.10.01"}},
     "REPAIR_MAINT":   {"pola": "charge_or_vendor", "charge_db": {"name": "REPAIR_MAINT", "id": 1000035, "akun": "7.1.15.06"}},
+
+    # 18 Label Granular Baru (Konfirmasi Avolut 3 Des 2026)
+    "PPH21":          {"pola": "charge", "charge_db": {"name": "TAX_PPH21", "id": 1000017, "akun": "2.1.04.01"}},
+    "PPH15":          {"pola": "charge", "charge_db": {"name": "TAX_PPH15", "id": None, "akun": "2.1.04.03"}},
+    "PPH23":          {"pola": "charge", "charge_db": {"name": "TAX_PPH23", "id": 1000018, "akun": "2.1.04.04"}},
+    "PPH26":          {"pola": "charge", "charge_db": {"name": "TAX_PPH26", "id": None, "akun": "2.1.04.05"}},
+    "PPH4_2":         {"pola": "charge", "charge_db": {"name": "TAX_PPH4_2", "id": 1000019, "akun": "2.1.04.06"}},
+    "PPH29":          {"pola": "charge", "charge_db": {"name": "TAX_PPH29", "id": None, "akun": "2.1.04.07"}},
+    "PPNM":           {"pola": "charge", "charge_db": {"name": "TAX_PPNM", "id": None, "akun": "1.1.08.09"}},
+    "PPNK":           {"pola": "charge", "charge_db": {"name": "TAX_PPN", "id": 1000016, "akun": "2.1.05.01"}},
+    "BPJSKES":        {"pola": "charge", "charge_db": {"name": "EMP_BENEFIT", "id": 1000022, "akun": "7.3.01.12"}},
+    "BPJSKET":        {"pola": "charge", "charge_db": {"name": "EMP_BENEFIT", "id": 1000022, "akun": "7.3.01.13"}},
+    "ADM":            {"pola": "charge", "charge_db": {"name": "BANK_CHARGE", "id": 1000013, "akun": "7.3.01.10"}},
+    "MTR":            {"pola": "charge", "charge_db": {"name": "BANK_CHARGE", "id": 1000013, "akun": "7.3.01.11"}},
+    "BUNGA":          {"pola": "charge", "charge_cr": {"name": "BANK_INTEREST", "id": 1000014, "akun": "7.3.01.14"},
+                       "charge_db": {"name": "BANK_INTEREST_TAX", "id": 1000015, "akun": "7.3.01.14"}},
+    "SALDO_MIN":      {"pola": "charge", "charge_db": {"name": "BANK_CHARGE", "id": 1000013, "akun": "7.3.01.18"}},
+    "TOLAKAN":        {"pola": "bank_transfer_or_charge",
+                       "charge_cr": {"name": "INTERNAL_TRANSFER", "id": 1000010, "akun": "1.1.02.98"},
+                       "charge_db": {"name": "INTERNAL_TRANSFER", "id": 1000010, "akun": "1.1.02.98"}},
+    "SEWA_CS":        {"pola": "charge_or_vendor", "charge_db": {"name": "RENT", "id": 1000034, "akun": "7.3.01.15"}},
+    "COLD_STORAGE":   {"pola": "charge_or_vendor", "charge_db": {"name": "OTHER_EXPENSE", "id": 1000027, "akun": "7.3.01.16"}},
+    "JASA_SEWA":      {"pola": "charge_or_vendor", "charge_db": {"name": "RENT", "id": 1000034, "akun": "7.3.01.17"}},
 }
 
 
@@ -222,12 +290,9 @@ def resolve_erp_target(label, jenis, keterangan=""):
 
 
 # Reverse lookup: Kode Akun CoA (detail maupun prefix) -> Label NLP resmi
-# Diurutkan dari prefix terpanjang agar kode spesifik (mis. 1.1.04.02 LOAN, 1.1.08.08 BANK_INTEREST)
-# selalu mengalahkan prefix induknya (1.1.04 RECEIVABLE_CUSTOMER, 1.1.08 TAX).
+# Prioritas: kode spesifik baru (18 label Avolut 3 Des 2026) mengalahkan fallback umum;
+# khusus 1.1.02.98 tetap memetakan default ke INTERNAL_TRANSFER (TOLAKAN dipakai lewat label langsung).
 _COA_PREFIX_KE_LABEL = {}
-for _lbl, _info in LABEL_COA.items():
-    for _kode in _info.get("coa", []):
-        _COA_PREFIX_KE_LABEL[_kode] = _lbl
 for _lbl, _spec in ERP_MAPPING_IDEMPIERE.items():
     for _key in ("charge_cr", "charge_db", "charge_fallback", "charge_employee"):
         _ch = _spec.get(_key)
@@ -236,6 +301,30 @@ for _lbl, _spec in ERP_MAPPING_IDEMPIERE.items():
     for _ch in _spec.get("varian", {}).values():
         if _ch and _ch.get("akun"):
             _COA_PREFIX_KE_LABEL[_ch["akun"]] = _lbl
+for _lbl, _info in LABEL_COA.items():
+    for _kode in _info.get("coa", []):
+        _COA_PREFIX_KE_LABEL[_kode] = _lbl
+# Pastikan kode akun spesifik baru mengarah ke label granular spesifiknya
+_COA_PREFIX_KE_LABEL.update({
+    "2.1.04.01": "PPH21",
+    "2.1.04.03": "PPH15",
+    "2.1.04.04": "PPH23",
+    "2.1.04.05": "PPH26",
+    "2.1.04.06": "PPH4_2",
+    "2.1.04.07": "PPH29",
+    "1.1.08.09": "PPNM",
+    "2.1.05.01": "PPNK",
+    "7.3.01.10": "ADM",
+    "7.3.01.11": "MTR",
+    "7.3.01.12": "BPJSKES",
+    "7.3.01.13": "BPJSKET",
+    "7.3.01.14": "BUNGA",
+    "7.3.01.15": "SEWA_CS",
+    "7.3.01.16": "COLD_STORAGE",
+    "7.3.01.17": "JASA_SEWA",
+    "7.3.01.18": "SALDO_MIN",
+    "1.1.02.98": "INTERNAL_TRANSFER",
+})
 _COA_PREFIX_SORTED = sorted(_COA_PREFIX_KE_LABEL.items(), key=lambda kv: len(kv[0]), reverse=True)
 
 

@@ -342,7 +342,17 @@ VALUES
   ('8', 'Non Operating Expenses & Income', 'Expense', 'Yes', false),
   ('8.1', 'Non Operating Expenses', 'Expense', 'Yes', false),
   ('8.1.01', 'Non Operating Expenses', 'Expense', 'Yes', false),
-  ('8.1.01.01', 'Adjustment Stock Opname', 'Expense', 'No', true)
+  ('8.1.01.01', 'Adjustment Stock Opname', 'Expense', 'No', true),
+  -- Akun baru dari konfirmasi Avolut (3 Desember 2026)
+  ('7.3.01.10', 'Bank Administration Fee', 'Expense', 'No', true),
+  ('7.3.01.11', 'Stamp Duty', 'Expense', 'No', true),
+  ('7.3.01.12', 'BPJS Kesehatan', 'Expense', 'No', true),
+  ('7.3.01.13', 'BPJS Ketenagakerjaan', 'Expense', 'No', true),
+  ('7.3.01.14', 'Bank Interest Expense', 'Expense', 'No', true),
+  ('7.3.01.15', 'Cold Storage Rent', 'Expense', 'No', true),
+  ('7.3.01.16', 'Cold Storage Expense', 'Expense', 'No', true),
+  ('7.3.01.17', 'General Rental Service', 'Expense', 'No', true),
+  ('7.3.01.18', 'Minimum Balance Fee', 'Expense', 'No', true)
 ON CONFLICT (kode) DO UPDATE SET
   nama = EXCLUDED.nama,
   account_type = EXCLUDED.account_type,

@@ -16,8 +16,28 @@ KATEGORI = {
     "1.1.1.01":  {"nama": "Cash on Hand:IDR", "jenis": "cash_in"},                # Setoran tunai
     "1.1.02.98": {"nama": "Cross Account Bank", "jenis": "cash_in"},               # Transfer antar rekening
 
-    # Akun yang belum ada di CoA mitra (menunggu konfirmasi Pak Depta)
-    "PERLU_REVIEW": {"nama": "Akun Belum Tersedia di CoA Mitra", "jenis": "unknown"},
+    # Akun baru dari konfirmasi Avolut (3 Des 2026)
+    "7.3.01.10": {"nama": "Bank Administration Fee", "jenis": "cash_out"},
+    "7.3.01.11": {"nama": "Stamp Duty", "jenis": "cash_out"},
+    "7.3.01.12": {"nama": "BPJS Kesehatan", "jenis": "cash_out"},
+    "7.3.01.13": {"nama": "BPJS Ketenagakerjaan", "jenis": "cash_out"},
+    "7.3.01.14": {"nama": "Bank Interest Expense", "jenis": "cash_out"},
+    "7.3.01.15": {"nama": "Cold Storage Rent", "jenis": "cash_out"},
+    "7.3.01.16": {"nama": "Cold Storage Expense", "jenis": "cash_out"},
+    "7.3.01.17": {"nama": "General Rental Service", "jenis": "cash_out"},
+    "7.3.01.18": {"nama": "Minimum Balance Fee", "jenis": "cash_out"},
+
+    # Withholding Tax (PPh) — kode sudah ada di CoA
+    "2.1.04.01": {"nama": "Withholding Tax:Art.21-Employee", "jenis": "cash_out"},
+    "2.1.04.03": {"nama": "Withholding Tax:Art.15", "jenis": "cash_out"},
+    "2.1.04.04": {"nama": "Withholding Tax:Art.23", "jenis": "cash_out"},
+    "2.1.04.05": {"nama": "Withholding Tax:Art.26", "jenis": "cash_out"},
+    "2.1.04.06": {"nama": "Withholding Tax:Art.4(2)", "jenis": "cash_out"},
+    "2.1.04.07": {"nama": "Withholding Tax:Art.29", "jenis": "cash_out"},
+
+    # PPN — kode sudah ada di CoA
+    "1.1.08.09": {"nama": "Prepaid Tax:VAT in-Local", "jenis": "cash_out"},
+    "2.1.05.01": {"nama": "Tax Payable:VAT-Out", "jenis": "cash_out"},
 
     # === KODE LAMA (backward compatibility untuk evaluasi data lama) ===
     "6-1100": {"nama": "Biaya Administrasi Bank", "jenis": "cash_out"},
