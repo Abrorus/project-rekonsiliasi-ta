@@ -81,25 +81,45 @@ def seed_tree_kategori():
     insert_node("kategori", "EXPENSE", "Expense", level=0, is_leaf=False)
     insert_node("kategori", "INCOME", "Income", level=0, is_leaf=False)
 
-    # --- EXPENSE branches ---
+    # --- EXPENSE branches (sesuai CoA konfirmasi PT Avolut 3 Des 2026) ---
     insert_node("kategori", "KAT_PAJAK", "Perpajakan & Pajak Negara", parent_kode="EXPENSE", level=1, is_leaf=False,
                 deskripsi="PPh, PPN, setoran negara")
-    insert_node("kategori", "PERLU_REVIEW_PAJAK", "Pajak (PERLU_REVIEW)", parent_kode="KAT_PAJAK", level=2,
-                deskripsi="Akun posting pajak belum tersedia di CoA mitra", metadata={"kode_akun": "PERLU_REVIEW"})
+    insert_node("kategori", "KAT_PPH21", "Withholding Tax:Art.21-Employee", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.04.01", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPH15", "Withholding Tax:Art.15", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.04.03", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPH23", "Withholding Tax:Art.23", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.04.04", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPH26", "Withholding Tax:Art.26", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.04.05", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPH4_2", "Withholding Tax:Art.4(2)", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.04.06", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPH29", "Withholding Tax:Art.29", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.04.07", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPNM", "Prepaid Tax:VAT in-Local", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "1.1.08.09", "jenis": "DB"})
+    insert_node("kategori", "KAT_PPNK", "Tax Payable:VAT-Out", parent_kode="KAT_PAJAK", level=2,
+                metadata={"kode_akun": "2.1.05.01", "jenis": "DB"})
 
     insert_node("kategori", "KAT_BPJS", "BPJS & Jaminan Sosial", parent_kode="EXPENSE", level=1, is_leaf=False,
                 deskripsi="BPJS TK, BPJS Kesehatan, Jamsostek")
-    insert_node("kategori", "PERLU_REVIEW_BPJS", "BPJS (PERLU_REVIEW)", parent_kode="KAT_BPJS", level=2,
-                deskripsi="Akun BPJS belum ada di CoA mitra", metadata={"kode_akun": "PERLU_REVIEW"})
+    insert_node("kategori", "KAT_BPJS_KES", "BPJS Kesehatan", parent_kode="KAT_BPJS", level=2,
+                metadata={"kode_akun": "7.3.01.12", "jenis": "DB"})
+    insert_node("kategori", "KAT_BPJS_TK", "BPJS Ketenagakerjaan", parent_kode="KAT_BPJS", level=2,
+                metadata={"kode_akun": "7.3.01.13", "jenis": "DB"})
 
     insert_node("kategori", "KAT_PERBANKAN", "Biaya Perbankan", parent_kode="EXPENSE", level=1, is_leaf=False,
-                deskripsi="Admin bank, tolakan, bunga")
-    insert_node("kategori", "PERLU_REVIEW_ADMIN", "Biaya Admin Bank (PERLU_REVIEW)", parent_kode="KAT_PERBANKAN", level=2,
-                metadata={"kode_akun": "PERLU_REVIEW"})
-    insert_node("kategori", "PERLU_REVIEW_TOLAKAN", "Biaya Tolakan (PERLU_REVIEW)", parent_kode="KAT_PERBANKAN", level=2,
-                metadata={"kode_akun": "PERLU_REVIEW"})
-    insert_node("kategori", "PERLU_REVIEW_BUNGA", "Bunga Bank/Jasa Giro (PERLU_REVIEW)", parent_kode="KAT_PERBANKAN", level=2,
-                metadata={"kode_akun": "PERLU_REVIEW"})
+                deskripsi="Admin bank, materai, saldo min, tolakan, bunga")
+    insert_node("kategori", "KAT_ADMIN_BANK", "Bank Administration Fee", parent_kode="KAT_PERBANKAN", level=2,
+                metadata={"kode_akun": "7.3.01.10", "jenis": "DB"})
+    insert_node("kategori", "KAT_MATERAI", "Stamp Duty (Materai)", parent_kode="KAT_PERBANKAN", level=2,
+                metadata={"kode_akun": "7.3.01.11", "jenis": "DB"})
+    insert_node("kategori", "KAT_SALDO_MIN", "Minimum Balance Fee", parent_kode="KAT_PERBANKAN", level=2,
+                metadata={"kode_akun": "7.3.01.18", "jenis": "DB"})
+    insert_node("kategori", "KAT_TOLAKAN", "Cross Account Bank (Tolakan)", parent_kode="KAT_PERBANKAN", level=2,
+                metadata={"kode_akun": "1.1.02.98"})
+    insert_node("kategori", "KAT_BUNGA_BANK", "Bank Interest Expense", parent_kode="KAT_PERBANKAN", level=2,
+                metadata={"kode_akun": "7.3.01.14"})
 
     insert_node("kategori", "KAT_OPERASIONAL", "Biaya Operasional", parent_kode="EXPENSE", level=1, is_leaf=False,
                 deskripsi="Utilitas, gaji, transportasi")
@@ -193,35 +213,101 @@ def seed_tree_pola():
     insert_node("pola", "POLA_ROOT", "Semua Pola", level=0, is_leaf=False)
 
     pola_data = {
+        "POLA_PPH15": {
+            "nama": "Pola Pajak PPh 15",
+            "keywords": ["pph 15", "pph15"],
+            "priority": 10,
+            "target_kategori": "KAT_PPH15"
+        },
+        "POLA_PPH23": {
+            "nama": "Pola Pajak PPh 23",
+            "keywords": ["pph 23", "pph23"],
+            "priority": 10,
+            "target_kategori": "KAT_PPH23"
+        },
+        "POLA_PPH26": {
+            "nama": "Pola Pajak PPh 26",
+            "keywords": ["pph 26", "pph26"],
+            "priority": 10,
+            "target_kategori": "KAT_PPH26"
+        },
+        "POLA_PPH4_2": {
+            "nama": "Pola Pajak PPh 4(2)",
+            "keywords": ["pph 4", "pph4(2)", "pph 4(2)"],
+            "priority": 10,
+            "target_kategori": "KAT_PPH4_2"
+        },
+        "POLA_PPH29": {
+            "nama": "Pola Pajak PPh 29",
+            "keywords": ["pph 29", "pph29"],
+            "priority": 10,
+            "target_kategori": "KAT_PPH29"
+        },
+        "POLA_PPNM": {
+            "nama": "Pola PPN Masukan",
+            "keywords": ["ppn masukan", "ppn in", "ppnm"],
+            "priority": 10,
+            "target_kategori": "KAT_PPNM"
+        },
+        "POLA_PPH21": {
+            "nama": "Pola Pajak PPh 21",
+            "keywords": ["pph 21", "pph21", "pph"],
+            "priority": 15,
+            "target_kategori": "KAT_PPH21"
+        },
         "POLA_PAJAK": {
-            "nama": "Pola Perpajakan",
-            "keywords": ["penerimaan negara", "pajak", "setoran negara", "pph", "ppn", "mpn"],
-            "target_kategori": "KAT_PAJAK"
+            "nama": "Pola Pajak / Setoran Negara",
+            "keywords": ["ppn keluaran", "ppn out", "ppnk", "ppn", "mpn", "penerimaan negara", "pajak", "setoran negara"],
+            "priority": 25,
+            "target_kategori": "KAT_PPNK"
+        },
+        "POLA_BPJS_TK": {
+            "nama": "Pola BPJS Ketenagakerjaan",
+            "keywords": ["bpjs tk", "jamsostek", "bpjs ketenagakerjaan"],
+            "priority": 10,
+            "target_kategori": "KAT_BPJS_TK"
         },
         "POLA_BPJS": {
-            "nama": "Pola BPJS",
-            "keywords": ["bpjs", "bpjs tk", "bpjs kesehat", "bpjs kesehatan", "jamsostek"],
-            "target_kategori": "KAT_BPJS"
+            "nama": "Pola BPJS Kesehatan",
+            "keywords": ["bpjs kesehat", "bpjs kesehatan", "bpjs"],
+            "priority": 20,
+            "target_kategori": "KAT_BPJS_KES"
         },
         "POLA_TUNAI": {
             "nama": "Pola Setoran Tunai",
             "keywords": ["setoran tunai", "setor tunai"],
+            "priority": 20,
             "target_kategori": "KAT_TUNAI"
         },
-        "POLA_ADMIN_BANK": {
-            "nama": "Pola Biaya Admin Bank",
-            "keywords": ["biaya adm", "adm bank", "biaya transfer", "biaya txn", "ba jasa", "admin", "biaya bank"],
-            "target_kategori": "KAT_PERBANKAN"
+        "POLA_SALDO_MIN": {
+            "nama": "Pola Biaya Saldo Minimum",
+            "keywords": ["saldo min", "peng saldo min", "pengisian saldo min", "peng saldo minim"],
+            "priority": 10,
+            "target_kategori": "KAT_SALDO_MIN"
+        },
+        "POLA_MATERAI": {
+            "nama": "Pola Biaya Materai",
+            "keywords": ["materai", "mtr", "meterai"],
+            "priority": 10,
+            "target_kategori": "KAT_MATERAI"
         },
         "POLA_TOLAKAN": {
-            "nama": "Pola Tolakan",
+            "nama": "Pola Tolakan Kliring",
             "keywords": ["tolakan", "nd-biaya tolakan", "nd-lainnya"],
-            "target_kategori": "KAT_PERBANKAN"
+            "priority": 15,
+            "target_kategori": "KAT_TOLAKAN"
         },
         "POLA_BUNGA": {
             "nama": "Pola Bunga/Jasa Giro",
             "keywords": ["bunga bank", "jasa giro", "bunga simpanan"],
-            "target_kategori": "KAT_PERBANKAN"
+            "priority": 15,
+            "target_kategori": "KAT_BUNGA_BANK"
+        },
+        "POLA_ADMIN_BANK": {
+            "nama": "Pola Biaya Admin Bank",
+            "keywords": ["biaya adm", "adm bank", "biaya transfer", "biaya txn", "ba jasa", "admin", "biaya bank"],
+            "priority": 25,
+            "target_kategori": "KAT_ADMIN_BANK"
         },
         "POLA_PLN": {
             "nama": "Pola PLN/Listrik",
@@ -253,7 +339,7 @@ def seed_tree_pola():
     count = 0
     for kode, data in pola_data.items():
         insert_node("pola", kode, data["nama"], parent_kode="POLA_ROOT", level=1, is_leaf=False,
-                    metadata={"keywords": data["keywords"]})
+                    metadata={"keywords": data["keywords"], "priority": data.get("priority", 20)})
 
         # Insert setiap keyword sebagai leaf node
         for kw in data["keywords"]:
@@ -304,24 +390,24 @@ def seed_account_mapping():
     print("\n=== SEED: Account Mapping ===")
 
     mappings = [
-        ("ADM", "PERLU_REVIEW", "Biaya Admin Bank", "BCA"),
+        ("ADM", "7.3.01.10", "Bank Administration Fee", "BCA"),
         ("PLN", "6.2.05.01", "Utilities-Electricity", None),
         ("PLNPSC", "6.2.05.01", "Utilities-Electricity", None),
         ("BSNN", "6.2.04.01", "Transport-Transport Out (BBM)", None),
-        ("MTR", "PERLU_REVIEW", "Biaya Admin Bank", "MANDIRI"),
+        ("MTR", "7.3.01.11", "Stamp Duty", "MANDIRI"),
         ("GAJI", "6.2.01.01", "Salary & Wages-Base Salary", None),
         ("PAYROLL", "6.2.01.01", "Salary & Wages-Base Salary", None),
         ("THR", "6.2.01.01", "Salary & Wages-Base Salary", None),
-        ("BPJS", "PERLU_REVIEW", "BPJS (akun belum tersedia)", None),
-        ("PAJAK", "PERLU_REVIEW", "Pajak (akun belum tersedia)", None),
-        ("PPH", "PERLU_REVIEW", "Pajak PPh", None),
-        ("PPN", "PERLU_REVIEW", "Pajak PPN", None),
+        ("BPJS", "7.3.01.12", "BPJS Kesehatan", None),
+        ("PAJAK", "2.1.05.01", "Tax Payable:VAT-Out", None),
+        ("PPH", "2.1.04.01", "Withholding Tax:Art.21", None),
+        ("PPN", "2.1.05.01", "Tax Payable:VAT-Out", None),
         ("SWITCHING", "1.1.02.98", "Cross Account Bank", None),
         ("BIFAST", "1.1.02.98", "Cross Account Bank", None),
         ("LLG", "1.1.02.98", "Cross Account Bank", None),
         ("RTGS", "1.1.02.98", "Cross Account Bank", None),
-        ("TOLAKAN", "PERLU_REVIEW", "Biaya Tolakan", None),
-        ("BUNGA", "PERLU_REVIEW", "Bunga Bank/Jasa Giro", None),
+        ("TOLAKAN", "1.1.02.98", "Cross Account Bank", None),
+        ("BUNGA", "7.3.01.14", "Bank Interest Expense", None),
         ("SETOR_TUNAI", "1.1.1.01", "Cash on Hand IDR", None),
         ("TELKOM", "6.2.05.02", "Utilities-Water/Telephone", None),
         ("INDIHOME", "6.2.05.02", "Utilities-Water/Telephone", None),
