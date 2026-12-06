@@ -319,7 +319,11 @@ class KBEngine:
                 kode_akun, nama_akun = self._resolve_kode_akun(target_node_id)
 
             confidence_str = ""
-            if rule["confidence"] is not None and rule["confidence"] < 1.0:
+            if (
+                rule.get("total_kemunculan", 0) > 0
+                and rule["confidence"] is not None
+                and 0 < float(rule["confidence"]) < 1.0
+            ):
                 confidence_str = f", conf={rule['confidence']}"
 
             return {
