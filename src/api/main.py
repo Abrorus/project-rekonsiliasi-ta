@@ -47,6 +47,7 @@ from api.service import (
     get_daftar_coa,
 )
 from knowledge_base.coa import coa_nama
+from knowledge_base.kb_engine import get_engine
 
 # ERP API Client untuk POST payment balik ke ERP setelah konfirmasi
 try:
@@ -687,31 +688,47 @@ def get_transaksi(transaksi_id: str):
     return res.data[0]
 
 
-def _resolve_charge_from_coa(kode_akun: Optional[str]) -> Optional[int]:
-    """Petakan kode akun CoA pilihan manual user ke C_Charge_ID ERP iDempiere."""
+def _resolve_charge_from_coa(kode_akun: Optional[str], jenis: Optional[str] = None) -> Optional[int]:
+    """Petakan kode akun CoA ERP (termasuk 18 akun granular konfirmasi Avolut) ke C_Charge_ID ERP iDempiere."""
     if not kode_akun or not ERP_POST_AVAILABLE:
         return None
 
     kode = kode_akun.strip()
+    jenis_up = str(jenis or "").upper()
 
-    # 1. Cocok persis dengan CHARGE_COA_MAP
-    for label, coa in CHARGE_COA_MAP.items():
-        if coa == kode and label in CHARGE_MAP:
-            return CHARGE_MAP[label]
+    # 1. Kode akun granular konfirmasi Avolut (3 Des 2026) & sub-varian pajak/uang muka/pinjaman
+    if kode == "7.3.01.14":
+        return 1000014 if jenis_up == "CR" else 1000015  # BANK_INTEREST (CR) vs BANK_INTEREST_TAX (DB)
 
-    # 2. Sub-varian khusus (pajak, uang muka, return loan, pajak bunga)
     variant_coa_map = {
         "1.1.04.02": 1000012,  # LOAN_INTERCO_RETURN
         "1.1.08.08": 1000015,  # BANK_INTEREST_TAX
-        "2.1.05.01": 1000016,  # TAX_PPN
+        "1.1.08.09": 1000016,  # TAX_PPNM (fallback TAX_PPN Charge)
+        "2.1.05.01": 1000016,  # TAX_PPN (PPN Keluaran)
         "2.1.04.01": 1000017,  # TAX_PPH21
+        "2.1.04.03": 1000016,  # TAX_PPH15 (fallback TAX Charge)
         "2.1.04.04": 1000018,  # TAX_PPH23
+        "2.1.04.05": 1000016,  # TAX_PPH26 (fallback TAX Charge)
         "2.1.04.06": 1000019,  # TAX_PPH4_2
+        "2.1.04.07": 1000016,  # TAX_PPH29 (fallback TAX Charge)
         "1.1.08.07": 1000020,  # TAX_PPH25
         "1.1.09.03": 1000029,  # EMP_ADVANCE
+        "7.3.01.10": 1000013,  # ADM -> BANK_CHARGE
+        "7.3.01.11": 1000013,  # MTR -> BANK_CHARGE
+        "7.3.01.12": 1000022,  # BPJSKES -> EMP_BENEFIT
+        "7.3.01.13": 1000022,  # BPJSKET -> EMP_BENEFIT
+        "7.3.01.15": 1000034,  # SEWA_CS -> RENT
+        "7.3.01.16": 1000027,  # COLD_STORAGE -> OTHER_EXPENSE
+        "7.3.01.17": 1000034,  # JASA_SEWA -> RENT
+        "7.3.01.18": 1000013,  # SALDO_MIN -> BANK_CHARGE
     }
     if kode in variant_coa_map:
         return variant_coa_map[kode]
+
+    # 2. Cocok persis dengan CHARGE_COA_MAP
+    for label, coa in CHARGE_COA_MAP.items():
+        if coa == kode and label in CHARGE_MAP:
+            return CHARGE_MAP[label]
 
     # 3. Prefix kelompok akun beban/pendapatan (6.2.xx maupun 7.1.xx)
     prefix_to_label = [
@@ -812,7 +829,7 @@ def _post_payment_to_erp(
             charge_id = CHARGE_MAP.get("RECEIVABLE_CUSTOMER", 1000009)
     else:
         charge_id = (
-            _resolve_charge_from_coa(kode_akun)
+            _resolve_charge_from_coa(kode_akun, jenis)
             or erp_target.get("c_charge_id")
             or (CHARGE_MAP.get(kategori.upper()) if kategori else None)
         )
@@ -944,17 +961,45 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
     if body.to_bank_id is not None:
         meta["to_bank_id"] = body.to_bank_id
 
-    # 1. Update status transaksi
-    sb.table("transaksi").update({
+    # 1. Jalankan Feedback Loop & Kurasi Otomatis KB di Supabase (tree_nodes + mapping_layer)
+    kb_learning: Dict[str, Any] = {}
+    try:
+        kb_learning = get_engine().catat_feedback_kb(
+            keterangan=trx.get("keterangan") or "",
+            jenis=jenis,
+            kode_akun_final=kode_akun_final,
+            nama_akun_final=nama_akun_final,
+            konfirmasi=True,
+            kategori_node_id_lama=trx.get("kategori_node_id"),
+            mapping_id_lama=meta.get("mapping_id"),
+            posting_mode=body.posting_mode,
+            bp_name=body.bp_name,
+        )
+    except Exception as e:
+        logger.warning(f"Kurasi feedback KB dilewati: {e}")
+
+    if kb_learning.get("mapping_id"):
+        meta["mapping_id"] = kb_learning["mapping_id"]
+
+    # 2. Update status transaksi beserta relasi node hasil kurasi KB
+    trx_update: Dict[str, Any] = {
         "status": "confirmed",
         "kode_akun_erp": kode_akun_final,
         "nama_akun": nama_akun_final,
         "metadata": meta,
         "dikonfirmasi_pada": "now()",
         "dikonfirmasi_oleh": body.dikonfirmasi_oleh or "user",
-    }).eq("id", transaksi_id).execute()
+    }
+    if kb_learning.get("kategori_node_id"):
+        trx_update["kategori_node_id"] = kb_learning["kategori_node_id"]
+    if kb_learning.get("perusahaan_node_id"):
+        trx_update["vendor_customer_node_id"] = kb_learning["perusahaan_node_id"]
+    if kb_learning.get("confidence_update") and kb_learning["confidence_update"].get("confidence") is not None:
+        trx_update["kb_confidence"] = kb_learning["confidence_update"]["confidence"]
 
-    # 2. Simpan feedback log
+    sb.table("transaksi").update(trx_update).eq("id", transaksi_id).execute()
+
+    # 3. Simpan feedback log lengkap dengan mapping_id
     try:
         aksi_type = "manual_input" if trx.get("status") == "manual" else "konfirmasi"
         catatan_parts = []
@@ -964,24 +1009,26 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
             catatan_parts.append(f"partner={body.bp_name}")
         if body.invoice_no:
             catatan_parts.append(f"invoice={body.invoice_no}")
+        if kb_learning.get("pola_dipelajari"):
+            catatan_parts.append(f"pola_baru={kb_learning['pola_dipelajari']}")
         if body.catatan:
             catatan_parts.append(body.catatan)
         catatan_gabungan = " | ".join(catatan_parts) if catatan_parts else None
 
-        sb.table("feedback_log").insert({
+        fb_payload: Dict[str, Any] = {
             "client_id": CLIENT_ID,
             "transaksi_id": transaksi_id,
             "aksi": aksi_type,
             "kode_akun_lama": trx.get("kode_akun_erp"),
             "kode_akun_baru": kode_akun_final,
             "catatan": catatan_gabungan,
-        }).execute()
+        }
+        if kb_learning.get("mapping_id"):
+            fb_payload["mapping_id"] = kb_learning["mapping_id"]
+
+        sb.table("feedback_log").insert(fb_payload).execute()
     except Exception as e:
         logger.warning(f"Catat feedback log dilewati: {e}")
-
-    # 3. Update frequency-based confidence di mapping_layer
-    if trx.get("kategori_node_id"):
-        _update_confidence(trx["kategori_node_id"], konfirmasi=True)
 
     # 3b. Feedback ke NLP model (Pool 2) — simpan ke Supabase nlp_feedback, retrain SVM, lalu reload ke memori
     if NLP_FEEDBACK_AVAILABLE and kode_akun_final and kode_akun_final != trx.get("kode_akun_erp"):
@@ -1023,6 +1070,7 @@ def konfirmasi_transaksi(transaksi_id: str, body: KonfirmasiInput):
         "erp_posted": erp_payment_id is not None,
         "erp_payment_id": str(erp_payment_id) if erp_payment_id is not None else None,
         "erp_error": erp_error,
+        "kb_learning": kb_learning,
     }
 
 
@@ -1047,45 +1095,77 @@ def tolak_transaksi(transaksi_id: str, body: KonfirmasiInput):
         }
 
     trx = res.data[0]
+    jenis = str(trx.get("jenis") or ("CR" if float(trx.get("kredit") or 0) > 0 else "DB")).upper()
+    meta = dict(trx.get("metadata") or {}) if isinstance(trx.get("metadata"), dict) else {}
     kode_akun_final = body.kode_akun_baru or trx.get("kode_akun_erp")
     nama_akun_final = _resolve_nama_akun_lengkap(kode_akun_final, trx.get("nama_akun"))
 
-    # 1. Update status transaksi
-    update_payload = {
+    # 1. Jalankan Feedback Loop KB: turunkan confidence aturan lama & pelajari pemetaan akun baru
+    kb_learning: Dict[str, Any] = {}
+    try:
+        kb_learning = get_engine().catat_feedback_kb(
+            keterangan=trx.get("keterangan") or "",
+            jenis=jenis,
+            kode_akun_final=body.kode_akun_baru,
+            nama_akun_final=nama_akun_final,
+            konfirmasi=False,
+            kategori_node_id_lama=trx.get("kategori_node_id"),
+            mapping_id_lama=meta.get("mapping_id"),
+            posting_mode=body.posting_mode,
+            bp_name=body.bp_name,
+        )
+    except Exception as e:
+        logger.warning(f"Kurasi feedback KB (tolak) dilewati: {e}")
+
+    if kb_learning.get("mapping_id"):
+        meta["mapping_id"] = kb_learning["mapping_id"]
+
+    # 2. Update status transaksi
+    update_payload: Dict[str, Any] = {
         "status": "rejected",
+        "metadata": meta,
         "dikonfirmasi_pada": "now()",
         "dikonfirmasi_oleh": body.dikonfirmasi_oleh or "user",
     }
     if body.kode_akun_baru:
         update_payload["kode_akun_erp"] = kode_akun_final
         update_payload["nama_akun"] = nama_akun_final
+    if kb_learning.get("kategori_node_id"):
+        update_payload["kategori_node_id"] = kb_learning["kategori_node_id"]
+    if kb_learning.get("perusahaan_node_id"):
+        update_payload["vendor_customer_node_id"] = kb_learning["perusahaan_node_id"]
+    if kb_learning.get("confidence_update") and kb_learning["confidence_update"].get("confidence") is not None:
+        update_payload["kb_confidence"] = kb_learning["confidence_update"]["confidence"]
 
     sb.table("transaksi").update(update_payload).eq("id", transaksi_id).execute()
 
-    # 2. Simpan feedback log
+    # 3. Simpan feedback log
     try:
-        sb.table("feedback_log").insert({
+        catatan_parts = []
+        if kb_learning.get("pola_dipelajari"):
+            catatan_parts.append(f"pola_baru={kb_learning['pola_dipelajari']}")
+        if body.catatan:
+            catatan_parts.append(body.catatan)
+        fb_payload: Dict[str, Any] = {
             "client_id": CLIENT_ID,
             "transaksi_id": transaksi_id,
             "aksi": "tolak",
             "kode_akun_lama": trx.get("kode_akun_erp"),
             "kode_akun_baru": body.kode_akun_baru,
-            "catatan": body.catatan,
-        }).execute()
+            "catatan": " | ".join(catatan_parts) if catatan_parts else None,
+        }
+        if kb_learning.get("mapping_id"):
+            fb_payload["mapping_id"] = kb_learning["mapping_id"]
+        sb.table("feedback_log").insert(fb_payload).execute()
     except Exception as e:
         logger.warning(f"Catat feedback log dilewati: {e}")
-
-    # 3. Update confidence (total_kemunculan bertambah, konfirmasi tidak bertambah -> score turun)
-    if trx.get("kategori_node_id"):
-        _update_confidence(trx["kategori_node_id"], konfirmasi=False)
 
     # 3b. Feedback ke NLP model (Pool 2) — simpan ke Supabase nlp_feedback, retrain SVM, lalu reload ke memori
     if NLP_FEEDBACK_AVAILABLE and body.kode_akun_baru:
         try:
-            meta = trx.get("metadata") if isinstance(trx.get("metadata"), dict) else {}
             catat_koreksi_tunggal(
                 keterangan=trx.get("keterangan") or "",
-                jenis=str(trx.get("jenis") or ("CR" if float(trx.get("kredit") or 0) > 0 else "DB")).upper(),
+                jenis=jenis,
                 label_baru=body.kode_akun_baru,
                 label_lama=meta.get("kategori_nlp") or trx.get("kategori_nlp") or "",
                 confidence_lama=float(trx.get("nlp_confidence") or trx.get("confidence") or 0),
@@ -1099,6 +1179,7 @@ def tolak_transaksi(transaksi_id: str, body: KonfirmasiInput):
         "transaksi_id": transaksi_id,
         "kode_akun": kode_akun_final,
         "nama_akun": nama_akun_final,
+        "kb_learning": kb_learning,
     }
 
 

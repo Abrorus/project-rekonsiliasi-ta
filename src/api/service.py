@@ -9,7 +9,11 @@ from typing import Optional, List, Dict, Any
 from api.db import get_supabase, CLIENT_ID
 
 # Import KB Engine (baca dari Supabase, fallback ke hardcoded)
-from knowledge_base.kb_engine import klasifikasi_kb_db as klasifikasi_kb
+from knowledge_base.kb_engine import (
+    klasifikasi_kb_db as klasifikasi_kb,
+    KB_CONFIDENCE_THRESHOLD,
+    KB_MIN_OCCURRENCES,
+)
 from knowledge_base.coa import konversi_kode, MAPPING_LAMA_KE_COA, load_coa, coa_nama, COA_PATH
 from knowledge_base.kategori_keuangan import KATEGORI
 
@@ -107,6 +111,82 @@ def _parse_iso_date(raw_date: Any) -> str:
         return f"2023-{int(mth):02d}-{int(d):02d}"
 
     return "2023-01-01"
+
+
+def tentukan_status_rekonsiliasi(
+    conf_tinggi: bool,
+    erp_found: bool,
+    kb_confidence: float = 0.0,
+    kb_total_kemunculan: int = 0,
+    mapping_relation: Optional[str] = None,
+) -> Dict[str, Any]:
+    """
+    Penentuan 3 Status Resmi UI (Auto Match, Suggestion, Not Found) dengan mekanisme Dual-Gate:
+      - Not Found  : Tidak ditemukan pasangan/akun valid di sistem ERP (berapa pun skor NLP).
+      - Degraded   : Aturan pola KB memiliki histori penolakan aktif (total >= 1 & kb_conf < 0.80) -> Suggestion.
+      - Auto Match : (a) NLP >= 0.72 + cocok ERP, ATAU (b) Promosi Feedback Loop KB (N >= 3 & kb_conf >= 0.80).
+      - Suggestion : NLP < 0.72 + cocok ERP namun aturan KB belum mencapai kematangan (N < 3 / kb_conf < 0.80).
+    """
+    kb_mature = (kb_total_kemunculan >= KB_MIN_OCCURRENCES) and (kb_confidence >= KB_CONFIDENCE_THRESHOLD)
+    kb_degraded = (
+        mapping_relation == "pola_ke_kategori"
+        and kb_total_kemunculan >= 1
+        and kb_confidence < KB_CONFIDENCE_THRESHOLD
+    )
+
+    if not erp_found:
+        return {
+            "status_db": "manual",
+            "status_ui": "not_found",
+            "pool_label": (
+                "Jalur >= 0.72 (Tidak Ditemukan di ERP -> Not Found)"
+                if conf_tinggi
+                else "Jalur < 0.72 (Tidak Ditemukan di ERP -> Not Found)"
+            ),
+            "kb_promoted": False,
+            "kb_degraded": False,
+        }
+
+    if kb_degraded:
+        return {
+            "status_db": "suggestion",
+            "status_ui": "suggestion",
+            "pool_label": (
+                f"Jalur KB Degraded (N={kb_total_kemunculan}, kb_conf={kb_confidence:.2f} < "
+                f"{KB_CONFIDENCE_THRESHOLD:.2f} -> Suggestion)"
+            ),
+            "kb_promoted": False,
+            "kb_degraded": True,
+        }
+
+    if conf_tinggi:
+        return {
+            "status_db": "auto_match",
+            "status_ui": "auto_match",
+            "pool_label": "Jalur >= 0.72 (Auto Match ERP)",
+            "kb_promoted": False,
+            "kb_degraded": False,
+        }
+
+    if kb_mature:
+        return {
+            "status_db": "auto_match",
+            "status_ui": "auto_match",
+            "pool_label": (
+                f"Jalur KB Teruji (N={kb_total_kemunculan}, kb_conf={kb_confidence:.2f} >= "
+                f"{KB_CONFIDENCE_THRESHOLD:.2f} -> Auto Match)"
+            ),
+            "kb_promoted": True,
+            "kb_degraded": False,
+        }
+
+    return {
+        "status_db": "suggestion",
+        "status_ui": "suggestion",
+        "pool_label": "Jalur < 0.72 (Forward Chaining -> Suggestion)",
+        "kb_promoted": False,
+        "kb_degraded": False,
+    }
 
 
 def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
@@ -232,11 +312,14 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
             nlp_output=nlp_output,
         )
 
-        # 3. Tentukan 3 Status Resmi: Auto Match, Suggestion, Not Found
+        # 3. Tentukan 3 Status Resmi (Dual-Gate: NLP >= 0.72 atau KB Teruji N >= 3 & kb_conf >= 0.80)
         kb_status = kb_result.get("status", "MANUAL_REVIEW")
         kode_akun = kb_result.get("kode_akun", "-")
         conf_val = float(nlp_output.get("confidence") or 0.0) if nlp_output else 0.0
         conf_tinggi = bool(nlp_output and nlp_output.get("confidence_tinggi", False))
+        kb_conf_val = float(kb_result.get("kb_confidence") or 0.0)
+        kb_total_val = int(kb_result.get("kb_total_kemunculan") or 0)
+        mapping_rel = kb_result.get("mapping_relation")
 
         # Cek apakah hasil Forward Chaining menemukan pasangan/akun valid di sistem ERP
         erp_found = (
@@ -244,26 +327,21 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
             and kode_akun not in ("PERLU_REVIEW", "UNKNOWN", "-", "", None)
         )
 
-        if conf_tinggi and erp_found:
-            status_db = "auto_match"
-            status_ui = "auto_match"
-            pool_label = "Jalur >= 0.72 (Auto Match ERP)"
-        elif (not conf_tinggi) and erp_found:
-            status_db = "suggestion"
-            status_ui = "suggestion"
-            pool_label = "Jalur < 0.72 (Forward Chaining -> Suggestion)"
-        else:
-            # Tidak ditemukan di sistem ERP (baik dari jalur >= 0.72 maupun < 0.72) -> Not Found
-            # Disimpan sebagai 'manual' di tabel transaksi DB agar sesuai CHECK constraint PostgreSQL
-            status_db = "manual"
-            status_ui = "not_found"
-            pool_label = (
-                "Jalur >= 0.72 (Tidak Ditemukan di ERP -> Not Found)"
-                if conf_tinggi
-                else "Jalur < 0.72 (Tidak Ditemukan di ERP -> Not Found)"
-            )
+        status_decision = tentukan_status_rekonsiliasi(
+            conf_tinggi=conf_tinggi,
+            erp_found=erp_found,
+            kb_confidence=kb_conf_val,
+            kb_total_kemunculan=kb_total_val,
+            mapping_relation=mapping_rel,
+        )
+        status_db = status_decision["status_db"]
+        status_ui = status_decision["status_ui"]
+        pool_label = status_decision["pool_label"]
+        kb_promoted = status_decision["kb_promoted"]
+        kb_degraded = status_decision["kb_degraded"]
 
-        kategori_node_id = _find_kategori_node(kode_akun)
+        kategori_node_id = kb_result.get("kategori_node_id") or _find_kategori_node(kode_akun)
+        perusahaan_node_id = kb_result.get("perusahaan_node_id")
         teks_bersih_val = kb_result.get("teks_bersih") or (nlp_output.get("teks_bersih") if nlp_output else keterangan)
         kategori_nlp_val = nlp_output.get("kategori_nlp") if nlp_output else "-"
 
@@ -280,7 +358,9 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
                 "kode_akun_erp": kode_akun,
                 "nama_akun": kb_result.get("kategori_prediksi"),
                 "kategori_node_id": kategori_node_id,
+                "vendor_customer_node_id": perusahaan_node_id,
                 "nlp_confidence": conf_val,
+                "kb_confidence": kb_conf_val if kb_total_val > 0 else None,
                 "metode_matching": kb_result.get("metode"),
                 "status": status_db,
                 "sumber_file": trx.get("sumber_file"),
@@ -297,6 +377,15 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
                     "invoice_no": kb_result.get("invoice_no"),
                     "invoice_id": kb_result.get("invoice_id"),
                     "invoice_status": kb_result.get("invoice_status"),
+                    "mapping_id": kb_result.get("mapping_id"),
+                    "pola_node_id": kb_result.get("pola_node_id"),
+                    "kb_total_kemunculan": kb_total_val,
+                    "kb_promoted": kb_promoted,
+                    "kb_degraded": kb_degraded,
+                    "bottom_up_path": kb_result.get("bottom_up_path"),
+                    "hierarchy_path": kb_result.get("hierarchy_path"),
+                    "traversal_kategori": kb_result.get("traversal_kategori"),
+                    "traversal_source": kb_result.get("traversal_source"),
                 },
             }
             res = sb.table("transaksi").insert(row).execute()
@@ -329,9 +418,18 @@ def proses_transaksi_batch(transaksi_list: List[Dict[str, Any]]) -> List[Dict[st
             "invoice_id": kb_result.get("invoice_id"),
             "invoice_status": kb_result.get("invoice_status"),
             "conf": conf_val,
+            "kb_confidence": kb_conf_val if kb_total_val > 0 else None,
+            "kb_total_kemunculan": kb_total_val,
+            "kb_promoted": kb_promoted,
+            "kb_degraded": kb_degraded,
             "confidence_tinggi": conf_tinggi,
             "threshold": threshold,
+            "kb_threshold": KB_CONFIDENCE_THRESHOLD,
             "pool": pool_label,
+            "bottom_up_path": kb_result.get("bottom_up_path"),
+            "hierarchy_path": kb_result.get("hierarchy_path"),
+            "traversal_kategori": kb_result.get("traversal_kategori"),
+            "traversal_source": kb_result.get("traversal_source"),
             # Properti alias untuk kompatibilitas frontend
             "tgl": tanggal_raw if tanggal_raw != "-" else tanggal_iso,
             "ket": keterangan,

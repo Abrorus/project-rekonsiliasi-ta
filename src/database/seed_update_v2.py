@@ -116,23 +116,23 @@ def main():
     print("SIREKON — Seed Update v2")
     print("=" * 60)
 
-    # ---- 1. Branch baru: pendapatan_sewa ----
+    # ---- 1. Branch baru: pendapatan_sewa (konfirmasi Avolut 3 Des 2026) ----
     print("\n--- Tambah branch: pendapatan_sewa ---")
-    insert_node_if_not_exists("kategori", "KAT_SEWA", "Pendapatan/Biaya Sewa",
+    insert_node_if_not_exists("kategori", "KAT_SEWA", "Pendapatan & Biaya Sewa Cold Storage",
                               parent_kode="EXPENSE", level=1, is_leaf=False,
                               deskripsi="Sewa cold storage, sewa tempat, jasa sewa")
-    insert_node_if_not_exists("kategori", "KAT_SEWA_CR", "Pendapatan Sewa (PERLU_REVIEW)",
+    insert_node_if_not_exists("kategori", "KAT_SEWA_CR", "Cold Storage Rent",
                               parent_kode="KAT_SEWA", level=2,
-                              metadata={"kode_akun": "PERLU_REVIEW", "jenis": "CR"})
-    insert_node_if_not_exists("kategori", "KAT_SEWA_DB", "Biaya Sewa (PERLU_REVIEW)",
+                              metadata={"kode_akun": "7.3.01.15", "jenis": "CR"})
+    insert_node_if_not_exists("kategori", "KAT_SEWA_DB", "Cold Storage Expense",
                               parent_kode="KAT_SEWA", level=2,
-                              metadata={"kode_akun": "PERLU_REVIEW", "jenis": "DB"})
+                              metadata={"kode_akun": "7.3.01.16", "jenis": "DB"})
 
     # Pola sewa
-    insert_node_if_not_exists("pola", "POLA_SEWA", "Pola Sewa",
+    insert_node_if_not_exists("pola", "POLA_SEWA", "Pola Sewa Cold Storage",
                               parent_kode="POLA_ROOT", level=1, is_leaf=False,
-                              metadata={"keywords": ["sewa cs", "cold storage", "jasa sewa", "sewa tempat"]})
-    for kw in ["sewa cs", "cold storage", "jasa sewa", "sewa tempat"]:
+                              metadata={"keywords": ["sewa cs", "cold storage"], "priority": 10})
+    for kw in ["sewa cs", "cold storage"]:
         kw_kode = f"POLA_SEWA_{kw.upper().replace(' ', '_')[:25]}"
         insert_node_if_not_exists("pola", kw_kode, kw, parent_kode="POLA_SEWA", level=2,
                                   metadata={"keyword": kw})
@@ -140,19 +140,12 @@ def main():
     # Mapping pola sewa -> kategori sewa
     insert_mapping_if_not_exists("POLA_SEWA", "KAT_SEWA", "pola_ke_kategori")
 
-    # ---- 2. Keyword perbankan baru: saldo min, peng saldo min ----
-    print("\n--- Tambah keyword perbankan baru ---")
-    for kw in ["saldo min", "peng saldo min"]:
-        kw_kode = f"POLA_ADMIN_BANK_{kw.upper().replace(' ', '_')[:25]}"
-        insert_node_if_not_exists("pola", kw_kode, kw, parent_kode="POLA_ADMIN_BANK", level=2,
-                                  metadata={"keyword": kw})
-
-    # ---- 3. Account mapping baru ----
+    # ---- 2. Account mapping baru ----
     print("\n--- Tambah account mapping baru ---")
-    insert_account_mapping_if_not_exists("SEWA_CS", "PERLU_REVIEW", "Sewa Cold Storage")
-    insert_account_mapping_if_not_exists("COLD_STORAGE", "PERLU_REVIEW", "Cold Storage")
-    insert_account_mapping_if_not_exists("JASA_SEWA", "PERLU_REVIEW", "Jasa Sewa")
-    insert_account_mapping_if_not_exists("SALDO_MIN", "PERLU_REVIEW", "Biaya Saldo Minimum")
+    insert_account_mapping_if_not_exists("SEWA_CS", "7.3.01.15", "Cold Storage Rent")
+    insert_account_mapping_if_not_exists("COLD_STORAGE", "7.3.01.16", "Cold Storage Expense")
+    insert_account_mapping_if_not_exists("JASA_SEWA", "7.3.01.17", "General Rental Service")
+    insert_account_mapping_if_not_exists("SALDO_MIN", "7.3.01.18", "Minimum Balance Fee")
 
     print("\n" + "=" * 60)
     print("UPDATE SELESAI!")
