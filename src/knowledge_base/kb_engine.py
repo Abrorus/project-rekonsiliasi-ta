@@ -551,12 +551,20 @@ class KBEngine:
 
         if rekanan_result:
             if inv_match:
+                over_under = inv_match.get("over_under_amt", 0.0)
+                is_partial = over_under and abs(over_under) >= 1.0
                 rekanan_result["invoice_no"] = inv_match["invoice_no"]
                 rekanan_result["invoice_id"] = inv_match.get("invoice_id")
                 rekanan_result["invoice_status"] = "MATCHED"
                 rekanan_result["invoice_amount"] = inv_match.get("amount")
+                rekanan_result["over_under_amt"] = over_under
                 rekanan_result["invoice_kriteria"] = inv_match["kriteria"]
-                rekanan_result["metode"] = f"{rekanan_result['metode']} + Faktur ERP ({inv_match['invoice_no']} Lunas)"
+                label_cicilan = "Sebagian" if is_partial else "Lunas"
+                rekanan_result["metode"] = f"{rekanan_result['metode']} + Faktur ERP ({inv_match['invoice_no']} {label_cicilan})"
+                # Jika saran invoice (pembayaran sebagian), ubah status jadi SUGGESTION
+                if inv_match.get("status_rekonsiliasi") == "SUGGESTION":
+                    rekanan_result["status"] = "KB_TEREALISASI"
+                    rekanan_result["invoice_status"] = "SUGGESTION"
             return rekanan_result
 
         # Jika rekanan tidak di DB, tapi ada nomor invoice eksplisit di keterangan mutasi
@@ -564,6 +572,10 @@ class KBEngine:
             kode_akun = inv_match.get("kode_akun") or ("1.1.04.01" if jenis_norm == "CR" else "2.1.01.01")
             nama_akun = self._get_nama_akun(kode_akun)
             kat_leaf_id = self._find_leaf_kategori_id_by_coa(kode_akun, jenis_norm)
+            over_under = inv_match.get("over_under_amt", 0.0)
+            is_partial = over_under and abs(over_under) >= 1.0
+            label_cicilan = "Sebagian" if is_partial else "Match"
+            inv_status = "SUGGESTION" if inv_match.get("status_rekonsiliasi") == "SUGGESTION" else "MATCHED"
             return {
                 "teks_input": teks,
                 "jenis": jenis_norm,
@@ -573,10 +585,12 @@ class KBEngine:
                 "nama_pihak": inv_match.get("partner_name"),
                 "invoice_no": inv_match["invoice_no"],
                 "invoice_id": inv_match.get("invoice_id"),
-                "invoice_status": "MATCHED",
+                "invoice_status": inv_status,
+                "invoice_amount": inv_match.get("amount"),
+                "over_under_amt": over_under,
                 "invoice_kriteria": inv_match["kriteria"],
                 "status": "KB_TEREALISASI",
-                "metode": f"KB Engine (Faktur ERP: {inv_match['invoice_no']} Match {inv_match['kriteria']})",
+                "metode": f"KB Engine (Faktur ERP: {inv_match['invoice_no']} {label_cicilan} {inv_match['kriteria']})",
                 "kategori_node_id": kat_leaf_id,
                 **self._build_traversal_info(kat_leaf_id),
             }
