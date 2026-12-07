@@ -26,12 +26,20 @@ def hitung_saldo(records, saldo_awal):
 
 
 def validasi_ringkasan(records, saldo_akhir=None, total_debit=None, total_kredit=None,
-                       n_debit=None, n_kredit=None):
+                       n_debit=None, n_kredit=None, saldo_awal=None, catatan=None):
     """Cocokkan hasil dengan ringkasan di footer. Return daftar pesan masalah."""
     masalah = []
     if saldo_akhir is not None and records:
         if abs(records[-1]["saldo"] - saldo_akhir) > TOL:
-            masalah.append(f"saldo akhir {records[-1]['saldo']:.2f} != footer {saldo_akhir:.2f}")
+            turunan = None   # saldo akhir yang diturunkan dari footer: awal + kredit - debit
+            if None not in (saldo_awal, total_debit, total_kredit):
+                turunan = saldo_awal + total_kredit - total_debit
+            if turunan is not None and abs(records[-1]["saldo"] - turunan) <= TOL:
+                if catatan is not None:   # footer tidak konsisten sendiri: dianggap salah baca OCR
+                    catatan.append(f"saldo akhir footer {saldo_akhir:.2f} diabaikan (diduga salah baca OCR); "
+                                   f"footer awal+kredit-debit = {turunan:.2f} = saldo akhir transaksi")
+            else:
+                masalah.append(f"saldo akhir {records[-1]['saldo']:.2f} != footer {saldo_akhir:.2f}")
     if total_debit is not None:
         s = round(sum(r["debit"] for r in records), 2)
         if abs(s - total_debit) > TOL:
@@ -150,7 +158,26 @@ def koreksi_rantai(rows, saldo_awal=None, saldo_akhir=None):
     return out, koreksi
 
 
-def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0):
+def total_footer_terpercaya(meta):
+    """(total_debit, total_kredit) footer bila konsisten: awal + kredit - debit = saldo akhir; selain itu None."""
+    nilai = [meta.get(k) for k in ("saldo_awal", "total_kredit", "total_debit", "saldo_akhir")]
+    if None in nilai:
+        return None
+    awal, kredit, debit, akhir = nilai
+    if abs(awal + kredit - debit - akhir) > TOL:
+        return None
+    return debit, kredit
+
+
+def total_cocok(hasil, total_footer):
+    """Apakah total debit/kredit rantai hasil koreksi sama dengan footer (debit, kredit)."""
+    debit = round(sum(-h["nominal"] for h in hasil if h["nominal"] < 0), 2)
+    kredit = round(sum(h["nominal"] for h in hasil if h["nominal"] > 0), 2)
+    return abs(debit - total_footer[0]) <= TOL and abs(kredit - total_footer[1]) <= TOL
+
+
+def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0, saldo_opsional=False,
+               total_footer=None):
     """Koreksi global berbasis pemrograman dinamis (menggantikan keputusan baris-per-baris).
 
     rows : daftar dict {'nominal': [(nilai, suara), ...], 'saldo': [(nilai, suara), ...]} berisi
@@ -159,11 +186,16 @@ def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0):
     total biaya terkecil. Biaya: nilai teramati = 0..(selisih suara); nilai turunan = 1.5 + jarak
     Levenshtein digit ke hipotesis terdekat. saldo_awal/saldo_akhir (dari header) dipakai sebagai
     titik ujung; saldo_akhir hanya berupa penalti (karena angka header pun hasil OCR).
+    total_footer=(total_debit, total_kredit) yang terpercaya: state ikut melacak total debit, dan rantai
+    yang totalnya tidak cocok footer dikenai penalti PEN_TOT (checksum footer).
 
     Return (rows_baru, koreksi): rows_baru = [{'nominal','saldo'}], koreksi = [{indeks, jenis, dari,
     ke, pasti}] untuk nilai terpilih yang berbeda dari hipotesis utama OCR.
     """
-    DER, PEN_AKHIR = 1.5, 2.0
+    DER, PEN_AKHIR, PEN_TOT = 1.5, 2.0, 6.0
+    pakai_total = total_footer is not None and saldo_awal is not None
+    if pakai_total:
+        beam = max(beam, 300)
 
     def biaya_obs(obs):
         if not obs:
@@ -215,60 +247,72 @@ def koreksi_dp(rows, saldo_awal=None, saldo_akhir=None, beam=60, desimal=0):
     sx = [tetangga(m, False) for m in sm]
 
     if saldo_awal is not None:
-        states = {round(saldo_awal, 2): (0.0, None, None)}
+        states = {(round(saldo_awal, 2), 0.0): (0.0, None, None)}
     else:
         states = {}
         if N:
             for s, cs in sm[0].items():
                 for n, cn in nm[0].items():
-                    key = round(s - n, 2)
+                    key = (round(s - n, 2), 0.0)
                     c = 1.0 + cs + cn
                     if key not in states or states[key][0] > c:
                         states[key] = (c, None, None)
             for s, cs in sm[0].items():     # nominal baris-0 tak terbaca: biarkan bebas
-                states.setdefault(round(s, 2), (3.0, None, None))
+                states.setdefault((round(s, 2), 0.0), (3.0, None, None))
+
+    def tambah_debit(td, n):
+        return round(td + (-n if (pakai_total and n < 0) else 0.0), 2)
     hist = []   # per baris: dict saldo -> (biaya, saldo_sebelumnya, nominal)
     for i in range(N):
         baru = {}
-        for p, (cp, _, _) in states.items():
+        for pk, (cp, _, _) in states.items():
+            p, td = pk
             for n in list(nm[i]) + nx[i]:
                 cn = biaya(n, nm[i], nd[i])
                 s = round(p + n, 2)
                 c = cp + cn + biaya(s, sm[i], sd[i])
-                if s not in baru or baru[s][0] > c:
-                    baru[s] = (c, p, n)
+                k = (s, tambah_debit(td, n))
+                if k not in baru or baru[k][0] > c:
+                    baru[k] = (c, pk, n)
             for s in list(sm[i]) + sx[i]:
                 cs = biaya(s, sm[i], sd[i])
                 n = round(s - p, 2)
                 if abs(n) < TOL:
                     continue
                 c = cp + cs + biaya(n, nm[i], nd[i])
-                if s not in baru or baru[s][0] > c:
-                    baru[s] = (c, p, n)
+                k = (s, tambah_debit(td, n))
+                if k not in baru or baru[k][0] > c:
+                    baru[k] = (c, pk, n)
         if not baru:    # tidak ada hipotesis sama sekali: lanjutkan saldo apa adanya
-            baru = {p: (cp + 10.0, p, 0.0) for p, (cp, _, _) in states.items()}
+            baru = {pk: (cp + 10.0, pk, 0.0) for pk, (cp, _, _) in states.items()}
         top = sorted(baru.items(), key=lambda kv: kv[1][0])[:beam]
         states = dict(top)
         hist.append(states)
     if not N:
         return [], []
     akhir = {}
-    for s, (c, p, n) in hist[-1].items():
+    for k, (c, p, n) in hist[-1].items():
+        s, td = k
         pen = 0.0
         if saldo_akhir is not None and abs(s - saldo_akhir) > TOL:
             pen = PEN_AKHIR
-        akhir[s] = c + pen
-    s = min(akhir, key=akhir.get)
+        if pakai_total:
+            kt = round(s - saldo_awal + td, 2)
+            pen += PEN_TOT * ((abs(td - total_footer[0]) > TOL) + (abs(kt - total_footer[1]) > TOL))
+        akhir[k] = c + pen
+    k = min(akhir, key=akhir.get)
     hasil = [None] * N
     for i in range(N - 1, -1, -1):
-        c, p, n = hist[i][s]
-        hasil[i] = {"nominal": n, "saldo": s}
-        s = p
+        c, p, n = hist[i][k]
+        hasil[i] = {"nominal": n, "saldo": k[0]}
+        k = p
     koreksi = []
     for i, (r, h) in enumerate(zip(rows, hasil)):
         for jenis in ("nominal", "saldo"):
             obs = r[jenis]
             utama = round(max(obs, key=lambda t: t[1])[0], 2) if obs else None
+            if saldo_opsional and jenis == "saldo" and utama is None:
+                continue   # saldo memang tidak dicetak pada baris ini (BCA): diturunkan dari rantai
             if utama is None or abs(utama - h[jenis]) > TOL:
                 dekat = (_lev(_digits(utama), _digits(h[jenis])) <= 2) if utama is not None else False
                 koreksi.append({"indeks": i, "jenis": jenis, "dari": utama, "ke": h[jenis], "pasti": dekat})

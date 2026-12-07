@@ -1,0 +1,349 @@
+{
+  "file": "bni_06.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2025-01-01T11:24:35",
+      "keterangan": "Transfer MANDIRI - KELLAN MATTHEW GULAR",
+      "debit": 0.0,
+      "kredit": 100700.0,
+      "saldo": 108377.0
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2025-01-01T21:37:12",
+      "keterangan": "Pembayaran HOLLYHILL ESTATE - ITUNES.COM",
+      "debit": 99000.0,
+      "kredit": 0.0,
+      "saldo": 9377.0
+    },
+    {
+      "row_index": 3,
+      "waktu_transaksi": "2025-01-14T20:43:15",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 190500.0,
+      "saldo": 199877.0
+    },
+    {
+      "row_index": 4,
+      "waktu_transaksi": "2025-01-14T21:00:31",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 490500.0,
+      "saldo": 690377.0
+    },
+    {
+      "row_index": 5,
+      "waktu_transaksi": "2025-01-14T21:02:04",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 152000.0,
+      "kredit": 0.0,
+      "saldo": 538377.0
+    },
+    {
+      "row_index": 6,
+      "waktu_transaksi": "2025-01-14T21:02:04",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 537377.0
+    },
+    {
+      "row_index": 7,
+      "waktu_transaksi": "2025-01-15T12:19:46",
+      "keterangan": "Pembayaran HOLLYHILL ESTATE - ITUNES.COM",
+      "debit": 49000.0,
+      "kredit": 0.0,
+      "saldo": 488377.0
+    },
+    {
+      "row_index": 8,
+      "waktu_transaksi": "2025-01-15T15:40:58",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 124000.0,
+      "kredit": 0.0,
+      "saldo": 364377.0
+    },
+    {
+      "row_index": 9,
+      "waktu_transaksi": "2025-01-15T15:40:58",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 363377.0
+    },
+    {
+      "row_index": 10,
+      "waktu_transaksi": "2025-01-16T12:47:29",
+      "keterangan": "Transfer BRI - DEVITA AYU FEBRIANI",
+      "debit": 163218.0,
+      "kredit": 0.0,
+      "saldo": 200159.0
+    },
+    {
+      "row_index": 11,
+      "waktu_transaksi": "2025-01-16T12:47:29",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 197659.0
+    },
+    {
+      "row_index": 12,
+      "waktu_transaksi": "2025-01-17T08:44:08",
+      "keterangan": "Transfer MANDIRI - I GEDE MAS ASTRA WIJ",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 97659.0
+    },
+    {
+      "row_index": 13,
+      "waktu_transaksi": "2025-01-17T08:44:08",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 95159.0
+    },
+    {
+      "row_index": 14,
+      "waktu_transaksi": "2025-01-17T11:04:31",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 485500.0,
+      "saldo": 580659.0
+    },
+    {
+      "row_index": 15,
+      "waktu_transaksi": "2025-01-17T11:06:50",
+      "keterangan": "Pembayaran Qris _NEW BGC YAPEN_ DENPASAR",
+      "debit": 105000.0,
+      "kredit": 0.0,
+      "saldo": 475659.0
+    },
+    {
+      "row_index": 16,
+      "waktu_transaksi": "2025-01-17T12:21:36",
+      "keterangan": "Virtual Account AUTOPAY SDR ARYA WIRAGUNA DWIPUTR",
+      "debit": 300000.0,
+      "kredit": 0.0,
+      "saldo": 175659.0
+    },
+    {
+      "row_index": 17,
+      "waktu_transaksi": "2025-01-17T13:13:34",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 114739.0,
+      "kredit": 0.0,
+      "saldo": 60920.0
+    },
+    {
+      "row_index": 18,
+      "waktu_transaksi": "2025-01-17T13:13:34",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 59920.0
+    },
+    {
+      "row_index": 19,
+      "waktu_transaksi": "2025-01-18T16:00:54",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 60107.0,
+      "saldo": 120027.0
+    },
+    {
+      "row_index": 20,
+      "waktu_transaksi": "2025-01-18T16:01:59",
+      "keterangan": "Pembayaran Qris FIT HUB GATSU TIMUR DENPASAR",
+      "debit": 12000.0,
+      "kredit": 0.0,
+      "saldo": 108027.0
+    },
+    {
+      "row_index": 21,
+      "waktu_transaksi": "2025-01-20T00:00:00",
+      "keterangan": "Biaya BY INSUF FUND",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 105527.0
+    },
+    {
+      "row_index": 22,
+      "waktu_transaksi": "2025-01-20T06:24:14",
+      "keterangan": "Pembayaran NETFLIX.COM - LOS GATOS",
+      "debit": 65000.0,
+      "kredit": 0.0,
+      "saldo": 40527.0
+    },
+    {
+      "row_index": 23,
+      "waktu_transaksi": "2025-01-21T10:37:47",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 290357.0,
+      "saldo": 330884.0
+    },
+    {
+      "row_index": 24,
+      "waktu_transaksi": "2025-01-21T10:39:46",
+      "keterangan": "Virtual Account PT FINNET INDONESIA - FINPAY-TSEL-6281236027765",
+      "debit": 273060.0,
+      "kredit": 0.0,
+      "saldo": 57824.0
+    },
+    {
+      "row_index": 25,
+      "waktu_transaksi": "2025-01-21T14:45:21",
+      "keterangan": "Transfer BNI - PUTU RANI WULANDIVA",
+      "debit": 0.0,
+      "kredit": 150000.0,
+      "saldo": 207824.0
+    },
+    {
+      "row_index": 26,
+      "waktu_transaksi": "2025-01-23T11:36:50",
+      "keterangan": "Pembayaran Qris AYAM GORENG KALASAN, RENO DENPASAR",
+      "debit": 39600.0,
+      "kredit": 0.0,
+      "saldo": 168224.0
+    },
+    {
+      "row_index": 27,
+      "waktu_transaksi": "2025-01-23T12:19:02",
+      "keterangan": "Transfer BCA DIGITAL - A.A GEDE KALYANA ARKANANTA",
+      "debit": 40000.0,
+      "kredit": 0.0,
+      "saldo": 128224.0
+    },
+    {
+      "row_index": 28,
+      "waktu_transaksi": "2025-01-23T12:19:02",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 125724.0
+    },
+    {
+      "row_index": 29,
+      "waktu_transaksi": "2025-01-25T13:07:50",
+      "keterangan": "Pembayaran Qris AYAM KREMES PANJER DENPASAR",
+      "debit": 28000.0,
+      "kredit": 0.0,
+      "saldo": 97724.0
+    },
+    {
+      "row_index": 30,
+      "waktu_transaksi": "2025-01-25T17:25:31",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 483823.0,
+      "saldo": 581547.0
+    },
+    {
+      "row_index": 31,
+      "waktu_transaksi": "2025-01-25T18:17:15",
+      "keterangan": "Pembayaran Qris RAILINK JAKARTA PUSAT",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 561547.0
+    },
+    {
+      "row_index": 32,
+      "waktu_transaksi": "2025-01-26T07:42:40",
+      "keterangan": "Transfer BNI - PT SINAR DIGITAL TERDEPAN",
+      "debit": 0.0,
+      "kredit": 491049.0,
+      "saldo": 1052596.0
+    },
+    {
+      "row_index": 33,
+      "waktu_transaksi": "2025-01-26T07:45:23",
+      "keterangan": "Virtual Account SINAR DIGITAL TERDEPAN PT - TRAVELOKA-TRAVELOKA 12",
+      "debit": 450500.0,
+      "kredit": 0.0,
+      "saldo": 602096.0
+    },
+    {
+      "row_index": 34,
+      "waktu_transaksi": "2025-01-26T07:45:23",
+      "keterangan": "Biaya SINAR DIGITAL TERDEPAN PT - TRAVELOKA-TRAVELOKA 12",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 601096.0
+    },
+    {
+      "row_index": 35,
+      "waktu_transaksi": "2025-01-27T13:11:34",
+      "keterangan": "Pembayaran Qris SAYCHIZU HO DENPASAR",
+      "debit": 150000.0,
+      "kredit": 0.0,
+      "saldo": 451096.0
+    },
+    {
+      "row_index": 36,
+      "waktu_transaksi": "2025-01-27T13:50:27",
+      "keterangan": "Pembayaran Qris ACCESS BY KAI BANDUNG",
+      "debit": 60000.0,
+      "kredit": 0.0,
+      "saldo": 391096.0
+    },
+    {
+      "row_index": 37,
+      "waktu_transaksi": "2025-01-27T21:42:42",
+      "keterangan": "Pembayaran Qris ACCESS BY KAI BANDUNG",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 371096.0
+    },
+    {
+      "row_index": 38,
+      "waktu_transaksi": "2025-01-28T04:39:36",
+      "keterangan": "Pembayaran Qris PT. ANGKASA PURA LOGISTIK BADUNG (KAB)",
+      "debit": 75000.0,
+      "kredit": 0.0,
+      "saldo": 296096.0
+    },
+    {
+      "row_index": 39,
+      "waktu_transaksi": "2025-01-28T09:16:56",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 196096.0
+    },
+    {
+      "row_index": 40,
+      "waktu_transaksi": "2025-01-28T09:16:56",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 195096.0
+    },
+    {
+      "row_index": 41,
+      "waktu_transaksi": "2025-01-31T10:11:01",
+      "keterangan": "Virtual Account AUTOPAY SDR ARYA WIRAGUNA DWIPUTR",
+      "debit": 98000.0,
+      "kredit": 0.0,
+      "saldo": 97096.0
+    },
+    {
+      "row_index": 42,
+      "waktu_transaksi": "2025-01-31T23:59:59",
+      "keterangan": "Biaya Admin Rekening",
+      "debit": 11000.0,
+      "kredit": 0.0,
+      "saldo": 86096.0
+    },
+    {
+      "row_index": 43,
+      "waktu_transaksi": "2025-01-31T23:59:59",
+      "keterangan": "Biaya Admin Kartu",
+      "debit": 4000.0,
+      "kredit": 0.0,
+      "saldo": 82096.0
+    }
+  ]
+}

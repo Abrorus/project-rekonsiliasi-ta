@@ -1,0 +1,85 @@
+{
+  "file": "bni_07.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2025-03-17T20:18:10",
+      "keterangan": "Virtual Account AUTOPAY SDR ARYA WIRAGUNA DWIPUTR",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 56554.0
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2025-03-17T22:49:17",
+      "keterangan": "Transfer BNI - PT ESPAY DEBIT INDONESIA KOE",
+      "debit": 0.0,
+      "kredit": 50000.0,
+      "saldo": 106554.0
+    },
+    {
+      "row_index": 3,
+      "waktu_transaksi": "2025-03-17T22:50:39",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 86554.0
+    },
+    {
+      "row_index": 4,
+      "waktu_transaksi": "2025-03-17T22:50:39",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 85554.0
+    },
+    {
+      "row_index": 5,
+      "waktu_transaksi": "2025-03-19T23:26:15",
+      "keterangan": "Lainnya KARTU 5264220043775679 NETFLIX.COM SIN GAPORE SG",
+      "debit": 65000.0,
+      "kredit": 0.0,
+      "saldo": 20554.0
+    },
+    {
+      "row_index": 6,
+      "waktu_transaksi": "2025-03-26T16:13:38",
+      "keterangan": "Transfer BCA - HAFIZH ILHAM ARYAJATI",
+      "debit": 0.0,
+      "kredit": 1750000.0,
+      "saldo": 1770554.0
+    },
+    {
+      "row_index": 7,
+      "waktu_transaksi": "2025-03-26T16:15:05",
+      "keterangan": "Virtual Account PT SMARTEC TEKNOLOGI INDONESIA - SMARTEC-TAJATI",
+      "debit": 1736000.0,
+      "kredit": 0.0,
+      "saldo": 34554.0
+    },
+    {
+      "row_index": 8,
+      "waktu_transaksi": "2025-03-27T21:23:40",
+      "keterangan": "Transfer BCA DIGITAL - I GUSTI NGURAH AGUNG YOGA PRIANATHA",
+      "debit": 0.0,
+      "kredit": 100000.0,
+      "saldo": 134554.0
+    },
+    {
+      "row_index": 9,
+      "waktu_transaksi": "2025-03-31T23:59:59",
+      "keterangan": "Biaya Admin Rekening",
+      "debit": 11000.0,
+      "kredit": 0.0,
+      "saldo": 123554.0
+    },
+    {
+      "row_index": 10,
+      "waktu_transaksi": "2025-03-31T23:59:59",
+      "keterangan": "Biaya Admin Kartu",
+      "debit": 4000.0,
+      "kredit": 0.0,
+      "saldo": 119554.0
+    }
+  ]
+}

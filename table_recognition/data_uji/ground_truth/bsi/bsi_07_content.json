@@ -1,0 +1,21 @@
+{
+  "file": "bsi_07.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2026-12-02T01:27",
+      "keterangan": "By. Adm. BSINet NOV 26",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 10820035.0
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2026-12-02T08:28",
+      "keterangan": "QR 011226 B6GR SOSIAL HMSI ITS",
+      "debit": 0.0,
+      "kredit": 1500000.0,
+      "saldo": 12320035.0
+    }
+  ]
+}

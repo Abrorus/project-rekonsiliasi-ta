@@ -13,9 +13,7 @@ import logging
 import os
 
 from src.deduplicator import deduplicate_records
-from src.detector import detect_file_type
 from src.evaluator import evaluate_semua
-from src.pipeline_digital import process_pdf
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -27,22 +25,15 @@ def _kosong(filepath, status, masalah):
 
 
 def process_file(filepath: str) -> dict:
-    """Proses satu file -> satu objek hasil (format results.json)."""
-    try:
-        tipe = detect_file_type(filepath)
-    except ValueError as e:
-        return _kosong(filepath, "FORMAT_TIDAK_DIDUKUNG", str(e))
-    if tipe == "pdf_digital":
-        logger.info("Pipeline digital: %s", filepath)
-        return process_pdf(filepath)
-    if tipe == "pdf_scan":
-        logger.info("Pipeline scan (OCR): %s", filepath)
-        try:   # impor ditunda: PDF digital tidak butuh OpenCV/Tesseract/Poppler
-            from src.pipeline_scan import process_scan_pdf
-        except ImportError as e:
-            return _kosong(filepath, "BELUM_DIDUKUNG", f"pustaka OCR belum terpasang: {e}")
-        return process_scan_pdf(filepath)
-    return _kosong(filepath, "BELUM_DIDUKUNG", f"tipe {tipe} belum diimplementasi")
+    """Proses satu file -> satu objek hasil (format results.json). Semua PDF lewat satu mesin OCR."""
+    if not filepath.lower().endswith(".pdf"):
+        return _kosong(filepath, "FORMAT_TIDAK_DIDUKUNG", "hanya PDF yang didukung saat ini")
+    logger.info("Pipeline OCR: %s", filepath)
+    try:   # impor ditunda: butuh OpenCV, Tesseract, Poppler
+        from src.pipeline_ocr import process_pdf_ocr
+    except ImportError as e:
+        return _kosong(filepath, "BELUM_DIDUKUNG", f"pustaka OCR belum terpasang: {e}")
+    return process_pdf_ocr(filepath)
 
 
 def kumpulkan_pdf(path, rekursif):
@@ -69,6 +60,16 @@ def cetak_evaluasi(ev):
     if t["n_file"]:
         print(f"[TOTAL] {t['n_file']} file  P={t['precision']:.3f} R={t['recall']:.3f} "
               f"F1={t['f1']:.3f} CER={t['cer_keterangan']:.4f}")
+    if ev["per_file"]:
+        kol = ("waktu_transaksi", "debit", "kredit", "saldo")
+        print("\n=== AKURASI PER KOLOM (baris GT dengan field benar / jumlah baris GT) ===")
+        print(f"{'':<14}" + "".join(f"{k.replace('_transaksi', ''):>10}" for k in kol))
+        for nama, r in ev["per_file"].items():
+            print(f"{nama:<14}" + "".join(f"{r['akurasi_kolom'][k]:>10.3f}" for k in kol))
+        for b, r in ev["per_bank"].items():
+            print(f"{'[' + b + ']':<14}" + "".join(f"{r['akurasi_kolom'][k]:>10.3f}" for k in kol))
+        if ev["total"]["n_file"]:
+            print(f"{'[TOTAL]':<14}" + "".join(f"{ev['total']['akurasi_kolom'][k]:>10.3f}" for k in kol))
     if "ocr_murni" in ev:
         print("\n=== PIPELINE SCAN: dua angka (A = OCR murni, B = setelah koreksi saldo) ===")
         for b, rb in ev["per_bank"].items():
