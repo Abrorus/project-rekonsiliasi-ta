@@ -89,6 +89,12 @@ def _angka_us(s):
     return float(int(d)) if d else None
 
 
+def _rapikan_angka(baris):
+    """Rapikan spasi nyasar pada angka ringkasan: '5, 869,774' -> '5,869,774', '4 137,502' -> '4,137,502'."""
+    baris = re.sub(r"(?<=\d)([.,])\s+(?=\d{3}(?!\d))", r"\1", baris)
+    return re.sub(r"(?<![\d.,])(\d{1,2})\s+(?=\d{3}[.,]\d{3}(?!\d))", r"\1,", baris)
+
+
 def meta_bni(teks):
     """norek, periode (tahun, bulan), saldo_awal, total_kredit, total_debit, saldo_akhir (bila terbaca)."""
     meta = {}
@@ -101,7 +107,7 @@ def meta_bni(teks):
     baris = teks.splitlines()
     for i, b in enumerate(baris):
         if re.search(r"Saldo\s*Awal", b, re.I) and re.search(r"Saldo\s*Akhir", b, re.I) and i + 1 < len(baris):
-            angka = re.findall(r"[+-]?\d{1,3}(?:[.,]\d{3})+|[+-]?\d+", baris[i + 1])
+            angka = re.findall(r"[+-]?\d{1,3}(?:[.,]\d{3})+|[+-]?\d+", _rapikan_angka(baris[i + 1]))
             if len(angka) >= 3:
                 meta["saldo_awal"] = _angka_us(angka[0])
                 meta["total_kredit"] = _angka_us(angka[1])
@@ -117,15 +123,17 @@ def meta_mandiri(teks):
     m = re.search(r"Account\s*Number\s*[:\s]*\W*(\d{10,})", teks, re.I) or re.search(r"\b(\d{13})\b", teks)
     if m:
         meta["no_rekening"] = m.group(1)
-    m = re.search(r"(\d{1,2})\s*([A-Za-z]{3,9})\s+(\d{4})\s*[-–]\s*(\d{1,2})\s*([A-Za-z]{3,9})\s+(\d{4})", teks)
+    m = re.search(r"(\d{1,2})\s*([A-Za-z]{3,9})\s*(\d{4})\s*[-–]\s*(\d{1,2})\s*([A-Za-z]{3,9})\s*(\d{4})", teks)
+    if not (m and bulan_dari_teks(m.group(2))):   # cadangan: hari awal salah baca (mis. 'Ql')
+        m = re.search(r"(\w{1,3})\s*([A-Za-z]{3,9})\s*(\d{4})\s*[-–]\s*(\d{1,2})\s*([A-Za-z]{3,9})\s*(\d{4})", teks)
     if m and bulan_dari_teks(m.group(2)):
         meta["periode"] = (int(m.group(3)), bulan_dari_teks(m.group(2)))
 
     def uang(pola):
-        mm = re.search(pola + r"[^\d\n]{0,12}([\d.,]+)", teks, re.I)
+        mm = re.search(pola + r"[^\d\n]{0,12}(?:\d{1,2}\s+(?=\d))?([\d.,]+)", teks, re.I)
         return parse_nominal(mm.group(1), 2) if mm and re.search(r",\d{2}\s*$", mm.group(1)) else None
-    meta["saldo_awal"] = uang(r"Initial\s*Balance")
-    meta["total_kredit"] = uang(r"Incoming\s*Transactions")
+    meta["saldo_awal"] = uang(r"(?:Initial\s*Ba\w{2,6}|Saldo\s*Awal[^\d\n]{0,25})")
+    meta["total_kredit"] = uang(r"coming\s*Transactions")
     meta["total_debit"] = uang(r"Outgoing\s*Transactions")
     meta["saldo_akhir"] = uang(r"Closing\s*Balance")
     return {k: v for k, v in meta.items() if v is not None}

@@ -1,3 +1,4 @@
+import json
 import glob
 import os
 import unittest
@@ -42,16 +43,20 @@ class TestDedup(unittest.TestCase):
 
 class TestDedupData(unittest.TestCase):
     def test_periode_tumpang_tindih_bsi(self):
-        """bsi_01 (1-17 Sep) dan bsi_03 (1-30 Sep) tumpang tindih -> duplikat harus terdeteksi."""
-        raw = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "raw", "bsi")
-        p1, p3 = os.path.join(raw, "bsi_01.pdf"), os.path.join(raw, "bsi_03.pdf")
+        """bsi_01 (1-17 Sep) dan bsi_03 (1-30 Sep) tumpang tindih -> duplikat harus terdeteksi (dari GT)."""
+        gt = os.path.join(os.path.dirname(os.path.dirname(__file__)), "data", "ground_truth", "bsi")
+        p1, p3 = os.path.join(gt, "bsi_01_content.json"), os.path.join(gt, "bsi_03_content.json")
         if not (os.path.exists(p1) and os.path.exists(p3)):
-            self.skipTest("PDF BSI tidak ada")
-        from src.pipeline_digital import process_pdf
-        a, b = process_pdf(p1), process_pdf(p3)
-        unik, lap = deduplicate_records(a["transaksi"] + b["transaksi"], return_report=True)
+            self.skipTest("GT BSI tidak ada")
+
+        def muat(path, nama):
+            with open(path, encoding="utf-8") as f:
+                return [dict(t, bank="BSI", no_rekening="5026062006", source_file=nama)
+                        for t in json.load(f)["transactions"]]
+        a, b = muat(p1, "bsi_01.pdf"), muat(p3, "bsi_03.pdf")
+        unik, lap = deduplicate_records(a + b, return_report=True)
         self.assertGreater(lap["dibuang"], 0)
-        self.assertEqual(lap["akhir"], len(a["transaksi"]) + len(b["transaksi"]) - lap["dibuang"])
+        self.assertEqual(lap["akhir"], len(a) + len(b) - lap["dibuang"])
 
 
 if __name__ == "__main__":

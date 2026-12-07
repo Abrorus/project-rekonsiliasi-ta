@@ -105,6 +105,7 @@ def evaluate_extraction_scan(predicted_text, gt_text):
 # ---------------------------------------------------------------------------
 TOL = 0.005
 _FIELD_ANGKA = ("debit", "kredit", "saldo")
+KOLOM_AKURASI = ("waktu_transaksi", "debit", "kredit", "saldo")   # akurasi = baris GT dengan field benar / jumlah baris GT
 
 
 def _norm_teks(s):
@@ -171,8 +172,11 @@ def evaluate_file(pred, gt, maks_salah=50):
     pasangan, tak_pred, tak_gt, metode = cocokkan_transaksi(pred, gt)
     tp, salah = 0, []
     err = chars = 0
+    benar_kolom = {f: 0 for f in KOLOM_AKURASI}
     for i, j in pasangan:
         beda = _bandingkan(pred[i], gt[j])
+        for f in KOLOM_AKURASI:
+            benar_kolom[f] += f not in beda
         if beda:
             salah.append({"baris_gt": j + 1, "field": beda,
                           "prediksi": {f: pred[i].get(f) for f in ["waktu_transaksi", *_FIELD_ANGKA]},
@@ -188,6 +192,8 @@ def evaluate_file(pred, gt, maks_salah=50):
              "metode_cocok": metode, **_prf(tp, fp, fn),
              "cer_keterangan": (err / chars) if chars else 0.0,
              "kesalahan_keterangan": err, "karakter_keterangan": chars,
+             "benar_kolom": benar_kolom,
+             "akurasi_kolom": {f: (benar_kolom[f] / len(gt)) if gt else 0.0 for f in KOLOM_AKURASI},
              "baris_pred_tak_terpasang": [i + 1 for i in tak_pred],
              "baris_gt_tak_terpasang": [j + 1 for j in tak_gt],
              "salah": salah[:maks_salah]}
@@ -307,8 +313,10 @@ def evaluate_semua(hasil_per_file, gt_dir):
         fn = sum(x["fn"] for x in items)
         err = sum(x["kesalahan_keterangan"] for x in items)
         ch = sum(x["karakter_keterangan"] for x in items)
+        n_gt = sum(x["n_gt"] for x in items)
+        akurasi = {f: (sum(x["benar_kolom"][f] for x in items) / n_gt) if n_gt else 0.0 for f in KOLOM_AKURASI}
         return {"n_file": len(items), "tp": tp, "fp": fp, "fn": fn, **_prf(tp, fp, fn),
-                "cer_keterangan": (err / ch) if ch else 0.0}
+                "cer_keterangan": (err / ch) if ch else 0.0, "akurasi_kolom": akurasi}
 
     per_bank = {}
     for nama, r in per_file.items():

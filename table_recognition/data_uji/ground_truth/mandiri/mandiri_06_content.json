@@ -1,0 +1,685 @@
+{
+  "file": "mandiri_06.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2025-04-02T08:19:49",
+      "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+      "debit": 0.0,
+      "kredit": 4000000.0,
+      "saldo": 4045681.0
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2025-04-02T09:26:22",
+      "keterangan": "Pembayaran SPayLater 8961801225834944",
+      "debit": 2024403.0,
+      "kredit": 0.0,
+      "saldo": 2021278.0
+    },
+    {
+      "row_index": 3,
+      "waktu_transaksi": "2025-04-02T09:31:43",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 2018778.0
+    },
+    {
+      "row_index": 4,
+      "waktu_transaksi": "2025-04-02T09:31:43",
+      "keterangan": "Transfer BI Fast Ke BRI ZUKHROTUL MUBAIDAH 618201020344539",
+      "debit": 213500.0,
+      "kredit": 0.0,
+      "saldo": 1805278.0
+    },
+    {
+      "row_index": 5,
+      "waktu_transaksi": "2025-04-02T20:04:45",
+      "keterangan": "Pembayaran QR ke Dumdum Thai Tea, Beachwal 504427083910",
+      "debit": 23000.0,
+      "kredit": 0.0,
+      "saldo": 1782278.0
+    },
+    {
+      "row_index": 6,
+      "waktu_transaksi": "2025-04-03T10:00:55",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1779778.0
+    },
+    {
+      "row_index": 7,
+      "waktu_transaksi": "2025-04-03T10:00:55",
+      "keterangan": "Transfer BI Fast Ke BCA KADEK MAWAR KUMALA D 7725554451",
+      "debit": 80000.0,
+      "kredit": 0.0,
+      "saldo": 1699778.0
+    },
+    {
+      "row_index": 8,
+      "waktu_transaksi": "2025-04-03T23:59:59",
+      "keterangan": "Biaya administrasi kartu debit",
+      "debit": 5500.0,
+      "kredit": 0.0,
+      "saldo": 1694278.0
+    },
+    {
+      "row_index": 9,
+      "waktu_transaksi": "2025-04-04T10:17:31",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 14414587049",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 1690778.0
+    },
+    {
+      "row_index": 10,
+      "waktu_transaksi": "2025-04-04T10:17:31",
+      "keterangan": "Pembayaran PLN Prabayar 14414587049",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 1590778.0
+    },
+    {
+      "row_index": 11,
+      "waktu_transaksi": "2025-04-06T03:21:52",
+      "keterangan": "Biaya transaksi bank Pembayaran GoPay Customer 081236027765",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 1589778.0
+    },
+    {
+      "row_index": 12,
+      "waktu_transaksi": "2025-04-06T03:21:52",
+      "keterangan": "Pembayaran GoPay Customer 081236027765",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 1569778.0
+    },
+    {
+      "row_index": 13,
+      "waktu_transaksi": "2025-04-06T03:21:56",
+      "keterangan": "Biaya transaksi bank Pembayaran GoPay Customer 081236027765",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 1568778.0
+    },
+    {
+      "row_index": 14,
+      "waktu_transaksi": "2025-04-06T03:21:56",
+      "keterangan": "Pembayaran GoPay Customer 081236027765",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 1548778.0
+    },
+    {
+      "row_index": 15,
+      "waktu_transaksi": "2025-04-06T14:25:25",
+      "keterangan": "Transaksi e-Commerce DANA",
+      "debit": 69000.0,
+      "kredit": 0.0,
+      "saldo": 1479778.0
+    },
+    {
+      "row_index": 16,
+      "waktu_transaksi": "2025-04-06T14:34:07",
+      "keterangan": "Transaksi e-Commerce DANA",
+      "debit": 96503.0,
+      "kredit": 0.0,
+      "saldo": 1383275.0
+    },
+    {
+      "row_index": 17,
+      "waktu_transaksi": "2025-04-06T14:50:46",
+      "keterangan": "Biaya transaksi bank Pembayaran GoPay Customer 081236027765",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 1382275.0
+    },
+    {
+      "row_index": 18,
+      "waktu_transaksi": "2025-04-06T14:50:46",
+      "keterangan": "Pembayaran GoPay Customer 081236027765",
+      "debit": 60690.0,
+      "kredit": 0.0,
+      "saldo": 1321585.0
+    },
+    {
+      "row_index": 19,
+      "waktu_transaksi": "2025-04-07T13:39:06",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 1321085.0
+    },
+    {
+      "row_index": 20,
+      "waktu_transaksi": "2025-04-07T13:39:06",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 65000.0,
+      "kredit": 0.0,
+      "saldo": 1256085.0
+    },
+    {
+      "row_index": 21,
+      "waktu_transaksi": "2025-04-08T01:47:27",
+      "keterangan": "Pembayaran QR ke KEDAI KALADULU DHARMA HUS 504075104295",
+      "debit": 317530.0,
+      "kredit": 0.0,
+      "saldo": 938555.0
+    },
+    {
+      "row_index": 22,
+      "waktu_transaksi": "2025-04-08T10:58:46",
+      "keterangan": "Transfer dari BANK MANDIRI KELLAN MATTHEW GULAR 1660004415089",
+      "debit": 0.0,
+      "kredit": 75000.0,
+      "saldo": 1013555.0
+    },
+    {
+      "row_index": 23,
+      "waktu_transaksi": "2025-04-08T11:34:29",
+      "keterangan": "Transfer BI Fast Dari BANK DIGITAL BCA Arrivo Arsa Mevano 007651777074",
+      "debit": 0.0,
+      "kredit": 52000.0,
+      "saldo": 1065555.0
+    },
+    {
+      "row_index": 24,
+      "waktu_transaksi": "2025-04-08T13:37:11",
+      "keterangan": "Transfer BI Fast Dari BCA NICHOLAS EVAN SITANG 7220125534",
+      "debit": 0.0,
+      "kredit": 49000.0,
+      "saldo": 1114555.0
+    },
+    {
+      "row_index": 25,
+      "waktu_transaksi": "2025-04-08T14:47:07",
+      "keterangan": "Transfer dari BANK MANDIRI JEREMY DANIAL HAPOSA 1660003740842",
+      "debit": 0.0,
+      "kredit": 42345.0,
+      "saldo": 1156900.0
+    },
+    {
+      "row_index": 26,
+      "waktu_transaksi": "2025-04-08T15:29:17",
+      "keterangan": "Pembayaran QR ke ES HMSI 504481710147",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 1151900.0
+    },
+    {
+      "row_index": 27,
+      "waktu_transaksi": "2025-04-08T17:19:31",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1149400.0
+    },
+    {
+      "row_index": 28,
+      "waktu_transaksi": "2025-04-08T17:19:31",
+      "keterangan": "Transfer BI Fast Ke BCA MELIA STEPHANIE TAN 3440546161",
+      "debit": 139000.0,
+      "kredit": 0.0,
+      "saldo": 1010400.0
+    },
+    {
+      "row_index": 29,
+      "waktu_transaksi": "2025-04-08T18:18:43",
+      "keterangan": "Pembayaran QR ke L032 PANGSIT MIE BANGKA 504481971673",
+      "debit": 35000.0,
+      "kredit": 0.0,
+      "saldo": 975400.0
+    },
+    {
+      "row_index": 30,
+      "waktu_transaksi": "2025-04-09T14:18:15",
+      "keterangan": "Transfer BI Fast Dari BCA RAFAEL DIMAS KHRISTI 7310844696",
+      "debit": 0.0,
+      "kredit": 32000.0,
+      "saldo": 1007400.0
+    },
+    {
+      "row_index": 31,
+      "waktu_transaksi": "2025-04-10T12:10:22",
+      "keterangan": "Pembayaran QR ke WARUNG KAMPUS 504504520158",
+      "debit": 21000.0,
+      "kredit": 0.0,
+      "saldo": 986400.0
+    },
+    {
+      "row_index": 32,
+      "waktu_transaksi": "2025-04-10T16:59:21",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 985900.0
+    },
+    {
+      "row_index": 33,
+      "waktu_transaksi": "2025-04-10T16:59:21",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 83000.0,
+      "kredit": 0.0,
+      "saldo": 902900.0
+    },
+    {
+      "row_index": 34,
+      "waktu_transaksi": "2025-04-10T18:15:28",
+      "keterangan": "Transfer BI Fast Dari BCA KRISNA AGUNG PRABOWO 6580762504",
+      "debit": 0.0,
+      "kredit": 437000.0,
+      "saldo": 1339900.0
+    },
+    {
+      "row_index": 35,
+      "waktu_transaksi": "2025-04-10T18:18:30",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1337400.0
+    },
+    {
+      "row_index": 36,
+      "waktu_transaksi": "2025-04-10T18:18:30",
+      "keterangan": "Transfer BI Fast Ke BCA KRISNA AGUNG PRABOWO 6580762504",
+      "debit": 393300.0,
+      "kredit": 0.0,
+      "saldo": 944100.0
+    },
+    {
+      "row_index": 37,
+      "waktu_transaksi": "2025-04-11T17:29:26",
+      "keterangan": "Pembayaran QR ke WARUNG KAMPUS 504515939887",
+      "debit": 22000.0,
+      "kredit": 0.0,
+      "saldo": 922100.0
+    },
+    {
+      "row_index": 38,
+      "waktu_transaksi": "2025-04-11T22:52:35",
+      "keterangan": "Pembayaran QR ke NASI GORENG KAMBING 504516478128",
+      "debit": 38000.0,
+      "kredit": 0.0,
+      "saldo": 884100.0
+    },
+    {
+      "row_index": 39,
+      "waktu_transaksi": "2025-04-12T12:35:05",
+      "keterangan": "Pembayaran QR ke Ayam Geprek Cip Cip, Arif 504522944476",
+      "debit": 94500.0,
+      "kredit": 0.0,
+      "saldo": 789600.0
+    },
+    {
+      "row_index": 40,
+      "waktu_transaksi": "2025-04-12T12:39:40",
+      "keterangan": "Transfer BI Fast Dari BANK KEB HANA PUTU ARYA YUBI WIRAY 16135217830 Fund Transfer",
+      "debit": 0.0,
+      "kredit": 81000.0,
+      "saldo": 870600.0
+    },
+    {
+      "row_index": 41,
+      "waktu_transaksi": "2025-04-12T12:39:40",
+      "keterangan": "Transfer BI Fast Dari BCA NICHOLAS EVAN SITANG 7220125534",
+      "debit": 0.0,
+      "kredit": 32000.0,
+      "saldo": 902600.0
+    },
+    {
+      "row_index": 42,
+      "waktu_transaksi": "2025-04-12T16:29:57",
+      "keterangan": "Pembayaran QR ke SECOND CUP 504523333143",
+      "debit": 144000.0,
+      "kredit": 0.0,
+      "saldo": 758600.0
+    },
+    {
+      "row_index": 43,
+      "waktu_transaksi": "2025-04-12T16:36:30",
+      "keterangan": "Transfer BI Fast Dari BANK PERMATA I GUSTI NYOMAN DHARM 9900518754",
+      "debit": 0.0,
+      "kredit": 67000.0,
+      "saldo": 825600.0
+    },
+    {
+      "row_index": 44,
+      "waktu_transaksi": "2025-04-13T02:38:22",
+      "keterangan": "Pembayaran QR ke ES HMSI 504524012702",
+      "debit": 12000.0,
+      "kredit": 0.0,
+      "saldo": 813600.0
+    },
+    {
+      "row_index": 45,
+      "waktu_transaksi": "2025-04-13T09:43:33",
+      "keterangan": "Pembayaran QR ke ES HMSI 504534420263",
+      "debit": 3000.0,
+      "kredit": 0.0,
+      "saldo": 810600.0
+    },
+    {
+      "row_index": 46,
+      "waktu_transaksi": "2025-04-13T12:47:16",
+      "keterangan": "Pembayaran QR ke ES HMSI 504538816947",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 804600.0
+    },
+    {
+      "row_index": 47,
+      "waktu_transaksi": "2025-04-14T12:12:49",
+      "keterangan": "Pembayaran QR ke IDM QRIS LIVIN 510412546033",
+      "debit": 87600.0,
+      "kredit": 0.0,
+      "saldo": 717000.0
+    },
+    {
+      "row_index": 48,
+      "waktu_transaksi": "2025-04-14T12:36:31",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 716500.0
+    },
+    {
+      "row_index": 49,
+      "waktu_transaksi": "2025-04-14T12:36:31",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 70000.0,
+      "kredit": 0.0,
+      "saldo": 646500.0
+    },
+    {
+      "row_index": 50,
+      "waktu_transaksi": "2025-04-14T18:04:47",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 86280208298",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 643000.0
+    },
+    {
+      "row_index": 51,
+      "waktu_transaksi": "2025-04-14T18:04:47",
+      "keterangan": "Pembayaran PLN Prabayar 86280208298",
+      "debit": 200000.0,
+      "kredit": 0.0,
+      "saldo": 443000.0
+    },
+    {
+      "row_index": 52,
+      "waktu_transaksi": "2025-04-14T19:34:52",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 14414587049",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 439500.0
+    },
+    {
+      "row_index": 53,
+      "waktu_transaksi": "2025-04-14T19:34:52",
+      "keterangan": "Pembayaran PLN Prabayar 14414587049",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 389500.0
+    },
+    {
+      "row_index": 54,
+      "waktu_transaksi": "2025-04-15T13:36:20",
+      "keterangan": "Pembayaran QR ke ES HMSI 504557083280",
+      "debit": 3000.0,
+      "kredit": 0.0,
+      "saldo": 386500.0
+    },
+    {
+      "row_index": 55,
+      "waktu_transaksi": "2025-04-15T17:39:06",
+      "keterangan": "Transfer dari BANK MANDIRI JEREMY DANIAL HAPOSA 1660003740842",
+      "debit": 0.0,
+      "kredit": 200000.0,
+      "saldo": 586500.0
+    },
+    {
+      "row_index": 56,
+      "waktu_transaksi": "2025-04-16T07:30:21",
+      "keterangan": "Pembayaran QR ke Selak Sore 504164075276",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 583000.0
+    },
+    {
+      "row_index": 57,
+      "waktu_transaksi": "2025-04-16T15:13:26",
+      "keterangan": "Pembayaran QR ke ES HMSI 504568808717",
+      "debit": 3000.0,
+      "kredit": 0.0,
+      "saldo": 580000.0
+    },
+    {
+      "row_index": 58,
+      "waktu_transaksi": "2025-04-17T10:00:13",
+      "keterangan": "Pembayaran QR ke ES HMSI 504570881225",
+      "debit": 4000.0,
+      "kredit": 0.0,
+      "saldo": 576000.0
+    },
+    {
+      "row_index": 59,
+      "waktu_transaksi": "2025-04-17T11:30:21",
+      "keterangan": "Pembayaran QR ke F69 Store 504571002070",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 566000.0
+    },
+    {
+      "row_index": 60,
+      "waktu_transaksi": "2025-04-17T13:29:12",
+      "keterangan": "Pembayaran QR ke Selak Sore 504171216699",
+      "debit": 11000.0,
+      "kredit": 0.0,
+      "saldo": 555000.0
+    },
+    {
+      "row_index": 61,
+      "waktu_transaksi": "2025-04-17T14:52:00",
+      "keterangan": "Pembayaran QR ke ES HMSI 504575491479",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 549000.0
+    },
+    {
+      "row_index": 62,
+      "waktu_transaksi": "2025-04-17T15:34:18",
+      "keterangan": "Pembayaran QR ke Selak Sore 504171397674",
+      "debit": 3000.0,
+      "kredit": 0.0,
+      "saldo": 546000.0
+    },
+    {
+      "row_index": 63,
+      "waktu_transaksi": "2025-04-18T02:38:50",
+      "keterangan": "Pembayaran QR ke MIE AGAM BANGLADES 504582246545",
+      "debit": 38000.0,
+      "kredit": 0.0,
+      "saldo": 508000.0
+    },
+    {
+      "row_index": 64,
+      "waktu_transaksi": "2025-04-18T14:55:34",
+      "keterangan": "Pembayaran QR ke WARUNG KANE KEPUTIH 504187151182",
+      "debit": 26000.0,
+      "kredit": 0.0,
+      "saldo": 482000.0
+    },
+    {
+      "row_index": 65,
+      "waktu_transaksi": "2025-04-18T18:46:57",
+      "keterangan": "Biaya transaksi bank Pembayaran GoPay Customer 081236027765",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 481000.0
+    },
+    {
+      "row_index": 66,
+      "waktu_transaksi": "2025-04-18T18:46:57",
+      "keterangan": "Pembayaran GoPay Customer 081236027765",
+      "debit": 55000.0,
+      "kredit": 0.0,
+      "saldo": 426000.0
+    },
+    {
+      "row_index": 67,
+      "waktu_transaksi": "2025-04-18T19:21:05",
+      "keterangan": "Pembayaran QR ke FMI EMBONG SURABAYA 504587607643",
+      "debit": 3200.0,
+      "kredit": 0.0,
+      "saldo": 422800.0
+    },
+    {
+      "row_index": 68,
+      "waktu_transaksi": "2025-04-18T19:49:14",
+      "keterangan": "Penarikan tunai tanpa kartu Di ATM SBY SB TUNJUNGANPLAZ 081236027765",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 322800.0
+    },
+    {
+      "row_index": 69,
+      "waktu_transaksi": "2025-04-19T11:32:26",
+      "keterangan": "Pembayaran QR ke WARUNG KAMPUS 504594310125",
+      "debit": 27000.0,
+      "kredit": 0.0,
+      "saldo": 295800.0
+    },
+    {
+      "row_index": 70,
+      "waktu_transaksi": "2025-04-19T14:02:58",
+      "keterangan": "Pembayaran QR ke L032 PANGSIT MIE BANGKA 504594567355",
+      "debit": 115000.0,
+      "kredit": 0.0,
+      "saldo": 180800.0
+    },
+    {
+      "row_index": 71,
+      "waktu_transaksi": "2025-04-19T16:57:36",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 178300.0
+    },
+    {
+      "row_index": 72,
+      "waktu_transaksi": "2025-04-19T16:57:36",
+      "keterangan": "Transfer BI Fast Ke BCA I GUSTI NGURAH AGUNG 1426050626",
+      "debit": 32500.0,
+      "kredit": 0.0,
+      "saldo": 145800.0
+    },
+    {
+      "row_index": 73,
+      "waktu_transaksi": "2025-04-19T17:44:33",
+      "keterangan": "Transfer ke BANK MANDIRI GEDE SATYA PRAWIRA N 1450014492207",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 135800.0
+    },
+    {
+      "row_index": 74,
+      "waktu_transaksi": "2025-04-26T01:55:21",
+      "keterangan": "Transfer BI Fast Dari BCA AZRUL AFIF SYAFATURA 6750807095",
+      "debit": 0.0,
+      "kredit": 92000.0,
+      "saldo": 227800.0
+    },
+    {
+      "row_index": 75,
+      "waktu_transaksi": "2025-04-26T02:08:26",
+      "keterangan": "Transfer BI Fast Dari BCA RAFAEL DIMAS KHRISTI 7310844696",
+      "debit": 0.0,
+      "kredit": 48000.0,
+      "saldo": 275800.0
+    },
+    {
+      "row_index": 76,
+      "waktu_transaksi": "2025-04-26T03:23:14",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 86280208298",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 272300.0
+    },
+    {
+      "row_index": 77,
+      "waktu_transaksi": "2025-04-26T03:23:14",
+      "keterangan": "Pembayaran PLN Prabayar 86280208298",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 222300.0
+    },
+    {
+      "row_index": 78,
+      "waktu_transaksi": "2025-04-26T03:36:05",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 14414587049",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 218800.0
+    },
+    {
+      "row_index": 79,
+      "waktu_transaksi": "2025-04-26T03:36:05",
+      "keterangan": "Pembayaran PLN Prabayar 14414587049",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 168800.0
+    },
+    {
+      "row_index": 80,
+      "waktu_transaksi": "2025-04-27T16:21:57",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 168300.0
+    },
+    {
+      "row_index": 81,
+      "waktu_transaksi": "2025-04-27T16:21:57",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 33000.0,
+      "kredit": 0.0,
+      "saldo": 135300.0
+    },
+    {
+      "row_index": 82,
+      "waktu_transaksi": "2025-04-28T21:36:35",
+      "keterangan": "Pembayaran QR ke TUNJUNGAN 3-XXI DELUXE 504680592748",
+      "debit": 30000.0,
+      "kredit": 0.0,
+      "saldo": 105300.0
+    },
+    {
+      "row_index": 83,
+      "waktu_transaksi": "2025-04-30T15:36:23",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 102800.0
+    },
+    {
+      "row_index": 84,
+      "waktu_transaksi": "2025-04-30T15:36:23",
+      "keterangan": "Transfer BI Fast Ke BCA SATRIA PINANDITA 3850848172",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 52800.0
+    },
+    {
+      "row_index": 85,
+      "waktu_transaksi": "2025-04-30T23:59:00",
+      "keterangan": "Biaya administrasi rekening",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 47800.0
+    }
+  ]
+}

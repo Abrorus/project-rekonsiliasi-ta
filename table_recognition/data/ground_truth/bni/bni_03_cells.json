@@ -1,0 +1,89 @@
+{
+  "file": "bni_03.pdf",
+  "cells": [
+    {
+      "row_index": 1,
+      "tanggal_waktu": "01 Mar 2026 14:19:35 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-150,000",
+      "saldo": "71,447"
+    },
+    {
+      "row_index": 2,
+      "tanggal_waktu": "01 Mar 2026 14:19:35 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "68,947"
+    },
+    {
+      "row_index": 3,
+      "tanggal_waktu": "02 Mar 2026 06:51:58 WIB",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "nominal": "+4,000,000",
+      "saldo": "4,068,947"
+    },
+    {
+      "row_index": 4,
+      "tanggal_waktu": "02 Mar 2026 11:27:10 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-2,730,000",
+      "saldo": "1,338,947"
+    },
+    {
+      "row_index": 5,
+      "tanggal_waktu": "02 Mar 2026 11:27:10 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "1,336,447"
+    },
+    {
+      "row_index": 6,
+      "tanggal_waktu": "02 Mar 2026 11:27:51 WIB",
+      "keterangan": "Lainnya TOP UP LIFE GOALS",
+      "nominal": "-1,250,000",
+      "saldo": "86,447"
+    },
+    {
+      "row_index": 7,
+      "tanggal_waktu": "07 Mar 2026 18:37:46 WIB",
+      "keterangan": "Lainnya KARTU 5264220043775679 SPBU 51.601118,PAKUWONSUR A",
+      "nominal": "-30,000",
+      "saldo": "56,447"
+    },
+    {
+      "row_index": 8,
+      "tanggal_waktu": "11 Mar 2026 09:55:58 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "+25,000",
+      "saldo": "81,447"
+    },
+    {
+      "row_index": 9,
+      "tanggal_waktu": "11 Mar 2026 18:21:49 WIB",
+      "keterangan": "Lainnya KARTU 5264220043775679 SPBU 51.601118,PAKUWONSUR A",
+      "nominal": "-20,000",
+      "saldo": "61,447"
+    },
+    {
+      "row_index": 10,
+      "tanggal_waktu": "15 Mar 2026 07:56:55 WIB",
+      "keterangan": "Transfer BCA - KEVIN ADI SANTOSO",
+      "nominal": "+65,000",
+      "saldo": "126,447"
+    },
+    {
+      "row_index": 11,
+      "tanggal_waktu": "31 Mar 2026 23:59:59 WIB",
+      "keterangan": "Biaya Admin Rekening",
+      "nominal": "-11,000",
+      "saldo": "115,447"
+    },
+    {
+      "row_index": 12,
+      "tanggal_waktu": "31 Mar 2026 23:59:59 WIB",
+      "keterangan": "Biaya Admin Kartu",
+      "nominal": "-4,000",
+      "saldo": "111,447"
+    }
+  ]
+}

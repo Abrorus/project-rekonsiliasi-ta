@@ -1,0 +1,264 @@
+{
+  "file": "bni_01.pdf",
+  "cells": [
+    {
+      "row_index": 1,
+      "tanggal_waktu": "01 Feb 2026 08:19:21 WIB",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "nominal": "+4,000,000",
+      "saldo": "8,137,502"
+    },
+    {
+      "row_index": 2,
+      "tanggal_waktu": "01 Feb 2026 08:52:10 WIB",
+      "keterangan": "Pembayaran PENDIDIKAN ITS - ARYA WIRAGUNA DWIPUT",
+      "nominal": "-7,500,000",
+      "saldo": "637,502"
+    },
+    {
+      "row_index": 3,
+      "tanggal_waktu": "02 Feb 2026 13:04:28 WIB",
+      "keterangan": "Virtual Account PT FINNET INDONESIA - FINPAY-MYTELKOMSEL",
+      "nominal": "-111,000",
+      "saldo": "526,502"
+    },
+    {
+      "row_index": 4,
+      "tanggal_waktu": "02 Feb 2026 15:08:16 WIB",
+      "keterangan": "Lainnya TOP UP LIFE GOALS",
+      "nominal": "-50,000",
+      "saldo": "476,502"
+    },
+    {
+      "row_index": 5,
+      "tanggal_waktu": "05 Feb 2026 11:26:59 WIB",
+      "keterangan": "Pembayaran Qris WARUNG BU NUR 2, DNPSR TR - DENPASAR",
+      "nominal": "-32,000",
+      "saldo": "444,502"
+    },
+    {
+      "row_index": 6,
+      "tanggal_waktu": "05 Feb 2026 12:38:37 WIB",
+      "keterangan": "Transfer BNC - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-103,000",
+      "saldo": "341,502"
+    },
+    {
+      "row_index": 7,
+      "tanggal_waktu": "05 Feb 2026 12:38:37 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "339,002"
+    },
+    {
+      "row_index": 8,
+      "tanggal_waktu": "06 Feb 2026 11:51:15 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6287844412168",
+      "nominal": "-105,000",
+      "saldo": "234,002"
+    },
+    {
+      "row_index": 9,
+      "tanggal_waktu": "06 Feb 2026 11:51:15 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "233,002"
+    },
+    {
+      "row_index": 10,
+      "tanggal_waktu": "08 Feb 2026 13:59:25 WIB",
+      "keterangan": "Transfer BCA - JUAN FERDINANT GUNAWAN S",
+      "nominal": "+7,500,000",
+      "saldo": "7,733,002"
+    },
+    {
+      "row_index": 11,
+      "tanggal_waktu": "08 Feb 2026 14:01:28 WIB",
+      "keterangan": "Pembayaran PENDIDIKAN ITS - JUAN FERDINANT GUNAW",
+      "nominal": "-7,500,000",
+      "saldo": "233,002"
+    },
+    {
+      "row_index": 12,
+      "tanggal_waktu": "10 Feb 2026 11:09:51 WIB",
+      "keterangan": "Pembayaran Qris WARUNG BU NUR 2, DNPSR TR - DENPASAR",
+      "nominal": "-23,000",
+      "saldo": "210,002"
+    },
+    {
+      "row_index": 13,
+      "tanggal_waktu": "11 Feb 2026 07:39:33 WIB",
+      "keterangan": "Transfer BCA - KEVIN ADI SANTOSO",
+      "nominal": "+80,000",
+      "saldo": "290,002"
+    },
+    {
+      "row_index": 14,
+      "tanggal_waktu": "13 Feb 2026 08:22:06 WIB",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "nominal": "+800,000",
+      "saldo": "1,090,002"
+    },
+    {
+      "row_index": 15,
+      "tanggal_waktu": "13 Feb 2026 08:23:25 WIB",
+      "keterangan": "Virtual Account SINAR DIGITAL TERDEPAN PT - TRAVELOKA-TRAVELOKA 13",
+      "nominal": "-744,900",
+      "saldo": "345,102"
+    },
+    {
+      "row_index": 16,
+      "tanggal_waktu": "13 Feb 2026 08:23:25 WIB",
+      "keterangan": "Biaya SINAR DIGITAL TERDEPAN PT - TRAVELOKA-TRAVELOKA 13",
+      "nominal": "-1,000",
+      "saldo": "344,102"
+    },
+    {
+      "row_index": 17,
+      "tanggal_waktu": "13 Feb 2026 09:36:51 WIB",
+      "keterangan": "Ewallet TOP UP SHOPEEPAY - 081236027765",
+      "nominal": "-100,000",
+      "saldo": "244,102"
+    },
+    {
+      "row_index": 18,
+      "tanggal_waktu": "13 Feb 2026 11:43:54 WIB",
+      "keterangan": "Transfer MANDIRI - ARYA WIRAGUNA DWIPUT",
+      "nominal": "-100,000",
+      "saldo": "144,102"
+    },
+    {
+      "row_index": 19,
+      "tanggal_waktu": "13 Feb 2026 11:43:54 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "141,602"
+    },
+    {
+      "row_index": 20,
+      "tanggal_waktu": "16 Feb 2026 09:59:25 WIB",
+      "keterangan": "Virtual Account DOMPET ANAK BANGSA - GOPAY",
+      "nominal": "-103,530",
+      "saldo": "38,072"
+    },
+    {
+      "row_index": 21,
+      "tanggal_waktu": "16 Feb 2026 20:11:02 WIB",
+      "keterangan": "Pembayaran Qris SLO PAKUWON YK TEA POINT - SLEMAN (KAB)",
+      "nominal": "-15,000",
+      "saldo": "23,072"
+    },
+    {
+      "row_index": 22,
+      "tanggal_waktu": "24 Feb 2026 20:17:15 WIB",
+      "keterangan": "Transfer BNI - I KETUT MUWARANATA",
+      "nominal": "+4,200,000",
+      "saldo": "4,223,072"
+    },
+    {
+      "row_index": 23,
+      "tanggal_waktu": "24 Feb 2026 20:19:45 WIB",
+      "keterangan": "Virtual Account COMFIN-SPAYLATER-AXXXXXXXXXXXXXX",
+      "nominal": "-998,625",
+      "saldo": "3,224,447"
+    },
+    {
+      "row_index": 24,
+      "tanggal_waktu": "24 Feb 2026 20:58:15 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-2,000,000",
+      "saldo": "1,224,447"
+    },
+    {
+      "row_index": 25,
+      "tanggal_waktu": "24 Feb 2026 20:58:15 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "1,221,947"
+    },
+    {
+      "row_index": 26,
+      "tanggal_waktu": "25 Feb 2026 00:14:17 WIB",
+      "keterangan": "Pembayaran Qris NASI BEBEK SANJAI - SURABAYA (KOTA)",
+      "nominal": "-27,000",
+      "saldo": "1,194,947"
+    },
+    {
+      "row_index": 27,
+      "tanggal_waktu": "26 Feb 2026 20:47:30 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-800,000",
+      "saldo": "394,947"
+    },
+    {
+      "row_index": 28,
+      "tanggal_waktu": "26 Feb 2026 20:47:30 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "392,447"
+    },
+    {
+      "row_index": 29,
+      "tanggal_waktu": "26 Feb 2026 20:57:41 WIB",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "nominal": "+1,300,000",
+      "saldo": "1,692,447"
+    },
+    {
+      "row_index": 30,
+      "tanggal_waktu": "27 Feb 2026 17:01:36 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6282134852903",
+      "nominal": "-50,000",
+      "saldo": "1,642,447"
+    },
+    {
+      "row_index": 31,
+      "tanggal_waktu": "27 Feb 2026 17:01:36 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "1,641,447"
+    },
+    {
+      "row_index": 32,
+      "tanggal_waktu": "27 Feb 2026 19:35:02 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-600,000",
+      "saldo": "1,041,447"
+    },
+    {
+      "row_index": 33,
+      "tanggal_waktu": "27 Feb 2026 19:35:02 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "1,038,947"
+    },
+    {
+      "row_index": 34,
+      "tanggal_waktu": "28 Feb 2026 17:02:45 WIB",
+      "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+      "nominal": "-800,000",
+      "saldo": "238,947"
+    },
+    {
+      "row_index": 35,
+      "tanggal_waktu": "28 Feb 2026 17:02:45 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "236,447"
+    },
+    {
+      "row_index": 36,
+      "tanggal_waktu": "28 Feb 2026 23:59:59 WIB",
+      "keterangan": "Biaya Admin Rekening",
+      "nominal": "-11,000",
+      "saldo": "225,447"
+    },
+    {
+      "row_index": 37,
+      "tanggal_waktu": "28 Feb 2026 23:59:59 WIB",
+      "keterangan": "Biaya Admin Kartu",
+      "nominal": "-4,000",
+      "saldo": "221,447"
+    }
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "file": "mandiri_04.pdf",
+  "cells": [
+    {
+      "row_index": 1,
+      "tanggal_waktu": "01 Aug 2026 07:01:41 WIB",
+      "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+      "nominal": "+4.000.000,00",
+      "saldo": "4.012.570,80"
+    },
+    {
+      "row_index": 2,
+      "tanggal_waktu": "01 Aug 2026 11:08:10 WIB",
+      "keterangan": "Pembayaran QR ke itemku 608416627981",
+      "nominal": "-171.907,00",
+      "saldo": "3.840.663,80"
+    },
+    {
+      "row_index": 3,
+      "tanggal_waktu": "01 Aug 2026 11:08:46 WIB",
+      "keterangan": "Transfer BI Fast Dari BANK BNI ARYA WIRAGUNA DWIPUT 1780342641",
+      "nominal": "+100.000,00",
+      "saldo": "3.940.663,80"
+    },
+    {
+      "row_index": 4,
+      "tanggal_waktu": "01 Aug 2026 11:19:45 WIB",
+      "keterangan": "Biaya transfer BI Fast",
+      "nominal": "-2.500,00",
+      "saldo": "3.938.163,80"
+    },
+    {
+      "row_index": 5,
+      "tanggal_waktu": "01 Aug 2026 11:19:45 WIB",
+      "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+      "nominal": "-3.910.000,00",
+      "saldo": "28.163,80"
+    },
+    {
+      "row_index": 6,
+      "tanggal_waktu": "03 Aug 2026 06:05:51 WIB",
+      "keterangan": "Biaya administrasi kartu debit",
+      "nominal": "-6.000,00",
+      "saldo": "22.163,80"
+    },
+    {
+      "row_index": 7,
+      "tanggal_waktu": "30 Aug 2026 11:37:13 WIB",
+      "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+      "nominal": "+500.000,00",
+      "saldo": "522.163,80"
+    },
+    {
+      "row_index": 8,
+      "tanggal_waktu": "31 Aug 2026 12:22:58 WIB",
+      "keterangan": "Transaksi di EDC SPBU 51.601118,PAKUWONSURABAYA ID 62",
+      "nominal": "-50.000,00",
+      "saldo": "472.163,80"
+    },
+    {
+      "row_index": 9,
+      "tanggal_waktu": "31 Aug 2026 23:59:00 WIB",
+      "keterangan": "Biaya administrasi rekening",
+      "nominal": "-6.000,00",
+      "saldo": "466.163,80"
+    },
+    {
+      "row_index": 10,
+      "tanggal_waktu": "31 Aug 2026 23:59:00 WIB",
+      "keterangan": "Biaya saldo minimum",
+      "nominal": "-5.000,00",
+      "saldo": "461.163,80"
+    }
+  ]
+}

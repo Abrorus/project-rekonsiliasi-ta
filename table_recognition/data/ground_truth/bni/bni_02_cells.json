@@ -1,0 +1,334 @@
+{
+  "file": "bni_02.pdf",
+  "cells": [
+    {
+      "row_index": 1,
+      "tanggal_waktu": "01 Jan 2026 04:00:25 WIB",
+      "keterangan": "Pencairan BUNGA DEPOSITO",
+      "nominal": "+7,817",
+      "saldo": "28,237"
+    },
+    {
+      "row_index": 2,
+      "tanggal_waktu": "01 Jan 2026 04:18:57 WIB",
+      "keterangan": "Pencairan DEPOSITO",
+      "nominal": "+4,090,829",
+      "saldo": "4,119,066"
+    },
+    {
+      "row_index": 3,
+      "tanggal_waktu": "01 Jan 2026 19:21:17 WIB",
+      "keterangan": "Transfer BNI - PT AIRPAY INTERNATIONAL INDONESIA",
+      "nominal": "+500,000",
+      "saldo": "4,619,066"
+    },
+    {
+      "row_index": 4,
+      "tanggal_waktu": "01 Jan 2026 19:25:34 WIB",
+      "keterangan": "Virtual Account COMFIN-SPAYLATER-AXXXXXXXXXXXXXXX",
+      "nominal": "-3,367,901",
+      "saldo": "1,251,165"
+    },
+    {
+      "row_index": 5,
+      "tanggal_waktu": "01 Jan 2026 20:34:33 WIB",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "nominal": "+4,000,000",
+      "saldo": "5,251,165"
+    },
+    {
+      "row_index": 6,
+      "tanggal_waktu": "02 Jan 2026 08:57:36 WIB",
+      "keterangan": "Virtual Account PT FINNET INDONESIA - FINPAY-MYTELKOMSEL",
+      "nominal": "-101,000",
+      "saldo": "5,150,165"
+    },
+    {
+      "row_index": 7,
+      "tanggal_waktu": "03 Jan 2026 10:23:04 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "nominal": "-71,451",
+      "saldo": "5,078,714"
+    },
+    {
+      "row_index": 8,
+      "tanggal_waktu": "03 Jan 2026 10:23:04 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "5,077,714"
+    },
+    {
+      "row_index": 9,
+      "tanggal_waktu": "03 Jan 2026 18:27:58 WIB",
+      "keterangan": "Transfer PERMATA - XENDIT AJAIB ARYA WI",
+      "nominal": "-100,000",
+      "saldo": "4,977,714"
+    },
+    {
+      "row_index": 10,
+      "tanggal_waktu": "03 Jan 2026 18:27:58 WIB",
+      "keterangan": "Biaya Transfer Antarbank",
+      "nominal": "-6,500",
+      "saldo": "4,971,214"
+    },
+    {
+      "row_index": 11,
+      "tanggal_waktu": "05 Jan 2026 12:44:59 WIB",
+      "keterangan": "Pembayaran Qris MIE AYAM ROCK N ROLL - DENPASAR",
+      "nominal": "-25,300",
+      "saldo": "4,945,914"
+    },
+    {
+      "row_index": 12,
+      "tanggal_waktu": "05 Jan 2026 17:20:59 WIB",
+      "keterangan": "Lainnya GOPAY",
+      "nominal": "-100,000",
+      "saldo": "4,845,914"
+    },
+    {
+      "row_index": 13,
+      "tanggal_waktu": "05 Jan 2026 17:20:59 WIB",
+      "keterangan": "Lainnya BIAYA ADMIN (GOPAY)",
+      "nominal": "-1,000",
+      "saldo": "4,844,914"
+    },
+    {
+      "row_index": 14,
+      "tanggal_waktu": "06 Jan 2026 12:06:23 WIB",
+      "keterangan": "Transfer MANDIRI - NI PUTU MUTIARA DIVA",
+      "nominal": "-22,000",
+      "saldo": "4,822,914"
+    },
+    {
+      "row_index": 15,
+      "tanggal_waktu": "06 Jan 2026 12:06:23 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "4,820,414"
+    },
+    {
+      "row_index": 16,
+      "tanggal_waktu": "07 Jan 2026 21:11:48 WIB",
+      "keterangan": "Pembayaran Qris LALAPAN JAMUR CRISPY TA - DENPASAR",
+      "nominal": "-23,000",
+      "saldo": "4,797,414"
+    },
+    {
+      "row_index": 17,
+      "tanggal_waktu": "08 Jan 2026 11:46:10 WIB",
+      "keterangan": "Transfer MANDIRI - NI PUTU MUTIARA DIVA",
+      "nominal": "+20,000",
+      "saldo": "4,817,414"
+    },
+    {
+      "row_index": 18,
+      "tanggal_waktu": "08 Jan 2026 12:08:22 WIB",
+      "keterangan": "Pembayaran Qris MIE AYAM ROCK N ROLL - DENPASAR",
+      "nominal": "-34,100",
+      "saldo": "4,783,314"
+    },
+    {
+      "row_index": 19,
+      "tanggal_waktu": "08 Jan 2026 20:00:23 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "nominal": "-73,500",
+      "saldo": "4,709,814"
+    },
+    {
+      "row_index": 20,
+      "tanggal_waktu": "08 Jan 2026 20:00:23 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "4,708,814"
+    },
+    {
+      "row_index": 21,
+      "tanggal_waktu": "09 Jan 2026 17:20:22 WIB",
+      "keterangan": "Pembayaran Qris SEVEN BARBER - DENPASAR",
+      "nominal": "-80,000",
+      "saldo": "4,628,814"
+    },
+    {
+      "row_index": 22,
+      "tanggal_waktu": "10 Jan 2026 18:30:53 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "nominal": "-43,052",
+      "saldo": "4,585,762"
+    },
+    {
+      "row_index": 23,
+      "tanggal_waktu": "10 Jan 2026 18:30:53 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "4,584,762"
+    },
+    {
+      "row_index": 24,
+      "tanggal_waktu": "12 Jan 2026 11:22:38 WIB",
+      "keterangan": "Pembayaran Qris TOKO KOPI JAYA DPS - DENPASAR",
+      "nominal": "-78,000",
+      "saldo": "4,506,762"
+    },
+    {
+      "row_index": 25,
+      "tanggal_waktu": "12 Jan 2026 18:26:30 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "nominal": "-83,500",
+      "saldo": "4,423,262"
+    },
+    {
+      "row_index": 26,
+      "tanggal_waktu": "12 Jan 2026 18:26:30 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "4,422,262"
+    },
+    {
+      "row_index": 27,
+      "tanggal_waktu": "13 Jan 2026 12:10:22 WIB",
+      "keterangan": "Pembayaran Qris WARUNG LUNAK BALI THE JOG - DENPASAR",
+      "nominal": "-38,000",
+      "saldo": "4,384,262"
+    },
+    {
+      "row_index": 28,
+      "tanggal_waktu": "13 Jan 2026 17:20:15 WIB",
+      "keterangan": "Lainnya GOPAY",
+      "nominal": "-65,260",
+      "saldo": "4,319,002"
+    },
+    {
+      "row_index": 29,
+      "tanggal_waktu": "13 Jan 2026 17:20:15 WIB",
+      "keterangan": "Lainnya BIAYA ADMIN (GOPAY)",
+      "nominal": "-1,000",
+      "saldo": "4,318,002"
+    },
+    {
+      "row_index": 30,
+      "tanggal_waktu": "13 Jan 2026 19:09:11 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "nominal": "-135,000",
+      "saldo": "4,183,002"
+    },
+    {
+      "row_index": 31,
+      "tanggal_waktu": "13 Jan 2026 19:09:11 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "4,182,002"
+    },
+    {
+      "row_index": 32,
+      "tanggal_waktu": "14 Jan 2026 12:03:53 WIB",
+      "keterangan": "Pembayaran Qris WARUNG LUNAK BALI THE JOG - DENPASAR",
+      "nominal": "-22,000",
+      "saldo": "4,160,002"
+    },
+    {
+      "row_index": 33,
+      "tanggal_waktu": "15 Jan 2026 11:11:59 WIB",
+      "keterangan": "Pembayaran Qris TOKO KOPI JAYA DPS - DENPASAR",
+      "nominal": "-48,000",
+      "saldo": "4,112,002"
+    },
+    {
+      "row_index": 34,
+      "tanggal_waktu": "15 Jan 2026 12:07:33 WIB",
+      "keterangan": "Pembayaran Qris WARUNG LUNAK BALI THE JOG - DENPASAR",
+      "nominal": "-16,000",
+      "saldo": "4,096,002"
+    },
+    {
+      "row_index": 35,
+      "tanggal_waktu": "17 Jan 2026 13:54:22 WIB",
+      "keterangan": "Ewallet TOP UP GOPAY 6281236027765",
+      "nominal": "-80,000",
+      "saldo": "4,016,002"
+    },
+    {
+      "row_index": 36,
+      "tanggal_waktu": "17 Jan 2026 13:54:22 WIB",
+      "keterangan": "Biaya EWALLET TOP UP GOPAY",
+      "nominal": "-1,000",
+      "saldo": "4,015,002"
+    },
+    {
+      "row_index": 37,
+      "tanggal_waktu": "17 Jan 2026 14:05:04 WIB",
+      "keterangan": "Transfer MANDIRI - NI PUTU MUTIARA DIVA",
+      "nominal": "+24,000",
+      "saldo": "4,039,002"
+    },
+    {
+      "row_index": 38,
+      "tanggal_waktu": "20 Jan 2026 09:46:13 WIB",
+      "keterangan": "Transfer BCA - LUH PUTU PANDE PERMITASA",
+      "nominal": "+22,000",
+      "saldo": "4,061,002"
+    },
+    {
+      "row_index": 39,
+      "tanggal_waktu": "21 Jan 2026 14:02:58 WIB",
+      "keterangan": "Pembayaran Qris KOPI ABU TALIB TABANAN - TABANAN",
+      "nominal": "-13,000",
+      "saldo": "4,048,002"
+    },
+    {
+      "row_index": 40,
+      "tanggal_waktu": "27 Jan 2026 18:05:54 WIB",
+      "keterangan": "Transfer BNI - NI LUH PUTU SRI WIDANI",
+      "nominal": "+800,000",
+      "saldo": "4,848,002"
+    },
+    {
+      "row_index": 41,
+      "tanggal_waktu": "27 Jan 2026 18:48:25 WIB",
+      "keterangan": "Transfer BCA - MAULANA MUHAMMAD AD - DZ",
+      "nominal": "-723,000",
+      "saldo": "4,125,002"
+    },
+    {
+      "row_index": 42,
+      "tanggal_waktu": "27 Jan 2026 18:48:25 WIB",
+      "keterangan": "Biaya Transfer BI-FAST",
+      "nominal": "-2,500",
+      "saldo": "4,122,502"
+    },
+    {
+      "row_index": 43,
+      "tanggal_waktu": "28 Jan 2026 16:00:23 WIB",
+      "keterangan": "Transfer BCA - NASWA HAWA SAFIRA PERMAN",
+      "nominal": "+100,000",
+      "saldo": "4,222,502"
+    },
+    {
+      "row_index": 44,
+      "tanggal_waktu": "29 Jan 2026 10:24:19 WIB",
+      "keterangan": "Virtual Account SINAR DIGITAL TERDEPAN PT - XDT-AJAIB ARYA WIRAGUN",
+      "nominal": "-100,000",
+      "saldo": "4,122,502"
+    },
+    {
+      "row_index": 45,
+      "tanggal_waktu": "30 Jan 2026 12:09:42 WIB",
+      "keterangan": "Transfer BNI - BELLA CITRA AYU",
+      "nominal": "+30,000",
+      "saldo": "4,152,502"
+    },
+    {
+      "row_index": 46,
+      "tanggal_waktu": "31 Jan 2026 23:59:59 WIB",
+      "keterangan": "Biaya Admin Rekening",
+      "nominal": "-11,000",
+      "saldo": "4,141,502"
+    },
+    {
+      "row_index": 47,
+      "tanggal_waktu": "31 Jan 2026 23:59:59 WIB",
+      "keterangan": "Biaya Admin Kartu",
+      "nominal": "-4,000",
+      "saldo": "4,137,502"
+    }
+  ]
+}
