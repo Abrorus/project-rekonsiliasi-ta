@@ -1,0 +1,3572 @@
+{
+  "per_file": {
+    "bca_05": {
+      "n_prediksi": 61,
+      "n_gt": 62,
+      "tp": 61,
+      "fp": 0,
+      "fn": 1,
+      "metode_cocok": "kunci",
+      "precision": 1.0,
+      "recall": 0.9838709677419355,
+      "f1": 0.991869918699187,
+      "cer_keterangan": 0.1554632119286238,
+      "kesalahan_keterangan": 636,
+      "karakter_keterangan": 4091,
+      "benar_kolom": {
+        "waktu_transaksi": 61,
+        "debit": 61,
+        "kredit": 61,
+        "saldo": 61
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.9838709677419355,
+        "debit": 0.9838709677419355,
+        "kredit": 0.9838709677419355,
+        "saldo": 0.9838709677419355
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [
+        62
+      ],
+      "salah": [],
+      "status_pipeline": "OK",
+      "bank_terdeteksi": "BCA"
+    },
+    "bca_06": {
+      "n_prediksi": 88,
+      "n_gt": 89,
+      "tp": 87,
+      "fp": 1,
+      "fn": 2,
+      "metode_cocok": "kunci",
+      "precision": 0.9886363636363636,
+      "recall": 0.9775280898876404,
+      "f1": 0.983050847457627,
+      "cer_keterangan": 0.12188679245283018,
+      "kesalahan_keterangan": 646,
+      "karakter_keterangan": 5300,
+      "benar_kolom": {
+        "waktu_transaksi": 87,
+        "debit": 87,
+        "kredit": 87,
+        "saldo": 87
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.9775280898876404,
+        "debit": 0.9775280898876404,
+        "kredit": 0.9775280898876404,
+        "saldo": 0.9775280898876404
+      },
+      "baris_pred_tak_terpasang": [
+        9
+      ],
+      "baris_gt_tak_terpasang": [
+        9,
+        89
+      ],
+      "salah": [],
+      "status_pipeline": "OK",
+      "bank_terdeteksi": "BCA"
+    },
+    "bni_06": {
+      "n_prediksi": 43,
+      "n_gt": 43,
+      "tp": 24,
+      "fp": 19,
+      "fn": 19,
+      "metode_cocok": "urutan",
+      "precision": 0.5581395348837209,
+      "recall": 0.5581395348837209,
+      "f1": 0.5581395348837209,
+      "cer_keterangan": 0.019230769230769232,
+      "kesalahan_keterangan": 31,
+      "karakter_keterangan": 1612,
+      "benar_kolom": {
+        "waktu_transaksi": 25,
+        "debit": 39,
+        "kredit": 43,
+        "saldo": 40
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.5813953488372093,
+        "debit": 0.9069767441860465,
+        "kredit": 1.0,
+        "saldo": 0.9302325581395349
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [
+        {
+          "baris_gt": 5,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-04T21:02:04",
+            "debit": 152000.0,
+            "kredit": 0.0,
+            "saldo": 538377.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-14T21:02:04",
+            "debit": 152000.0,
+            "kredit": 0.0,
+            "saldo": 538377.0
+          }
+        },
+        {
+          "baris_gt": 6,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-04T21:02:04",
+            "debit": 1000.0,
+            "kredit": 0.0,
+            "saldo": 537377.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-14T21:02:04",
+            "debit": 1000.0,
+            "kredit": 0.0,
+            "saldo": 537377.0
+          }
+        },
+        {
+          "baris_gt": 7,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-04T12:19:46",
+            "debit": 49000.0,
+            "kredit": 0.0,
+            "saldo": 488377.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-15T12:19:46",
+            "debit": 49000.0,
+            "kredit": 0.0,
+            "saldo": 488377.0
+          }
+        },
+        {
+          "baris_gt": 8,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-04",
+            "debit": 124000.0,
+            "kredit": 0.0,
+            "saldo": 364377.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-15T15:40:58",
+            "debit": 124000.0,
+            "kredit": 0.0,
+            "saldo": 364377.0
+          }
+        },
+        {
+          "baris_gt": 9,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-04",
+            "debit": 1000.0,
+            "kredit": 0.0,
+            "saldo": 363377.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-15T15:40:58",
+            "debit": 1000.0,
+            "kredit": 0.0,
+            "saldo": 363377.0
+          }
+        },
+        {
+          "baris_gt": 10,
+          "field": [
+            "waktu_transaksi",
+            "debit",
+            "saldo"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-16",
+            "debit": 163208.0,
+            "kredit": 0.0,
+            "saldo": 200169.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-16T12:47:29",
+            "debit": 163218.0,
+            "kredit": 0.0,
+            "saldo": 200159.0
+          }
+        },
+        {
+          "baris_gt": 11,
+          "field": [
+            "waktu_transaksi",
+            "saldo"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-16",
+            "debit": 2500.0,
+            "kredit": 0.0,
+            "saldo": 197669.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-16T12:47:29",
+            "debit": 2500.0,
+            "kredit": 0.0,
+            "saldo": 197659.0
+          }
+        },
+        {
+          "baris_gt": 12,
+          "field": [
+            "debit"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-17T08:44:08",
+            "debit": 100010.0,
+            "kredit": 0.0,
+            "saldo": 97659.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-17T08:44:08",
+            "debit": 100000.0,
+            "kredit": 0.0,
+            "saldo": 97659.0
+          }
+        },
+        {
+          "baris_gt": 21,
+          "field": [
+            "waktu_transaksi",
+            "debit",
+            "saldo"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-20T06:00:00",
+            "debit": 1500.0,
+            "kredit": 0.0,
+            "saldo": 106527.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-20T00:00:00",
+            "debit": 2500.0,
+            "kredit": 0.0,
+            "saldo": 105527.0
+          }
+        },
+        {
+          "baris_gt": 22,
+          "field": [
+            "waktu_transaksi",
+            "debit"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-20",
+            "debit": 66000.0,
+            "kredit": 0.0,
+            "saldo": 40527.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-20T06:24:14",
+            "debit": 65000.0,
+            "kredit": 0.0,
+            "saldo": 40527.0
+          }
+        },
+        {
+          "baris_gt": 24,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-21",
+            "debit": 273060.0,
+            "kredit": 0.0,
+            "saldo": 57824.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-21T10:39:46",
+            "debit": 273060.0,
+            "kredit": 0.0,
+            "saldo": 57824.0
+          }
+        },
+        {
+          "baris_gt": 25,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-21",
+            "debit": 0.0,
+            "kredit": 150000.0,
+            "saldo": 207824.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-21T14:45:21",
+            "debit": 0.0,
+            "kredit": 150000.0,
+            "saldo": 207824.0
+          }
+        },
+        {
+          "baris_gt": 26,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-23",
+            "debit": 39600.0,
+            "kredit": 0.0,
+            "saldo": 168224.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-23T11:36:50",
+            "debit": 39600.0,
+            "kredit": 0.0,
+            "saldo": 168224.0
+          }
+        },
+        {
+          "baris_gt": 30,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-25T17:25:37",
+            "debit": 0.0,
+            "kredit": 483823.0,
+            "saldo": 581547.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-25T17:25:31",
+            "debit": 0.0,
+            "kredit": 483823.0,
+            "saldo": 581547.0
+          }
+        },
+        {
+          "baris_gt": 33,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-26",
+            "debit": 450500.0,
+            "kredit": 0.0,
+            "saldo": 602096.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-26T07:45:23",
+            "debit": 450500.0,
+            "kredit": 0.0,
+            "saldo": 602096.0
+          }
+        },
+        {
+          "baris_gt": 38,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-28T04:33:36",
+            "debit": 75000.0,
+            "kredit": 0.0,
+            "saldo": 296096.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-28T04:39:36",
+            "debit": 75000.0,
+            "kredit": 0.0,
+            "saldo": 296096.0
+          }
+        },
+        {
+          "baris_gt": 39,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-28",
+            "debit": 100000.0,
+            "kredit": 0.0,
+            "saldo": 196096.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-28T09:16:56",
+            "debit": 100000.0,
+            "kredit": 0.0,
+            "saldo": 196096.0
+          }
+        },
+        {
+          "baris_gt": 40,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-28",
+            "debit": 1000.0,
+            "kredit": 0.0,
+            "saldo": 195096.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-28T09:16:56",
+            "debit": 1000.0,
+            "kredit": 0.0,
+            "saldo": 195096.0
+          }
+        },
+        {
+          "baris_gt": 41,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-01-31",
+            "debit": 98000.0,
+            "kredit": 0.0,
+            "saldo": 97096.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-01-31T10:11:01",
+            "debit": 98000.0,
+            "kredit": 0.0,
+            "saldo": 97096.0
+          }
+        }
+      ],
+      "status_pipeline": "PERLU_REVIEW",
+      "bank_terdeteksi": "BNI"
+    },
+    "bni_07": {
+      "n_prediksi": 10,
+      "n_gt": 10,
+      "tp": 5,
+      "fp": 5,
+      "fn": 5,
+      "metode_cocok": "urutan",
+      "precision": 0.5,
+      "recall": 0.5,
+      "f1": 0.5,
+      "cer_keterangan": 0.07711442786069651,
+      "kesalahan_keterangan": 31,
+      "karakter_keterangan": 402,
+      "benar_kolom": {
+        "waktu_transaksi": 5,
+        "debit": 10,
+        "kredit": 10,
+        "saldo": 10
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.5,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [
+        {
+          "baris_gt": 2,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-03-07T22:49:17",
+            "debit": 0.0,
+            "kredit": 50000.0,
+            "saldo": 106554.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-03-17T22:49:17",
+            "debit": 0.0,
+            "kredit": 50000.0,
+            "saldo": 106554.0
+          }
+        },
+        {
+          "baris_gt": 5,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-03-19",
+            "debit": 65000.0,
+            "kredit": 0.0,
+            "saldo": 20554.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-03-19T23:26:15",
+            "debit": 65000.0,
+            "kredit": 0.0,
+            "saldo": 20554.0
+          }
+        },
+        {
+          "baris_gt": 7,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-03-26T16:18:05",
+            "debit": 1736000.0,
+            "kredit": 0.0,
+            "saldo": 34554.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-03-26T16:15:05",
+            "debit": 1736000.0,
+            "kredit": 0.0,
+            "saldo": 34554.0
+          }
+        },
+        {
+          "baris_gt": 9,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-03-27T23:59:59",
+            "debit": 11000.0,
+            "kredit": 0.0,
+            "saldo": 123554.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-03-31T23:59:59",
+            "debit": 11000.0,
+            "kredit": 0.0,
+            "saldo": 123554.0
+          }
+        },
+        {
+          "baris_gt": 10,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-03-27T23:59:59",
+            "debit": 4000.0,
+            "kredit": 0.0,
+            "saldo": 119554.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-03-31T23:59:59",
+            "debit": 4000.0,
+            "kredit": 0.0,
+            "saldo": 119554.0
+          }
+        }
+      ],
+      "status_pipeline": "PERLU_REVIEW",
+      "bank_terdeteksi": "BNI"
+    },
+    "bri_06": {
+      "n_prediksi": 100,
+      "n_gt": 100,
+      "tp": 100,
+      "fp": 0,
+      "fn": 0,
+      "metode_cocok": "urutan",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cer_keterangan": 0.010286714817246662,
+      "kesalahan_keterangan": 47,
+      "karakter_keterangan": 4569,
+      "benar_kolom": {
+        "waktu_transaksi": 100,
+        "debit": 100,
+        "kredit": 100,
+        "saldo": 100
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 1.0,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [],
+      "status_pipeline": "OK",
+      "bank_terdeteksi": "BRI"
+    },
+    "bri_07": {
+      "n_prediksi": 89,
+      "n_gt": 89,
+      "tp": 89,
+      "fp": 0,
+      "fn": 0,
+      "metode_cocok": "urutan",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cer_keterangan": 0.011296395911780527,
+      "kesalahan_keterangan": 42,
+      "karakter_keterangan": 3718,
+      "benar_kolom": {
+        "waktu_transaksi": 89,
+        "debit": 89,
+        "kredit": 89,
+        "saldo": 89
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 1.0,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [],
+      "status_pipeline": "OK",
+      "bank_terdeteksi": "BRI"
+    },
+    "bsi_06": {
+      "n_prediksi": 38,
+      "n_gt": 38,
+      "tp": 38,
+      "fp": 0,
+      "fn": 0,
+      "metode_cocok": "urutan",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cer_keterangan": 0.08410636982065553,
+      "kesalahan_keterangan": 136,
+      "karakter_keterangan": 1617,
+      "benar_kolom": {
+        "waktu_transaksi": 38,
+        "debit": 38,
+        "kredit": 38,
+        "saldo": 38
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 1.0,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [],
+      "status_pipeline": "PERLU_REVIEW",
+      "bank_terdeteksi": "BSI"
+    },
+    "bsi_07": {
+      "n_prediksi": 2,
+      "n_gt": 2,
+      "tp": 2,
+      "fp": 0,
+      "fn": 0,
+      "metode_cocok": "urutan",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cer_keterangan": 0.0,
+      "kesalahan_keterangan": 0,
+      "karakter_keterangan": 52,
+      "benar_kolom": {
+        "waktu_transaksi": 2,
+        "debit": 2,
+        "kredit": 2,
+        "saldo": 2
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 1.0,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [],
+      "status_pipeline": "OK",
+      "bank_terdeteksi": "BSI"
+    },
+    "mandiri_06": {
+      "n_prediksi": 85,
+      "n_gt": 85,
+      "tp": 71,
+      "fp": 14,
+      "fn": 14,
+      "metode_cocok": "urutan",
+      "precision": 0.8352941176470589,
+      "recall": 0.8352941176470589,
+      "f1": 0.8352941176470589,
+      "cer_keterangan": 0.015752032520325202,
+      "kesalahan_keterangan": 62,
+      "karakter_keterangan": 3936,
+      "benar_kolom": {
+        "waktu_transaksi": 74,
+        "debit": 84,
+        "kredit": 84,
+        "saldo": 83
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.8705882352941177,
+        "debit": 0.9882352941176471,
+        "kredit": 0.9882352941176471,
+        "saldo": 0.9764705882352941
+      },
+      "baris_pred_tak_terpasang": [],
+      "baris_gt_tak_terpasang": [],
+      "salah": [
+        {
+          "baris_gt": 7,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-03",
+            "debit": 80000.0,
+            "kredit": 0.0,
+            "saldo": 1699778.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-03T10:00:55",
+            "debit": 80000.0,
+            "kredit": 0.0,
+            "saldo": 1699778.0
+          }
+        },
+        {
+          "baris_gt": 9,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-04",
+            "debit": 3500.0,
+            "kredit": 0.0,
+            "saldo": 1690778.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-04T10:17:31",
+            "debit": 3500.0,
+            "kredit": 0.0,
+            "saldo": 1690778.0
+          }
+        },
+        {
+          "baris_gt": 10,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-04",
+            "debit": 100000.0,
+            "kredit": 0.0,
+            "saldo": 1590778.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-04T10:17:31",
+            "debit": 100000.0,
+            "kredit": 0.0,
+            "saldo": 1590778.0
+          }
+        },
+        {
+          "baris_gt": 25,
+          "field": [
+            "kredit",
+            "saldo"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-08T14:47:07",
+            "debit": 0.0,
+            "kredit": 42145.0,
+            "saldo": 1156700.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-08T14:47:07",
+            "debit": 0.0,
+            "kredit": 42345.0,
+            "saldo": 1156900.0
+          }
+        },
+        {
+          "baris_gt": 26,
+          "field": [
+            "saldo"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-08T15:29:17",
+            "debit": 5000.0,
+            "kredit": 0.0,
+            "saldo": 1151700.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-08T15:29:17",
+            "debit": 5000.0,
+            "kredit": 0.0,
+            "saldo": 1151900.0
+          }
+        },
+        {
+          "baris_gt": 27,
+          "field": [
+            "debit"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-08T17:19:31",
+            "debit": 2300.0,
+            "kredit": 0.0,
+            "saldo": 1149400.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-08T17:19:31",
+            "debit": 2500.0,
+            "kredit": 0.0,
+            "saldo": 1149400.0
+          }
+        },
+        {
+          "baris_gt": 30,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-09T14:16:15",
+            "debit": 0.0,
+            "kredit": 32000.0,
+            "saldo": 1007400.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-09T14:18:15",
+            "debit": 0.0,
+            "kredit": 32000.0,
+            "saldo": 1007400.0
+          }
+        },
+        {
+          "baris_gt": 33,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-10",
+            "debit": 83000.0,
+            "kredit": 0.0,
+            "saldo": 902900.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-10T16:59:21",
+            "debit": 83000.0,
+            "kredit": 0.0,
+            "saldo": 902900.0
+          }
+        },
+        {
+          "baris_gt": 34,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2026-04-10T18:15:28",
+            "debit": 0.0,
+            "kredit": 437000.0,
+            "saldo": 1339900.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-10T18:15:28",
+            "debit": 0.0,
+            "kredit": 437000.0,
+            "saldo": 1339900.0
+          }
+        },
+        {
+          "baris_gt": 37,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-10T17:29:26",
+            "debit": 22000.0,
+            "kredit": 0.0,
+            "saldo": 922100.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-11T17:29:26",
+            "debit": 22000.0,
+            "kredit": 0.0,
+            "saldo": 922100.0
+          }
+        },
+        {
+          "baris_gt": 38,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-10T22:52:35",
+            "debit": 38000.0,
+            "kredit": 0.0,
+            "saldo": 884100.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-11T22:52:35",
+            "debit": 38000.0,
+            "kredit": 0.0,
+            "saldo": 884100.0
+          }
+        },
+        {
+          "baris_gt": 46,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-01T12:47:16",
+            "debit": 6000.0,
+            "kredit": 0.0,
+            "saldo": 804600.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-13T12:47:16",
+            "debit": 6000.0,
+            "kredit": 0.0,
+            "saldo": 804600.0
+          }
+        },
+        {
+          "baris_gt": 80,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2025-04-27",
+            "debit": 500.0,
+            "kredit": 0.0,
+            "saldo": 168300.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-27T16:21:57",
+            "debit": 500.0,
+            "kredit": 0.0,
+            "saldo": 168300.0
+          }
+        },
+        {
+          "baris_gt": 81,
+          "field": [
+            "waktu_transaksi"
+          ],
+          "prediksi": {
+            "waktu_transaksi": "2026-04-27T16:21:57",
+            "debit": 33000.0,
+            "kredit": 0.0,
+            "saldo": 135300.0
+          },
+          "gt": {
+            "waktu_transaksi": "2025-04-27T16:21:57",
+            "debit": 33000.0,
+            "kredit": 0.0,
+            "saldo": 135300.0
+          }
+        }
+      ],
+      "status_pipeline": "PERLU_REVIEW",
+      "bank_terdeteksi": "MANDIRI"
+    },
+    "mandiri_07": {
+      "n_prediksi": 73,
+      "n_gt": 74,
+      "tp": 53,
+      "fp": 20,
+      "fn": 21,
+      "metode_cocok": "kunci",
+      "precision": 0.726027397260274,
+      "recall": 0.7162162162162162,
+      "f1": 0.7210884353741497,
+      "cer_keterangan": 0.021444201312910284,
+      "kesalahan_keterangan": 49,
+      "karakter_keterangan": 2285,
+      "benar_kolom": {
+        "waktu_transaksi": 53,
+        "debit": 53,
+        "kredit": 53,
+        "saldo": 53
+      },
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.7162162162162162,
+        "debit": 0.7162162162162162,
+        "kredit": 0.7162162162162162,
+        "saldo": 0.7162162162162162
+      },
+      "baris_pred_tak_terpasang": [
+        17,
+        18,
+        22,
+        38,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59
+      ],
+      "baris_gt_tak_terpasang": [
+        17,
+        18,
+        22,
+        38,
+        43,
+        44,
+        45,
+        46,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        58,
+        59,
+        60
+      ],
+      "salah": [],
+      "status_pipeline": "PERLU_REVIEW",
+      "bank_terdeteksi": "MANDIRI"
+    }
+  },
+  "per_bank": {
+    "bca": {
+      "n_file": 2,
+      "tp": 148,
+      "fp": 1,
+      "fn": 3,
+      "precision": 0.9932885906040269,
+      "recall": 0.9801324503311258,
+      "f1": 0.9866666666666667,
+      "cer_keterangan": 0.13651368331381109,
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.9801324503311258,
+        "debit": 0.9801324503311258,
+        "kredit": 0.9801324503311258,
+        "saldo": 0.9801324503311258
+      }
+    },
+    "bni": {
+      "n_file": 2,
+      "tp": 29,
+      "fp": 24,
+      "fn": 24,
+      "precision": 0.5471698113207547,
+      "recall": 0.5471698113207547,
+      "f1": 0.5471698113207547,
+      "cer_keterangan": 0.030784508440913606,
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.5660377358490566,
+        "debit": 0.9245283018867925,
+        "kredit": 1.0,
+        "saldo": 0.9433962264150944
+      }
+    },
+    "bri": {
+      "n_file": 2,
+      "tp": 189,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cer_keterangan": 0.010739712803185713,
+      "akurasi_kolom": {
+        "waktu_transaksi": 1.0,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      }
+    },
+    "bsi": {
+      "n_file": 2,
+      "tp": 40,
+      "fp": 0,
+      "fn": 0,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "cer_keterangan": 0.08148591971240264,
+      "akurasi_kolom": {
+        "waktu_transaksi": 1.0,
+        "debit": 1.0,
+        "kredit": 1.0,
+        "saldo": 1.0
+      }
+    },
+    "mandiri": {
+      "n_file": 2,
+      "tp": 124,
+      "fp": 34,
+      "fn": 35,
+      "precision": 0.7848101265822784,
+      "recall": 0.779874213836478,
+      "f1": 0.7823343848580441,
+      "cer_keterangan": 0.017842790548143386,
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.7987421383647799,
+        "debit": 0.8616352201257862,
+        "kredit": 0.8616352201257862,
+        "saldo": 0.8553459119496856
+      }
+    }
+  },
+  "total": {
+    "n_file": 10,
+    "tp": 530,
+    "fp": 59,
+    "fn": 62,
+    "precision": 0.8998302207130731,
+    "recall": 0.8952702702702703,
+    "f1": 0.8975444538526672,
+    "cer_keterangan": 0.06090928866652164,
+    "akurasi_kolom": {
+      "waktu_transaksi": 0.902027027027027,
+      "debit": 0.9510135135135135,
+      "kredit": 0.9577702702702703,
+      "saldo": 0.9510135135135135
+    }
+  },
+  "dilewati": {},
+  "ocr_murni": {
+    "per_file": {
+      "bca_05": {
+        "n_prediksi": 61,
+        "n_gt": 62,
+        "tp": 29,
+        "fp": 32,
+        "fn": 33,
+        "metode_cocok": "kunci",
+        "precision": 0.47540983606557374,
+        "recall": 0.46774193548387094,
+        "f1": 0.4715447154471545,
+        "cer_keterangan": 0.13527575442247658,
+        "kesalahan_keterangan": 260,
+        "karakter_keterangan": 1922,
+        "benar_kolom": {
+          "waktu_transaksi": 29,
+          "debit": 29,
+          "kredit": 29,
+          "saldo": 29
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.46774193548387094,
+          "debit": 0.46774193548387094,
+          "kredit": 0.46774193548387094,
+          "saldo": 0.46774193548387094
+        },
+        "baris_pred_tak_terpasang": [
+          3,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          26,
+          31,
+          32,
+          34,
+          36,
+          38,
+          40,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          58,
+          60,
+          61
+        ],
+        "baris_gt_tak_terpasang": [
+          3,
+          5,
+          7,
+          9,
+          10,
+          11,
+          12,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          22,
+          23,
+          24,
+          26,
+          31,
+          32,
+          34,
+          36,
+          38,
+          40,
+          44,
+          46,
+          48,
+          50,
+          52,
+          54,
+          58,
+          60,
+          61,
+          62
+        ],
+        "salah": []
+      },
+      "bca_06": {
+        "n_prediksi": 88,
+        "n_gt": 89,
+        "tp": 37,
+        "fp": 51,
+        "fn": 52,
+        "metode_cocok": "kunci",
+        "precision": 0.42045454545454547,
+        "recall": 0.4157303370786517,
+        "f1": 0.4180790960451977,
+        "cer_keterangan": 0.1273024969300041,
+        "kesalahan_keterangan": 311,
+        "karakter_keterangan": 2443,
+        "benar_kolom": {
+          "waktu_transaksi": 37,
+          "debit": 37,
+          "kredit": 37,
+          "saldo": 37
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.4157303370786517,
+          "debit": 0.4157303370786517,
+          "kredit": 0.4157303370786517,
+          "saldo": 0.4157303370786517
+        },
+        "baris_pred_tak_terpasang": [
+          3,
+          5,
+          7,
+          9,
+          10,
+          11,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          32,
+          33,
+          35,
+          37,
+          39,
+          41,
+          42,
+          43,
+          44,
+          48,
+          50,
+          52,
+          54,
+          57,
+          60,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          70,
+          74,
+          76,
+          78,
+          79,
+          81,
+          83,
+          87,
+          88
+        ],
+        "baris_gt_tak_terpasang": [
+          3,
+          5,
+          7,
+          9,
+          10,
+          11,
+          13,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          32,
+          33,
+          35,
+          37,
+          39,
+          41,
+          42,
+          43,
+          44,
+          48,
+          50,
+          52,
+          54,
+          57,
+          60,
+          62,
+          63,
+          64,
+          65,
+          66,
+          68,
+          70,
+          74,
+          76,
+          78,
+          79,
+          81,
+          83,
+          87,
+          88,
+          89
+        ],
+        "salah": []
+      },
+      "bni_06": {
+        "n_prediksi": 43,
+        "n_gt": 43,
+        "tp": 18,
+        "fp": 25,
+        "fn": 25,
+        "metode_cocok": "urutan",
+        "precision": 0.4186046511627907,
+        "recall": 0.4186046511627907,
+        "f1": 0.4186046511627907,
+        "cer_keterangan": 0.019230769230769232,
+        "kesalahan_keterangan": 31,
+        "karakter_keterangan": 1612,
+        "benar_kolom": {
+          "waktu_transaksi": 25,
+          "debit": 36,
+          "kredit": 40,
+          "saldo": 31
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.5813953488372093,
+          "debit": 0.8372093023255814,
+          "kredit": 0.9302325581395349,
+          "saldo": 0.7209302325581395
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 5,
+            "field": [
+              "waktu_transaksi",
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-04T21:02:04",
+              "debit": 162000.0,
+              "kredit": 0.0,
+              "saldo": 38377.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-14T21:02:04",
+              "debit": 152000.0,
+              "kredit": 0.0,
+              "saldo": 538377.0
+            }
+          },
+          {
+            "baris_gt": 6,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-04T21:02:04",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 37377.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-14T21:02:04",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 537377.0
+            }
+          },
+          {
+            "baris_gt": 7,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-04T12:19:46",
+              "debit": 49000.0,
+              "kredit": 0.0,
+              "saldo": 488377.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-15T12:19:46",
+              "debit": 49000.0,
+              "kredit": 0.0,
+              "saldo": 488377.0
+            }
+          },
+          {
+            "baris_gt": 8,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-04",
+              "debit": 124000.0,
+              "kredit": 0.0,
+              "saldo": 364377.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-15T15:40:58",
+              "debit": 124000.0,
+              "kredit": 0.0,
+              "saldo": 364377.0
+            }
+          },
+          {
+            "baris_gt": 9,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-04",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 363377.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-15T15:40:58",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 363377.0
+            }
+          },
+          {
+            "baris_gt": 10,
+            "field": [
+              "waktu_transaksi",
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-16",
+              "debit": 163216.0,
+              "kredit": 0.0,
+              "saldo": 200168.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-16T12:47:29",
+              "debit": 163218.0,
+              "kredit": 0.0,
+              "saldo": 200159.0
+            }
+          },
+          {
+            "baris_gt": 11,
+            "field": [
+              "waktu_transaksi",
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-16",
+              "debit": 25900.0,
+              "kredit": 0.0,
+              "saldo": 187669.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-16T12:47:29",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 197659.0
+            }
+          },
+          {
+            "baris_gt": 12,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-17T08:44:08",
+              "debit": 100000.0,
+              "kredit": 0.0,
+              "saldo": 97653.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-17T08:44:08",
+              "debit": 100000.0,
+              "kredit": 0.0,
+              "saldo": 97659.0
+            }
+          },
+          {
+            "baris_gt": 13,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-17T08:44:08",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 9669.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-17T08:44:08",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 95159.0
+            }
+          },
+          {
+            "baris_gt": 14,
+            "field": [
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-17T11:04:31",
+              "debit": 0.0,
+              "kredit": 4485500.0,
+              "saldo": 580659.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-17T11:04:31",
+              "debit": 0.0,
+              "kredit": 485500.0,
+              "saldo": 580659.0
+            }
+          },
+          {
+            "baris_gt": 17,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-17T13:13:34",
+              "debit": 14739.0,
+              "kredit": 0.0,
+              "saldo": 60920.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-17T13:13:34",
+              "debit": 114739.0,
+              "kredit": 0.0,
+              "saldo": 60920.0
+            }
+          },
+          {
+            "baris_gt": 21,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-20T06:00:00",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 106527.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-20T00:00:00",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 105527.0
+            }
+          },
+          {
+            "baris_gt": 22,
+            "field": [
+              "waktu_transaksi",
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-20",
+              "debit": 66000.0,
+              "kredit": 0.0,
+              "saldo": 40527.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-20T06:24:14",
+              "debit": 65000.0,
+              "kredit": 0.0,
+              "saldo": 40527.0
+            }
+          },
+          {
+            "baris_gt": 23,
+            "field": [
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-21T10:37:47",
+              "debit": 0.0,
+              "kredit": 29087.0,
+              "saldo": 300864.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-21T10:37:47",
+              "debit": 0.0,
+              "kredit": 290357.0,
+              "saldo": 330884.0
+            }
+          },
+          {
+            "baris_gt": 24,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-21",
+              "debit": 273060.0,
+              "kredit": 0.0,
+              "saldo": 7824.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-21T10:39:46",
+              "debit": 273060.0,
+              "kredit": 0.0,
+              "saldo": 57824.0
+            }
+          },
+          {
+            "baris_gt": 25,
+            "field": [
+              "waktu_transaksi",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-21",
+              "debit": 0.0,
+              "kredit": 60000.0,
+              "saldo": 207824.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-21T14:45:21",
+              "debit": 0.0,
+              "kredit": 150000.0,
+              "saldo": 207824.0
+            }
+          },
+          {
+            "baris_gt": 26,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-23",
+              "debit": 39600.0,
+              "kredit": 0.0,
+              "saldo": 168224.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-23T11:36:50",
+              "debit": 39600.0,
+              "kredit": 0.0,
+              "saldo": 168224.0
+            }
+          },
+          {
+            "baris_gt": 30,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-25T17:25:37",
+              "debit": 0.0,
+              "kredit": 483823.0,
+              "saldo": 581547.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-25T17:25:31",
+              "debit": 0.0,
+              "kredit": 483823.0,
+              "saldo": 581547.0
+            }
+          },
+          {
+            "baris_gt": 33,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-26",
+              "debit": 450500.0,
+              "kredit": 0.0,
+              "saldo": 602096.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-26T07:45:23",
+              "debit": 450500.0,
+              "kredit": 0.0,
+              "saldo": 602096.0
+            }
+          },
+          {
+            "baris_gt": 34,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-26T07:45:23",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 601098.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-26T07:45:23",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 601096.0
+            }
+          },
+          {
+            "baris_gt": 35,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-27T13:11:34",
+              "debit": 60000.0,
+              "kredit": 0.0,
+              "saldo": 451096.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-27T13:11:34",
+              "debit": 150000.0,
+              "kredit": 0.0,
+              "saldo": 451096.0
+            }
+          },
+          {
+            "baris_gt": 38,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-28T04:33:36",
+              "debit": 75000.0,
+              "kredit": 0.0,
+              "saldo": 296096.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-28T04:39:36",
+              "debit": 75000.0,
+              "kredit": 0.0,
+              "saldo": 296096.0
+            }
+          },
+          {
+            "baris_gt": 39,
+            "field": [
+              "waktu_transaksi",
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-28",
+              "debit": 10000.0,
+              "kredit": 0.0,
+              "saldo": 196096.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-28T09:16:56",
+              "debit": 100000.0,
+              "kredit": 0.0,
+              "saldo": 196096.0
+            }
+          },
+          {
+            "baris_gt": 40,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-28",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 196006.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-28T09:16:56",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 195096.0
+            }
+          },
+          {
+            "baris_gt": 41,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-01-31",
+              "debit": 98000.0,
+              "kredit": 0.0,
+              "saldo": 97006.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-01-31T10:11:01",
+              "debit": 98000.0,
+              "kredit": 0.0,
+              "saldo": 97096.0
+            }
+          }
+        ]
+      },
+      "bni_07": {
+        "n_prediksi": 10,
+        "n_gt": 10,
+        "tp": 2,
+        "fp": 8,
+        "fn": 8,
+        "metode_cocok": "urutan",
+        "precision": 0.2,
+        "recall": 0.2,
+        "f1": 0.20000000000000004,
+        "cer_keterangan": 0.07711442786069651,
+        "kesalahan_keterangan": 31,
+        "karakter_keterangan": 402,
+        "benar_kolom": {
+          "waktu_transaksi": 5,
+          "debit": 8,
+          "kredit": 8,
+          "saldo": 5
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.5,
+          "debit": 0.8,
+          "kredit": 0.8,
+          "saldo": 0.5
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 1,
+            "field": [
+              "debit",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-17T20:18:10",
+              "debit": 0.0,
+              "kredit": 50000.0,
+              "saldo": 56554.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-17T20:18:10",
+              "debit": 50000.0,
+              "kredit": 0.0,
+              "saldo": 56554.0
+            }
+          },
+          {
+            "baris_gt": 2,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-07T22:49:17",
+              "debit": 0.0,
+              "kredit": 50000.0,
+              "saldo": 106554.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-17T22:49:17",
+              "debit": 0.0,
+              "kredit": 50000.0,
+              "saldo": 106554.0
+            }
+          },
+          {
+            "baris_gt": 4,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-17T22:50:39",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 86554.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-17T22:50:39",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 85554.0
+            }
+          },
+          {
+            "baris_gt": 5,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-19",
+              "debit": 65000.0,
+              "kredit": 0.0,
+              "saldo": 20554.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-19T23:26:15",
+              "debit": 65000.0,
+              "kredit": 0.0,
+              "saldo": 20554.0
+            }
+          },
+          {
+            "baris_gt": 7,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-26T16:18:05",
+              "debit": 1736000.0,
+              "kredit": 0.0,
+              "saldo": 3554.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-26T16:15:05",
+              "debit": 1736000.0,
+              "kredit": 0.0,
+              "saldo": 34554.0
+            }
+          },
+          {
+            "baris_gt": 8,
+            "field": [
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-27T21:23:40",
+              "debit": 0.0,
+              "kredit": 100600.0,
+              "saldo": 134564.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-27T21:23:40",
+              "debit": 0.0,
+              "kredit": 100000.0,
+              "saldo": 134554.0
+            }
+          },
+          {
+            "baris_gt": 9,
+            "field": [
+              "waktu_transaksi",
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-27T23:59:59",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 123664.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-31T23:59:59",
+              "debit": 11000.0,
+              "kredit": 0.0,
+              "saldo": 123554.0
+            }
+          },
+          {
+            "baris_gt": 10,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-03-27T23:59:59",
+              "debit": 4000.0,
+              "kredit": 0.0,
+              "saldo": 564.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-03-31T23:59:59",
+              "debit": 4000.0,
+              "kredit": 0.0,
+              "saldo": 119554.0
+            }
+          }
+        ]
+      },
+      "bri_06": {
+        "n_prediksi": 100,
+        "n_gt": 100,
+        "tp": 95,
+        "fp": 5,
+        "fn": 5,
+        "metode_cocok": "urutan",
+        "precision": 0.95,
+        "recall": 0.95,
+        "f1": 0.9500000000000001,
+        "cer_keterangan": 0.010286714817246662,
+        "kesalahan_keterangan": 47,
+        "karakter_keterangan": 4569,
+        "benar_kolom": {
+          "waktu_transaksi": 100,
+          "debit": 96,
+          "kredit": 100,
+          "saldo": 99
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 1.0,
+          "debit": 0.96,
+          "kredit": 1.0,
+          "saldo": 0.99
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 19,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-04T19:15:42",
+              "debit": 2290.0,
+              "kredit": 0.0,
+              "saldo": 1760201.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-04T19:15:42",
+              "debit": 2250.0,
+              "kredit": 0.0,
+              "saldo": 1760201.0
+            }
+          },
+          {
+            "baris_gt": 23,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-05T13:19:10",
+              "debit": 2900.0,
+              "kredit": 0.0,
+              "saldo": 1489501.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-05T13:19:10",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 1489501.0
+            }
+          },
+          {
+            "baris_gt": 77,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-23T22:34:12",
+              "debit": 2900.0,
+              "kredit": 0.0,
+              "saldo": 763601.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-23T22:34:12",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 763601.0
+            }
+          },
+          {
+            "baris_gt": 88,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-27T01:10:56",
+              "debit": 0.0,
+              "kredit": 40000.0,
+              "saldo": 594451.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-27T01:10:56",
+              "debit": 0.0,
+              "kredit": 40000.0,
+              "saldo": 554451.0
+            }
+          },
+          {
+            "baris_gt": 95,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-28T18:26:25",
+              "debit": 2900.0,
+              "kredit": 0.0,
+              "saldo": 294901.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-28T18:26:25",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 294901.0
+            }
+          }
+        ]
+      },
+      "bri_07": {
+        "n_prediksi": 89,
+        "n_gt": 89,
+        "tp": 87,
+        "fp": 2,
+        "fn": 2,
+        "metode_cocok": "urutan",
+        "precision": 0.9775280898876404,
+        "recall": 0.9775280898876404,
+        "f1": 0.9775280898876404,
+        "cer_keterangan": 0.011296395911780527,
+        "kesalahan_keterangan": 42,
+        "karakter_keterangan": 3718,
+        "benar_kolom": {
+          "waktu_transaksi": 89,
+          "debit": 87,
+          "kredit": 89,
+          "saldo": 89
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 1.0,
+          "debit": 0.9775280898876404,
+          "kredit": 1.0,
+          "saldo": 1.0
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 55,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-10-13T10:21:52",
+              "debit": 2900.0,
+              "kredit": 0.0,
+              "saldo": 549586.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-10-13T10:21:52",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 549586.0
+            }
+          },
+          {
+            "baris_gt": 83,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-10-29T16:28:50",
+              "debit": 2900.0,
+              "kredit": 0.0,
+              "saldo": 76757.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-10-29T16:28:50",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 76757.0
+            }
+          }
+        ]
+      },
+      "bsi_06": {
+        "n_prediksi": 38,
+        "n_gt": 38,
+        "tp": 23,
+        "fp": 15,
+        "fn": 15,
+        "metode_cocok": "urutan",
+        "precision": 0.6052631578947368,
+        "recall": 0.6052631578947368,
+        "f1": 0.6052631578947368,
+        "cer_keterangan": 0.08410636982065553,
+        "kesalahan_keterangan": 136,
+        "karakter_keterangan": 1617,
+        "benar_kolom": {
+          "waktu_transaksi": 38,
+          "debit": 23,
+          "kredit": 38,
+          "saldo": 38
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 1.0,
+          "debit": 0.6052631578947368,
+          "kredit": 1.0,
+          "saldo": 1.0
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 1,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-02T01:00",
+              "debit": 1000000.0,
+              "kredit": 0.0,
+              "saldo": 14042474.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-02T01:00",
+              "debit": 10000.0,
+              "kredit": 0.0,
+              "saldo": 14042474.0
+            }
+          },
+          {
+            "baris_gt": 2,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-04T19:33",
+              "debit": 14300000.0,
+              "kredit": 0.0,
+              "saldo": 13899474.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-04T19:33",
+              "debit": 143000.0,
+              "kredit": 0.0,
+              "saldo": 13899474.0
+            }
+          },
+          {
+            "baris_gt": 3,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-04T19:33",
+              "debit": 250000.0,
+              "kredit": 0.0,
+              "saldo": 13896974.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-04T19:33",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 13896974.0
+            }
+          },
+          {
+            "baris_gt": 23,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-09T21:06",
+              "debit": 250000.0,
+              "kredit": 0.0,
+              "saldo": 48184465.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-09T21:06",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 48184465.0
+            }
+          },
+          {
+            "baris_gt": 24,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-09T21:06",
+              "debit": 3464000000.0,
+              "kredit": 0.0,
+              "saldo": 13544465.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-09T21:06",
+              "debit": 34640000.0,
+              "kredit": 0.0,
+              "saldo": 13544465.0
+            }
+          },
+          {
+            "baris_gt": 26,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-13T16:46",
+              "debit": 250000.0,
+              "kredit": 0.0,
+              "saldo": 20541965.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-13T16:46",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 20541965.0
+            }
+          },
+          {
+            "baris_gt": 27,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-13T16:46",
+              "debit": 540000000.0,
+              "kredit": 0.0,
+              "saldo": 15141965.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-13T16:46",
+              "debit": 5400000.0,
+              "kredit": 0.0,
+              "saldo": 15141965.0
+            }
+          },
+          {
+            "baris_gt": 28,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-16T14:50",
+              "debit": 250000.0,
+              "kredit": 0.0,
+              "saldo": 15139465.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-16T14:50",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 15139465.0
+            }
+          },
+          {
+            "baris_gt": 29,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-16T14:50",
+              "debit": 280000000.0,
+              "kredit": 0.0,
+              "saldo": 12339465.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-16T14:50",
+              "debit": 2800000.0,
+              "kredit": 0.0,
+              "saldo": 12339465.0
+            }
+          },
+          {
+            "baris_gt": 30,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-16T14:54",
+              "debit": 250000.0,
+              "kredit": 0.0,
+              "saldo": 12336965.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-16T14:54",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 12336965.0
+            }
+          },
+          {
+            "baris_gt": 31,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-16T14:54",
+              "debit": 6300000.0,
+              "kredit": 0.0,
+              "saldo": 12273965.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-16T14:54",
+              "debit": 63000.0,
+              "kredit": 0.0,
+              "saldo": 12273965.0
+            }
+          },
+          {
+            "baris_gt": 32,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-16T14:59",
+              "debit": 16903000.0,
+              "kredit": 0.0,
+              "saldo": 12104935.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-16T14:59",
+              "debit": 169030.0,
+              "kredit": 0.0,
+              "saldo": 12104935.0
+            }
+          },
+          {
+            "baris_gt": 33,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-16T14:59",
+              "debit": 290000.0,
+              "kredit": 0.0,
+              "saldo": 12102435.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-16T14:59",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 12102435.0
+            }
+          },
+          {
+            "baris_gt": 37,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-30T16:59",
+              "debit": 135000000.0,
+              "kredit": 0.0,
+              "saldo": 10832535.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-30T16:59",
+              "debit": 1350000.0,
+              "kredit": 0.0,
+              "saldo": 10832535.0
+            }
+          },
+          {
+            "baris_gt": 38,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-11-30T16:59",
+              "debit": 250000.0,
+              "kredit": 0.0,
+              "saldo": 10830035.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-11-30T16:59",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 10830035.0
+            }
+          }
+        ]
+      },
+      "bsi_07": {
+        "n_prediksi": 2,
+        "n_gt": 2,
+        "tp": 1,
+        "fp": 1,
+        "fn": 1,
+        "metode_cocok": "urutan",
+        "precision": 0.5,
+        "recall": 0.5,
+        "f1": 0.5,
+        "cer_keterangan": 0.0,
+        "kesalahan_keterangan": 0,
+        "karakter_keterangan": 52,
+        "benar_kolom": {
+          "waktu_transaksi": 2,
+          "debit": 1,
+          "kredit": 2,
+          "saldo": 2
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 1.0,
+          "debit": 0.5,
+          "kredit": 1.0,
+          "saldo": 1.0
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 1,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-12-02T01:27",
+              "debit": 1000000.0,
+              "kredit": 0.0,
+              "saldo": 10820035.0
+            },
+            "gt": {
+              "waktu_transaksi": "2026-12-02T01:27",
+              "debit": 10000.0,
+              "kredit": 0.0,
+              "saldo": 10820035.0
+            }
+          }
+        ]
+      },
+      "mandiri_06": {
+        "n_prediksi": 85,
+        "n_gt": 85,
+        "tp": 46,
+        "fp": 39,
+        "fn": 39,
+        "metode_cocok": "urutan",
+        "precision": 0.5411764705882353,
+        "recall": 0.5411764705882353,
+        "f1": 0.5411764705882353,
+        "cer_keterangan": 0.015752032520325202,
+        "kesalahan_keterangan": 62,
+        "karakter_keterangan": 3936,
+        "benar_kolom": {
+          "waktu_transaksi": 74,
+          "debit": 69,
+          "kredit": 73,
+          "saldo": 63
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.8705882352941177,
+          "debit": 0.8117647058823529,
+          "kredit": 0.8588235294117647,
+          "saldo": 0.7411764705882353
+        },
+        "baris_pred_tak_terpasang": [],
+        "baris_gt_tak_terpasang": [],
+        "salah": [
+          {
+            "baris_gt": 7,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-03",
+              "debit": 80000.0,
+              "kredit": 0.0,
+              "saldo": 1699778.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-03T10:00:55",
+              "debit": 80000.0,
+              "kredit": 0.0,
+              "saldo": 1699778.0
+            }
+          },
+          {
+            "baris_gt": 9,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-04",
+              "debit": 3500.0,
+              "kredit": 0.0,
+              "saldo": 1690778.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-04T10:17:31",
+              "debit": 3500.0,
+              "kredit": 0.0,
+              "saldo": 1690778.0
+            }
+          },
+          {
+            "baris_gt": 10,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-04",
+              "debit": 100000.0,
+              "kredit": 0.0,
+              "saldo": 1590778.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-04T10:17:31",
+              "debit": 100000.0,
+              "kredit": 0.0,
+              "saldo": 1590778.0
+            }
+          },
+          {
+            "baris_gt": 16,
+            "field": [
+              "debit",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-06T14:34:07",
+              "debit": 0.0,
+              "kredit": 96503.0,
+              "saldo": 1383275.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-06T14:34:07",
+              "debit": 96503.0,
+              "kredit": 0.0,
+              "saldo": 1383275.0
+            }
+          },
+          {
+            "baris_gt": 17,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-06T14:50:46",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 1332275.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-06T14:50:46",
+              "debit": 1000.0,
+              "kredit": 0.0,
+              "saldo": 1382275.0
+            }
+          },
+          {
+            "baris_gt": 20,
+            "field": [
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-07T13:39:06",
+              "debit": 635000.0,
+              "kredit": 0.0,
+              "saldo": 1254085.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-07T13:39:06",
+              "debit": 65000.0,
+              "kredit": 0.0,
+              "saldo": 1256085.0
+            }
+          },
+          {
+            "baris_gt": 21,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-08T01:47:27",
+              "debit": 317830.0,
+              "kredit": 0.0,
+              "saldo": 938555.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-08T01:47:27",
+              "debit": 317530.0,
+              "kredit": 0.0,
+              "saldo": 938555.0
+            }
+          },
+          {
+            "baris_gt": 23,
+            "field": [
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-08T11:34:29",
+              "debit": 0.0,
+              "kredit": 52000.06,
+              "saldo": 1065555.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-08T11:34:29",
+              "debit": 0.0,
+              "kredit": 52000.0,
+              "saldo": 1065555.0
+            }
+          },
+          {
+            "baris_gt": 24,
+            "field": [
+              "debit",
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-08T13:37:11",
+              "debit": 49000.0,
+              "kredit": 0.0,
+              "saldo": 1114355.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-08T13:37:11",
+              "debit": 0.0,
+              "kredit": 49000.0,
+              "saldo": 1114555.0
+            }
+          },
+          {
+            "baris_gt": 25,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-08T14:47:07",
+              "debit": 0.0,
+              "kredit": 42345.0,
+              "saldo": 1154700.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-08T14:47:07",
+              "debit": 0.0,
+              "kredit": 42345.0,
+              "saldo": 1156900.0
+            }
+          },
+          {
+            "baris_gt": 26,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-08T15:29:17",
+              "debit": 5000.0,
+              "kredit": 0.0,
+              "saldo": 1151700.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-08T15:29:17",
+              "debit": 5000.0,
+              "kredit": 0.0,
+              "saldo": 1151900.0
+            }
+          },
+          {
+            "baris_gt": 30,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-09T14:16:15",
+              "debit": 0.0,
+              "kredit": 32000.0,
+              "saldo": 1007400.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-09T14:18:15",
+              "debit": 0.0,
+              "kredit": 32000.0,
+              "saldo": 1007400.0
+            }
+          },
+          {
+            "baris_gt": 31,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-10T12:10:22",
+              "debit": 21000.0,
+              "kredit": 0.0,
+              "saldo": 9846400.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-10T12:10:22",
+              "debit": 21000.0,
+              "kredit": 0.0,
+              "saldo": 986400.0
+            }
+          },
+          {
+            "baris_gt": 32,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-10T16:59:21",
+              "debit": 500.0,
+              "kredit": 0.0,
+              "saldo": 935900.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-10T16:59:21",
+              "debit": 500.0,
+              "kredit": 0.0,
+              "saldo": 985900.0
+            }
+          },
+          {
+            "baris_gt": 33,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-10",
+              "debit": 83000.0,
+              "kredit": 0.0,
+              "saldo": 902900.9
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-10T16:59:21",
+              "debit": 83000.0,
+              "kredit": 0.0,
+              "saldo": 902900.0
+            }
+          },
+          {
+            "baris_gt": 34,
+            "field": [
+              "waktu_transaksi",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-04-10T18:15:28",
+              "debit": 0.0,
+              "kredit": 4379000.0,
+              "saldo": 1339900.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-10T18:15:28",
+              "debit": 0.0,
+              "kredit": 437000.0,
+              "saldo": 1339900.0
+            }
+          },
+          {
+            "baris_gt": 36,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-10T18:18:30",
+              "debit": 393300.0,
+              "kredit": 0.0,
+              "saldo": 744100.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-10T18:18:30",
+              "debit": 393300.0,
+              "kredit": 0.0,
+              "saldo": 944100.0
+            }
+          },
+          {
+            "baris_gt": 37,
+            "field": [
+              "waktu_transaksi"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-10T17:29:26",
+              "debit": 22000.0,
+              "kredit": 0.0,
+              "saldo": 922100.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-11T17:29:26",
+              "debit": 22000.0,
+              "kredit": 0.0,
+              "saldo": 922100.0
+            }
+          },
+          {
+            "baris_gt": 38,
+            "field": [
+              "waktu_transaksi",
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-10T22:52:35",
+              "debit": 38006.6,
+              "kredit": 0.0,
+              "saldo": 884100.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-11T22:52:35",
+              "debit": 38000.0,
+              "kredit": 0.0,
+              "saldo": 884100.0
+            }
+          },
+          {
+            "baris_gt": 41,
+            "field": [
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-12T12:39:40",
+              "debit": 0.0,
+              "kredit": 32000.6,
+              "saldo": 902660.06
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-12T12:39:40",
+              "debit": 0.0,
+              "kredit": 32000.0,
+              "saldo": 902600.0
+            }
+          },
+          {
+            "baris_gt": 44,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-13T02:38:22",
+              "debit": 12000.0,
+              "kredit": 0.0,
+              "saldo": 8134600.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-13T02:38:22",
+              "debit": 12000.0,
+              "kredit": 0.0,
+              "saldo": 813600.0
+            }
+          },
+          {
+            "baris_gt": 45,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-13T09:43:33",
+              "debit": 3000.0,
+              "kredit": 0.0,
+              "saldo": 8190600.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-13T09:43:33",
+              "debit": 3000.0,
+              "kredit": 0.0,
+              "saldo": 810600.0
+            }
+          },
+          {
+            "baris_gt": 46,
+            "field": [
+              "waktu_transaksi",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-01T12:47:16",
+              "debit": 6000.0,
+              "kredit": 0.0,
+              "saldo": 804400.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-13T12:47:16",
+              "debit": 6000.0,
+              "kredit": 0.0,
+              "saldo": 804600.0
+            }
+          },
+          {
+            "baris_gt": 49,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-14T12:36:31",
+              "debit": 70000.0,
+              "kredit": 0.0,
+              "saldo": 646500.06
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-14T12:36:31",
+              "debit": 70000.0,
+              "kredit": 0.0,
+              "saldo": 646500.0
+            }
+          },
+          {
+            "baris_gt": 51,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-14T18:04:47",
+              "debit": 2006000.0,
+              "kredit": 0.0,
+              "saldo": 443000.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-14T18:04:47",
+              "debit": 200000.0,
+              "kredit": 0.0,
+              "saldo": 443000.0
+            }
+          },
+          {
+            "baris_gt": 54,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-15T13:36:20",
+              "debit": 3000.0,
+              "kredit": 0.0,
+              "saldo": 326500.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-15T13:36:20",
+              "debit": 3000.0,
+              "kredit": 0.0,
+              "saldo": 386500.0
+            }
+          },
+          {
+            "baris_gt": 55,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-15T17:39:06",
+              "debit": 0.0,
+              "kredit": 200000.0,
+              "saldo": 584500.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-15T17:39:06",
+              "debit": 0.0,
+              "kredit": 200000.0,
+              "saldo": 586500.0
+            }
+          },
+          {
+            "baris_gt": 57,
+            "field": [
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-16T15:13:26",
+              "debit": 3000.9,
+              "kredit": 0.0,
+              "saldo": 530600.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-16T15:13:26",
+              "debit": 3000.0,
+              "kredit": 0.0,
+              "saldo": 580000.0
+            }
+          },
+          {
+            "baris_gt": 59,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-17T11:30:21",
+              "debit": 16000.0,
+              "kredit": 0.0,
+              "saldo": 566000.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-17T11:30:21",
+              "debit": 10000.0,
+              "kredit": 0.0,
+              "saldo": 566000.0
+            }
+          },
+          {
+            "baris_gt": 61,
+            "field": [
+              "debit",
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-17T14:52:00",
+              "debit": 0.0,
+              "kredit": 6000.0,
+              "saldo": 5497000.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-17T14:52:00",
+              "debit": 6000.0,
+              "kredit": 0.0,
+              "saldo": 549000.0
+            }
+          },
+          {
+            "baris_gt": 64,
+            "field": [
+              "debit",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-18T14:55:34",
+              "debit": 0.0,
+              "kredit": 26000.0,
+              "saldo": 482000.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-18T14:55:34",
+              "debit": 26000.0,
+              "kredit": 0.0,
+              "saldo": 482000.0
+            }
+          },
+          {
+            "baris_gt": 71,
+            "field": [
+              "debit",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-19T16:57:36",
+              "debit": 0.0,
+              "kredit": 2500.0,
+              "saldo": 178300.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-19T16:57:36",
+              "debit": 2500.0,
+              "kredit": 0.0,
+              "saldo": 178300.0
+            }
+          },
+          {
+            "baris_gt": 72,
+            "field": [
+              "debit",
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-19T16:57:36",
+              "debit": 0.0,
+              "kredit": 32500.0,
+              "saldo": 145800.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-19T16:57:36",
+              "debit": 32500.0,
+              "kredit": 0.0,
+              "saldo": 145800.0
+            }
+          },
+          {
+            "baris_gt": 73,
+            "field": [
+              "debit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-19T17:44:33",
+              "debit": 19900.0,
+              "kredit": 0.0,
+              "saldo": 135800.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-19T17:44:33",
+              "debit": 10000.0,
+              "kredit": 0.0,
+              "saldo": 135800.0
+            }
+          },
+          {
+            "baris_gt": 74,
+            "field": [
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-26T01:55:21",
+              "debit": 0.0,
+              "kredit": 92000.0,
+              "saldo": 227800.6
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-26T01:55:21",
+              "debit": 0.0,
+              "kredit": 92000.0,
+              "saldo": 227800.0
+            }
+          },
+          {
+            "baris_gt": 75,
+            "field": [
+              "kredit"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-26T02:08:26",
+              "debit": 0.0,
+              "kredit": 43000.06,
+              "saldo": 275800.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-26T02:08:26",
+              "debit": 0.0,
+              "kredit": 48000.0,
+              "saldo": 275800.0
+            }
+          },
+          {
+            "baris_gt": 80,
+            "field": [
+              "waktu_transaksi",
+              "debit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-27",
+              "debit": 600.0,
+              "kredit": 0.0,
+              "saldo": 148300.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-27T16:21:57",
+              "debit": 500.0,
+              "kredit": 0.0,
+              "saldo": 168300.0
+            }
+          },
+          {
+            "baris_gt": 81,
+            "field": [
+              "waktu_transaksi",
+              "debit",
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2026-04-27T16:21:57",
+              "debit": 0.0,
+              "kredit": 33000.0,
+              "saldo": 139300.9
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-27T16:21:57",
+              "debit": 33000.0,
+              "kredit": 0.0,
+              "saldo": 135300.0
+            }
+          },
+          {
+            "baris_gt": 82,
+            "field": [
+              "debit",
+              "kredit",
+              "saldo"
+            ],
+            "prediksi": {
+              "waktu_transaksi": "2025-04-28T21:36:35",
+              "debit": 0.0,
+              "kredit": 30000.0,
+              "saldo": 105360.0
+            },
+            "gt": {
+              "waktu_transaksi": "2025-04-28T21:36:35",
+              "debit": 30000.0,
+              "kredit": 0.0,
+              "saldo": 105300.0
+            }
+          }
+        ]
+      },
+      "mandiri_07": {
+        "n_prediksi": 73,
+        "n_gt": 74,
+        "tp": 29,
+        "fp": 44,
+        "fn": 45,
+        "metode_cocok": "kunci",
+        "precision": 0.3972602739726027,
+        "recall": 0.3918918918918919,
+        "f1": 0.39455782312925164,
+        "cer_keterangan": 0.022780832678711706,
+        "kesalahan_keterangan": 29,
+        "karakter_keterangan": 1273,
+        "benar_kolom": {
+          "waktu_transaksi": 29,
+          "debit": 29,
+          "kredit": 29,
+          "saldo": 29
+        },
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.3918918918918919,
+          "debit": 0.3918918918918919,
+          "kredit": 0.3918918918918919,
+          "saldo": 0.3918918918918919
+        },
+        "baris_pred_tak_terpasang": [
+          9,
+          11,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          28,
+          29,
+          31,
+          32,
+          35,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          59,
+          61,
+          65,
+          67,
+          68,
+          69,
+          73
+        ],
+        "baris_gt_tak_terpasang": [
+          9,
+          11,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          28,
+          29,
+          31,
+          32,
+          35,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          60,
+          62,
+          66,
+          68,
+          69,
+          70,
+          74
+        ],
+        "salah": []
+      }
+    },
+    "per_bank": {
+      "bca": {
+        "n_file": 2,
+        "tp": 66,
+        "fp": 83,
+        "fn": 85,
+        "precision": 0.4429530201342282,
+        "recall": 0.4370860927152318,
+        "f1": 0.44000000000000006,
+        "cer_keterangan": 0.13081328751431845,
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.4370860927152318,
+          "debit": 0.4370860927152318,
+          "kredit": 0.4370860927152318,
+          "saldo": 0.4370860927152318
+        }
+      },
+      "bni": {
+        "n_file": 2,
+        "tp": 20,
+        "fp": 33,
+        "fn": 33,
+        "precision": 0.37735849056603776,
+        "recall": 0.37735849056603776,
+        "f1": 0.3773584905660377,
+        "cer_keterangan": 0.030784508440913606,
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.5660377358490566,
+          "debit": 0.8301886792452831,
+          "kredit": 0.9056603773584906,
+          "saldo": 0.6792452830188679
+        }
+      },
+      "bri": {
+        "n_file": 2,
+        "tp": 182,
+        "fp": 7,
+        "fn": 7,
+        "precision": 0.9629629629629629,
+        "recall": 0.9629629629629629,
+        "f1": 0.9629629629629629,
+        "cer_keterangan": 0.010739712803185713,
+        "akurasi_kolom": {
+          "waktu_transaksi": 1.0,
+          "debit": 0.9682539682539683,
+          "kredit": 1.0,
+          "saldo": 0.9947089947089947
+        }
+      },
+      "bsi": {
+        "n_file": 2,
+        "tp": 24,
+        "fp": 16,
+        "fn": 16,
+        "precision": 0.6,
+        "recall": 0.6,
+        "f1": 0.6,
+        "cer_keterangan": 0.08148591971240264,
+        "akurasi_kolom": {
+          "waktu_transaksi": 1.0,
+          "debit": 0.6,
+          "kredit": 1.0,
+          "saldo": 1.0
+        }
+      },
+      "mandiri": {
+        "n_file": 2,
+        "tp": 75,
+        "fp": 83,
+        "fn": 84,
+        "precision": 0.47468354430379744,
+        "recall": 0.4716981132075472,
+        "f1": 0.47318611987381703,
+        "cer_keterangan": 0.01746976387022461,
+        "akurasi_kolom": {
+          "waktu_transaksi": 0.6477987421383647,
+          "debit": 0.6163522012578616,
+          "kredit": 0.6415094339622641,
+          "saldo": 0.5786163522012578
+        }
+      }
+    },
+    "total": {
+      "n_file": 10,
+      "tp": 367,
+      "fp": 222,
+      "fn": 225,
+      "precision": 0.6230899830220713,
+      "recall": 0.6199324324324325,
+      "f1": 0.6215071972904318,
+      "cer_keterangan": 0.044049387300408464,
+      "akurasi_kolom": {
+        "waktu_transaksi": 0.722972972972973,
+        "debit": 0.7010135135135135,
+        "kredit": 0.7516891891891891,
+        "saldo": 0.7128378378378378
+      }
+    }
+  }
+}

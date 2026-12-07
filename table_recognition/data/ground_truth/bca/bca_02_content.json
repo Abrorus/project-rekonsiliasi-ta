@@ -164,7 +164,7 @@
     {
       "row_index": 21,
       "waktu_transaksi": "2023-08-31",
-      "keterangan": "TRSF E-BANKING CR 3108/FTSCY/WS95051 505000000.00 CIOMAS",
+      "keterangan": "TRSF E-BANKING DB 3108/FTSCY/WS95051 505000000.00 CIOMAS",
       "debit": 0.0,
       "kredit": 505000000.0,
       "saldo": 1479620.71

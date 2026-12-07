@@ -1,0 +1,805 @@
+{
+  "file": "bri_06.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2026-11-01T22:26:06",
+      "keterangan": "6036050000000000#000000125715#ATM #TRFLA",
+      "debit": 0.0,
+      "kredit": 2300000.0,
+      "saldo": 2372007.0
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2026-11-01T22:32:54",
+      "keterangan": "Pembayaran BRIVA ke PT Dompet Anak Bangsa - 139740081257940571 - Gopay via BRImo",
+      "debit": 54133.0,
+      "kredit": 0.0,
+      "saldo": 2317874.0
+    },
+    {
+      "row_index": 3,
+      "waktu_transaksi": "2026-11-01T23:42:37",
+      "keterangan": "Pembayaran BRIVA ke SPayLater - 12408063675115618 - AXXXXXXXXXXXXH via BRImo",
+      "debit": 788375.0,
+      "kredit": 0.0,
+      "saldo": 1529499.0
+    },
+    {
+      "row_index": 4,
+      "waktu_transaksi": "2026-11-02T15:41:11",
+      "keterangan": "Transfer BI-Fast dari PT. BANK HANA - 12096060731 - Kayla Putri Maharani",
+      "debit": 0.0,
+      "kredit": 500000.0,
+      "saldo": 2029499.0
+    },
+    {
+      "row_index": 5,
+      "waktu_transaksi": "2026-11-02T15:50:51",
+      "keterangan": "Pembayaran QRIS SUPERINDO KJA QR 263",
+      "debit": 25140.0,
+      "kredit": 0.0,
+      "saldo": 2004359.0
+    },
+    {
+      "row_index": 6,
+      "waktu_transaksi": "2026-11-02T20:53:48",
+      "keterangan": "Pembayaran BRIVA ke PT Dompet Anak Bangsa - 139740081257940571 - Gopay via BRImo",
+      "debit": 1328156.0,
+      "kredit": 0.0,
+      "saldo": 676203.0
+    },
+    {
+      "row_index": 7,
+      "waktu_transaksi": "2026-11-02T22:24:05",
+      "keterangan": "QRIS244232211576#9360000210072485565",
+      "debit": 8000.0,
+      "kredit": 0.0,
+      "saldo": 668203.0
+    },
+    {
+      "row_index": 8,
+      "waktu_transaksi": "2026-11-02T22:40:56",
+      "keterangan": "QRISRNS244238598328#9360000210072485565",
+      "debit": 30000.0,
+      "kredit": 0.0,
+      "saldo": 638203.0
+    },
+    {
+      "row_index": 9,
+      "waktu_transaksi": "2026-11-03T00:11:59",
+      "keterangan": "QRISRNS244263237635#9360000210072485565",
+      "debit": 23000.0,
+      "kredit": 0.0,
+      "saldo": 615203.0
+    },
+    {
+      "row_index": 10,
+      "waktu_transaksi": "2026-11-03T11:57:16",
+      "keterangan": "QRISRNS244520060388#9360000210072485565",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 595203.0
+    },
+    {
+      "row_index": 11,
+      "waktu_transaksi": "2026-11-03T13:13:28",
+      "keterangan": "456022#523491447615#9360000215708386977",
+      "debit": 63400.0,
+      "kredit": 0.0,
+      "saldo": 531803.0
+    },
+    {
+      "row_index": 12,
+      "waktu_transaksi": "2026-11-03T17:41:05",
+      "keterangan": "QRISRNS244743969928#9360000210072485565",
+      "debit": 400000.0,
+      "kredit": 0.0,
+      "saldo": 131803.0
+    },
+    {
+      "row_index": 13,
+      "waktu_transaksi": "2026-11-04T00:23:30",
+      "keterangan": "456022#401932366824#9360000219568745124",
+      "debit": 14952.0,
+      "kredit": 0.0,
+      "saldo": 116851.0
+    },
+    {
+      "row_index": 14,
+      "waktu_transaksi": "2026-11-04T08:49:13",
+      "keterangan": "6036050000000000#000000418198#ATM #TRFLA",
+      "debit": 0.0,
+      "kredit": 1700000.0,
+      "saldo": 1816851.0
+    },
+    {
+      "row_index": 15,
+      "waktu_transaksi": "2026-11-04T12:46:58",
+      "keterangan": "Top Up Shopee 0812xxxx571 ABRXXXX SHOXXX via BRImo",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 1796851.0
+    },
+    {
+      "row_index": 16,
+      "waktu_transaksi": "2026-11-04T12:46:58",
+      "keterangan": "Top Up Shopee 0812xxxx571 ABRXXXX SHOXXX via BRImo",
+      "debit": 250.0,
+      "kredit": 0.0,
+      "saldo": 1796601.0
+    },
+    {
+      "row_index": 17,
+      "waktu_transaksi": "2026-11-04T18:52:24",
+      "keterangan": "Pembayaran QRIS NERO COFFEE AND BITES SURABAYA",
+      "debit": 31900.0,
+      "kredit": 0.0,
+      "saldo": 1764701.0
+    },
+    {
+      "row_index": 18,
+      "waktu_transaksi": "2026-11-04T19:15:42",
+      "keterangan": "Biaya SMS Notifikasi Sejumlah 3 Notifikasi",
+      "debit": 2250.0,
+      "kredit": 0.0,
+      "saldo": 1762451.0
+    },
+    {
+      "row_index": 19,
+      "waktu_transaksi": "2026-11-04T19:15:42",
+      "keterangan": "Biaya SMS Notifikasi Sejumlah 3 Notifikasi",
+      "debit": 2250.0,
+      "kredit": 0.0,
+      "saldo": 1760201.0
+    },
+    {
+      "row_index": 20,
+      "waktu_transaksi": "2026-11-05T00:08:09",
+      "keterangan": "456022#555953104725#9360000216085631282",
+      "debit": 35200.0,
+      "kredit": 0.0,
+      "saldo": 1725001.0
+    },
+    {
+      "row_index": 21,
+      "waktu_transaksi": "2026-11-05T11:31:22",
+      "keterangan": "QRIS245837533829#9360000210072485565",
+      "debit": 33000.0,
+      "kredit": 0.0,
+      "saldo": 1692001.0
+    },
+    {
+      "row_index": 22,
+      "waktu_transaksi": "2026-11-05T13:19:10",
+      "keterangan": "Transfer BI-Fast ke Bank Lain - 009137205512 - Irhab Faiz Hidayat",
+      "debit": 200000.0,
+      "kredit": 0.0,
+      "saldo": 1492001.0
+    },
+    {
+      "row_index": 23,
+      "waktu_transaksi": "2026-11-05T13:19:10",
+      "keterangan": "Transfer BI-Fast ke Bank Lain - 009137205512 - Irhab Faiz Hidayat",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1489501.0
+    },
+    {
+      "row_index": 24,
+      "waktu_transaksi": "2026-11-05T17:41:12",
+      "keterangan": "QRIS246087230647#9360000210072485565",
+      "debit": 289000.0,
+      "kredit": 0.0,
+      "saldo": 1200501.0
+    },
+    {
+      "row_index": 25,
+      "waktu_transaksi": "2026-11-05T17:51:35",
+      "keterangan": "QRIS246094937222#9360000210072485565",
+      "debit": 185000.0,
+      "kredit": 0.0,
+      "saldo": 1015501.0
+    },
+    {
+      "row_index": 26,
+      "waktu_transaksi": "2026-11-05T17:59:25",
+      "keterangan": "QRIS246100730933#9360000210072485565",
+      "debit": 189000.0,
+      "kredit": 0.0,
+      "saldo": 826501.0
+    },
+    {
+      "row_index": 27,
+      "waktu_transaksi": "2026-11-05T18:08:44",
+      "keterangan": "QRIS246107662394#9360000210072485565",
+      "debit": 179000.0,
+      "kredit": 0.0,
+      "saldo": 647501.0
+    },
+    {
+      "row_index": 28,
+      "waktu_transaksi": "2026-11-05T18:11:15",
+      "keterangan": "QRIS246109543863#9360000210072485565",
+      "debit": 189000.0,
+      "kredit": 0.0,
+      "saldo": 458501.0
+    },
+    {
+      "row_index": 29,
+      "waktu_transaksi": "2026-11-06T12:24:45",
+      "keterangan": "GoPay Bank Transfer ID2631019484137PYH",
+      "debit": 0.0,
+      "kredit": 455000.0,
+      "saldo": 913501.0
+    },
+    {
+      "row_index": 30,
+      "waktu_transaksi": "2026-11-06T12:37:39",
+      "keterangan": "QRISRNS246570112282#9360000210072485565",
+      "debit": 35000.0,
+      "kredit": 0.0,
+      "saldo": 878501.0
+    },
+    {
+      "row_index": 31,
+      "waktu_transaksi": "2026-11-06T14:43:36",
+      "keterangan": "QRISRNS246652354050#9360000210072485565",
+      "debit": 16000.0,
+      "kredit": 0.0,
+      "saldo": 862501.0
+    },
+    {
+      "row_index": 32,
+      "waktu_transaksi": "2026-11-06T23:23:33",
+      "keterangan": "Pembayaran BRIVA ke PT. Indonesia Comnets Plus - 1164510008104245 - DRS YOYOK CAHYO via BRImo",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 842501.0
+    },
+    {
+      "row_index": 33,
+      "waktu_transaksi": "2026-11-06T23:23:33",
+      "keterangan": "Pembayaran BRIVA ke PT. Indonesia Comnets Plus - 1164510008104245 - DRS YOYOK CAHYO via BRImo",
+      "debit": 1750.0,
+      "kredit": 0.0,
+      "saldo": 840751.0
+    },
+    {
+      "row_index": 34,
+      "waktu_transaksi": "2026-11-08T16:33:51",
+      "keterangan": "QRISRNS248023221345#9360000210072485565",
+      "debit": 16000.0,
+      "kredit": 0.0,
+      "saldo": 824751.0
+    },
+    {
+      "row_index": 35,
+      "waktu_transaksi": "2026-11-08T18:01:20",
+      "keterangan": "QRISRNS248075702741#9360000210072485565",
+      "debit": 24000.0,
+      "kredit": 0.0,
+      "saldo": 800751.0
+    },
+    {
+      "row_index": 36,
+      "waktu_transaksi": "2026-11-08T19:05:44",
+      "keterangan": "Biaya SMS Notifikasi Sejumlah 1 Notifikasi",
+      "debit": 750.0,
+      "kredit": 0.0,
+      "saldo": 800001.0
+    },
+    {
+      "row_index": 37,
+      "waktu_transaksi": "2026-11-09T00:19:01",
+      "keterangan": "456022#468087415992#9360000212526455928",
+      "debit": 49900.0,
+      "kredit": 0.0,
+      "saldo": 750101.0
+    },
+    {
+      "row_index": 38,
+      "waktu_transaksi": "2026-11-09T22:04:22",
+      "keterangan": "QRISRNS248896606554#9360000210072485565",
+      "debit": 16000.0,
+      "kredit": 0.0,
+      "saldo": 734101.0
+    },
+    {
+      "row_index": 39,
+      "waktu_transaksi": "2026-11-10T09:49:41",
+      "keterangan": "QRISRNS249094817290#9360000210072485565",
+      "debit": 21500.0,
+      "kredit": 0.0,
+      "saldo": 712601.0
+    },
+    {
+      "row_index": 40,
+      "waktu_transaksi": "2026-11-11T14:39:46",
+      "keterangan": "QRISRNS249999552615#9360000210072485565",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 692601.0
+    },
+    {
+      "row_index": 41,
+      "waktu_transaksi": "2026-11-11T21:37:00",
+      "keterangan": "QRISRNS250277893931#9360000210072485565",
+      "debit": 57500.0,
+      "kredit": 0.0,
+      "saldo": 635101.0
+    },
+    {
+      "row_index": 42,
+      "waktu_transaksi": "2026-11-12T05:18:18",
+      "keterangan": "456042#271946764488#9360000213620288827",
+      "debit": 19900.0,
+      "kredit": 0.0,
+      "saldo": 615201.0
+    },
+    {
+      "row_index": 43,
+      "waktu_transaksi": "2026-11-12T07:36:41",
+      "keterangan": "QRISRNS250406887705#9360000210072485565",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 610201.0
+    },
+    {
+      "row_index": 44,
+      "waktu_transaksi": "2026-11-12T10:43:35",
+      "keterangan": "Transfer BI-Fast ke BANK CENTRAL ASIA - 8725152741 - Meriana Megawati",
+      "debit": 87000.0,
+      "kredit": 0.0,
+      "saldo": 523201.0
+    },
+    {
+      "row_index": 45,
+      "waktu_transaksi": "2026-11-12T10:43:35",
+      "keterangan": "Transfer BI-Fast ke BANK CENTRAL ASIA - 8725152741 - Meriana Megawati",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 520701.0
+    },
+    {
+      "row_index": 46,
+      "waktu_transaksi": "2026-11-12T13:14:15",
+      "keterangan": "QRIS250609207121#9360000210072485565",
+      "debit": 14000.0,
+      "kredit": 0.0,
+      "saldo": 506701.0
+    },
+    {
+      "row_index": 47,
+      "waktu_transaksi": "2026-11-13T01:43:43",
+      "keterangan": "Top Up Gopay 0821xxxx903 via BRImo",
+      "debit": 15000.0,
+      "kredit": 0.0,
+      "saldo": 491701.0
+    },
+    {
+      "row_index": 48,
+      "waktu_transaksi": "2026-11-13T01:43:43",
+      "keterangan": "Top Up Gopay 0821xxxx903 via BRImo",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 490701.0
+    },
+    {
+      "row_index": 49,
+      "waktu_transaksi": "2026-11-13T01:49:15",
+      "keterangan": "QRISRNS250981885247#9360000210072485565",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 470701.0
+    },
+    {
+      "row_index": 50,
+      "waktu_transaksi": "2026-11-13T10:30:41",
+      "keterangan": "QRISRNS251144595574#9360000210072485565",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 420701.0
+    },
+    {
+      "row_index": 51,
+      "waktu_transaksi": "2026-11-13T11:42:16",
+      "keterangan": "QRIS251189006098#9360000210072485565",
+      "debit": 33000.0,
+      "kredit": 0.0,
+      "saldo": 387701.0
+    },
+    {
+      "row_index": 52,
+      "waktu_transaksi": "2026-11-14T04:30:01",
+      "keterangan": "456042#478592306062#9360000216365871376",
+      "debit": 13000.0,
+      "kredit": 0.0,
+      "saldo": 374701.0
+    },
+    {
+      "row_index": 53,
+      "waktu_transaksi": "2026-11-14T21:20:33",
+      "keterangan": "Pembayaran QRIS NERO COFFEE AND BITES SURABAYA",
+      "debit": 31900.0,
+      "kredit": 0.0,
+      "saldo": 342801.0
+    },
+    {
+      "row_index": 54,
+      "waktu_transaksi": "2026-11-15T00:15:34",
+      "keterangan": "QRIS252220043692#9360000210072485565",
+      "debit": 23000.0,
+      "kredit": 0.0,
+      "saldo": 319801.0
+    },
+    {
+      "row_index": 55,
+      "waktu_transaksi": "2026-11-16T23:33:23",
+      "keterangan": "QRIS253430103757#9360000210072485565",
+      "debit": 53000.0,
+      "kredit": 0.0,
+      "saldo": 266801.0
+    },
+    {
+      "row_index": 56,
+      "waktu_transaksi": "2026-11-18T00:41:07",
+      "keterangan": "QRISRNS254073204566#9360000210072485565",
+      "debit": 70000.0,
+      "kredit": 0.0,
+      "saldo": 196801.0
+    },
+    {
+      "row_index": 57,
+      "waktu_transaksi": "2026-11-18T00:42:22",
+      "keterangan": "6048201918897822#081002078149#ATM #TRFLA",
+      "debit": 0.0,
+      "kredit": 35000.0,
+      "saldo": 231801.0
+    },
+    {
+      "row_index": 58,
+      "waktu_transaksi": "2026-11-19T16:51:49",
+      "keterangan": "QRISRNS255086967364#9360000210072485565",
+      "debit": 80500.0,
+      "kredit": 0.0,
+      "saldo": 151301.0
+    },
+    {
+      "row_index": 59,
+      "waktu_transaksi": "2026-11-19T17:01:14",
+      "keterangan": "GoPay Bank Transfer ID263233607293153C",
+      "debit": 0.0,
+      "kredit": 40000.0,
+      "saldo": 191301.0
+    },
+    {
+      "row_index": 60,
+      "waktu_transaksi": "2026-11-19T21:30:45",
+      "keterangan": "QRISRNS255260992560#9360000210072485565",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 186301.0
+    },
+    {
+      "row_index": 61,
+      "waktu_transaksi": "2026-11-20T15:54:45",
+      "keterangan": "QRISRNS255690442287#9360000210072485565",
+      "debit": 24000.0,
+      "kredit": 0.0,
+      "saldo": 162301.0
+    },
+    {
+      "row_index": 62,
+      "waktu_transaksi": "2026-11-20T21:00:14",
+      "keterangan": "6036050000000000#000000185843#ATM #TRFLA",
+      "debit": 0.0,
+      "kredit": 1300000.0,
+      "saldo": 1462301.0
+    },
+    {
+      "row_index": 63,
+      "waktu_transaksi": "2026-11-21T00:30:04",
+      "keterangan": "QRISRNS255966080698#9360000210072485565",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 1412301.0
+    },
+    {
+      "row_index": 64,
+      "waktu_transaksi": "2026-11-21T01:44:43",
+      "keterangan": "QRISRNS255976265573#9360000210072485565",
+      "debit": 30000.0,
+      "kredit": 0.0,
+      "saldo": 1382301.0
+    },
+    {
+      "row_index": 65,
+      "waktu_transaksi": "2026-11-21T01:58:25",
+      "keterangan": "QRISRNS255977672046#9360000210072485565",
+      "debit": 36000.0,
+      "kredit": 0.0,
+      "saldo": 1346301.0
+    },
+    {
+      "row_index": 66,
+      "waktu_transaksi": "2026-11-21T17:18:21",
+      "keterangan": "Transfer BI-Fast ke BANK MANDIRI (PERSERO), PT - 1410024870255 - Naufatuzaki Auliazah",
+      "debit": 39000.0,
+      "kredit": 0.0,
+      "saldo": 1307301.0
+    },
+    {
+      "row_index": 67,
+      "waktu_transaksi": "2026-11-21T17:18:21",
+      "keterangan": "Transfer BI-Fast ke BANK MANDIRI (PERSERO), PT - 1410024870255 - Naufatuzaki Auliazah",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1304801.0
+    },
+    {
+      "row_index": 68,
+      "waktu_transaksi": "2026-11-21T22:43:40",
+      "keterangan": "QRISRNS256555926671#9360000210072485565",
+      "debit": 37000.0,
+      "kredit": 0.0,
+      "saldo": 1267801.0
+    },
+    {
+      "row_index": 69,
+      "waktu_transaksi": "2026-11-22T00:14:10",
+      "keterangan": "456022#789851775719#9360000215789074302",
+      "debit": 36100.0,
+      "kredit": 0.0,
+      "saldo": 1231701.0
+    },
+    {
+      "row_index": 70,
+      "waktu_transaksi": "2026-11-22T23:27:26",
+      "keterangan": "Pembayaran QRIS NERO COFFEE AND BITES SURABAYA",
+      "debit": 31900.0,
+      "kredit": 0.0,
+      "saldo": 1199801.0
+    },
+    {
+      "row_index": 71,
+      "waktu_transaksi": "2026-11-22T23:31:05",
+      "keterangan": "Transfer BI-Fast dari Bank Lain - 901918897822 - Adiiba Putri Hanifah",
+      "debit": 0.0,
+      "kredit": 19000.0,
+      "saldo": 1218801.0
+    },
+    {
+      "row_index": 72,
+      "waktu_transaksi": "2026-11-23T02:21:29",
+      "keterangan": "456022#967950484570#9360000211369405396",
+      "debit": 53000.0,
+      "kredit": 0.0,
+      "saldo": 1165801.0
+    },
+    {
+      "row_index": 73,
+      "waktu_transaksi": "2026-11-23T14:38:40",
+      "keterangan": "Top Up Gopay 0812xxxx571 via BRImo",
+      "debit": 86000.0,
+      "kredit": 0.0,
+      "saldo": 1079801.0
+    },
+    {
+      "row_index": 74,
+      "waktu_transaksi": "2026-11-23T14:38:40",
+      "keterangan": "Top Up Gopay 0812xxxx571 via BRImo",
+      "debit": 1000.0,
+      "kredit": 0.0,
+      "saldo": 1078801.0
+    },
+    {
+      "row_index": 75,
+      "waktu_transaksi": "2026-11-23T22:29:56",
+      "keterangan": "Pembayaran QRIS NERO COFFEE AND BITES SURABAYA",
+      "debit": 62700.0,
+      "kredit": 0.0,
+      "saldo": 1016101.0
+    },
+    {
+      "row_index": 76,
+      "waktu_transaksi": "2026-11-23T22:34:12",
+      "keterangan": "Transfer BI-Fast ke Bank Lain - 901918897822 - Adiiba Putri Hanifah",
+      "debit": 250000.0,
+      "kredit": 0.0,
+      "saldo": 766101.0
+    },
+    {
+      "row_index": 77,
+      "waktu_transaksi": "2026-11-23T22:34:12",
+      "keterangan": "Transfer BI-Fast ke Bank Lain - 901918897822 - Adiiba Putri Hanifah",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 763601.0
+    },
+    {
+      "row_index": 78,
+      "waktu_transaksi": "2026-11-24T19:01:07",
+      "keterangan": "Biaya SMS Notifikasi Sejumlah 1 Notifikasi",
+      "debit": 750.0,
+      "kredit": 0.0,
+      "saldo": 762851.0
+    },
+    {
+      "row_index": 79,
+      "waktu_transaksi": "2026-11-25T01:00:57",
+      "keterangan": "456022#801615251910#9360000213498484177",
+      "debit": 12500.0,
+      "kredit": 0.0,
+      "saldo": 750351.0
+    },
+    {
+      "row_index": 80,
+      "waktu_transaksi": "2026-11-25T13:26:00",
+      "keterangan": "Transfer BI-Fast dari Bank Lain - 901918897822 - Adiiba Putri Hanifah",
+      "debit": 0.0,
+      "kredit": 12500.0,
+      "saldo": 762851.0
+    },
+    {
+      "row_index": 81,
+      "waktu_transaksi": "2026-11-25T14:27:00",
+      "keterangan": "QRISRNS258692048215#9360000210072485565",
+      "debit": 59500.0,
+      "kredit": 0.0,
+      "saldo": 703351.0
+    },
+    {
+      "row_index": 82,
+      "waktu_transaksi": "2026-11-25T19:28:25",
+      "keterangan": "QRISRNS258902290396#9360000210072485565",
+      "debit": 25000.0,
+      "kredit": 0.0,
+      "saldo": 678351.0
+    },
+    {
+      "row_index": 83,
+      "waktu_transaksi": "2026-11-26T01:08:59",
+      "keterangan": "QRISRNS259042591290#9360000210072485565",
+      "debit": 18000.0,
+      "kredit": 0.0,
+      "saldo": 660351.0
+    },
+    {
+      "row_index": 84,
+      "waktu_transaksi": "2026-11-26T03:25:30",
+      "keterangan": "QRISRNS259055602730#9360000210072485565",
+      "debit": 21900.0,
+      "kredit": 0.0,
+      "saldo": 638451.0
+    },
+    {
+      "row_index": 85,
+      "waktu_transaksi": "2026-11-26T14:00:43",
+      "keterangan": "QRISRNS259339050675#9360000210072485565",
+      "debit": 18000.0,
+      "kredit": 0.0,
+      "saldo": 620451.0
+    },
+    {
+      "row_index": 86,
+      "waktu_transaksi": "2026-11-26T23:17:43",
+      "keterangan": "Pembayaran QRIS Kopi Kenangan QR BRI 1 1",
+      "debit": 28000.0,
+      "kredit": 0.0,
+      "saldo": 592451.0
+    },
+    {
+      "row_index": 87,
+      "waktu_transaksi": "2026-11-27T01:10:53",
+      "keterangan": "Pembayaran QRIS COLD N BREW GUBENG",
+      "debit": 78000.0,
+      "kredit": 0.0,
+      "saldo": 514451.0
+    },
+    {
+      "row_index": 88,
+      "waktu_transaksi": "2026-11-27T01:10:56",
+      "keterangan": "Transfer BI-Fast dari Bank Lain - 901918897822 - Adiiba Putri Hanifah",
+      "debit": 0.0,
+      "kredit": 40000.0,
+      "saldo": 554451.0
+    },
+    {
+      "row_index": 89,
+      "waktu_transaksi": "2026-11-27T05:18:00",
+      "keterangan": "QRISRNS259694695949#9360000210072485565",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 504451.0
+    },
+    {
+      "row_index": 90,
+      "waktu_transaksi": "2026-11-27T05:22:50",
+      "keterangan": "QRISRNS259695616898#9360000210072485565",
+      "debit": 24000.0,
+      "kredit": 0.0,
+      "saldo": 480451.0
+    },
+    {
+      "row_index": 91,
+      "waktu_transaksi": "2026-11-27T18:24:25",
+      "keterangan": "QRISRNS260132827741#9360000210072485565",
+      "debit": 18500.0,
+      "kredit": 0.0,
+      "saldo": 461951.0
+    },
+    {
+      "row_index": 92,
+      "waktu_transaksi": "2026-11-28T11:45:37",
+      "keterangan": "QRISRNS260514654159#9360000210072485565",
+      "debit": 60550.0,
+      "kredit": 0.0,
+      "saldo": 401401.0
+    },
+    {
+      "row_index": 93,
+      "waktu_transaksi": "2026-11-28T11:50:35",
+      "keterangan": "QRISRNS260517596798#9360000210072485565",
+      "debit": 40000.0,
+      "kredit": 0.0,
+      "saldo": 361401.0
+    },
+    {
+      "row_index": 94,
+      "waktu_transaksi": "2026-11-28T18:26:25",
+      "keterangan": "Transfer BI-Fast ke BANK CENTRAL ASIA - 8725152741 - Meriana Megawati",
+      "debit": 64000.0,
+      "kredit": 0.0,
+      "saldo": 297401.0
+    },
+    {
+      "row_index": 95,
+      "waktu_transaksi": "2026-11-28T18:26:25",
+      "keterangan": "Transfer BI-Fast ke BANK CENTRAL ASIA - 8725152741 - Meriana Megawati",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 294901.0
+    },
+    {
+      "row_index": 96,
+      "waktu_transaksi": "2026-11-29T00:37:39",
+      "keterangan": "Pembayaran QRIS NERO COFFEE AND BITES SURABAYA",
+      "debit": 31900.0,
+      "kredit": 0.0,
+      "saldo": 263001.0
+    },
+    {
+      "row_index": 97,
+      "waktu_transaksi": "2026-11-29T02:52:32",
+      "keterangan": "QRISRNS260942040463#9360000210072485565",
+      "debit": 32000.0,
+      "kredit": 0.0,
+      "saldo": 231001.0
+    },
+    {
+      "row_index": 98,
+      "waktu_transaksi": "2026-11-29T03:26:45",
+      "keterangan": "456022#326074710191#9360000219448092051",
+      "debit": 22700.0,
+      "kredit": 0.0,
+      "saldo": 208301.0
+    },
+    {
+      "row_index": 99,
+      "waktu_transaksi": "2026-11-30T17:45:10",
+      "keterangan": "Pembayaran QRIS SATE PAK KURDI",
+      "debit": 31000.0,
+      "kredit": 0.0,
+      "saldo": 177301.0
+    },
+    {
+      "row_index": 100,
+      "waktu_transaksi": "2026-11-30T17:49:55",
+      "keterangan": "QRIS261975383694#9360000210072485565",
+      "debit": 17000.0,
+      "kredit": 0.0,
+      "saldo": 160301.0
+    }
+  ]
+}

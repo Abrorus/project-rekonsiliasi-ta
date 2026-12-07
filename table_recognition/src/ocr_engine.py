@@ -9,6 +9,7 @@ import cv2
 import numpy as np
 import pytesseract
 
+from src.scan_parse import parse_jam
 from src.scan_preprocess import siapkan_halaman, hapus_garis
 
 LANG = "ind+eng"
@@ -34,10 +35,10 @@ def _stop_bca(w):
 
 
 def _stop_bri(w):
-    for x in w:
-        if _k(x["t"]) == "awal":
-            return x["y"] - 5
-    return None
+    """Batas bawah tabel BRI: ringkasan 'Saldo Awal' (halaman akhir) atau teks kaki halaman."""
+    ys = [x["y"] - 5 for x in w if _k(x["t"]) == "awal"]
+    ys += [x["y"] - 10 for x in w if _k(x["t"]).startswith(("mafir", "created"))]
+    return min(ys) if ys else None
 
 
 LAYOUT = {
@@ -76,6 +77,11 @@ LAYOUT = {
 
 
 # ------------------------------------------------------------------ kata & garis
+def _wl_cfg(wl):
+    """Argumen whitelist tanpa spasi/kutip (aman untuk shlex di Windows)."""
+    return f"-c tessedit_char_whitelist={wl.replace(' ', '')}" if wl else ""
+
+
 def kata(gray, psm=6, lang=LANG):
     d = pytesseract.image_to_data(gray, lang=lang, config=f"--psm {psm}",
                                   output_type=pytesseract.Output.DICT)
@@ -134,13 +140,15 @@ def garis_teks(gray, x0, x1, y0, y1, pecah=True):
     return _pecah_ganda(r) if pecah else r
 
 
-def ocr_potong(gray, x0, x1, y0, y1, psm=6, wl=None, skala=3.0, lang=LANG):
+def ocr_potong(gray, x0, x1, y0, y1, psm=6, wl=None, skala=3.0, lang=LANG, biner=False):
     c = gray[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)]
     if c.size == 0:
         return ""
     c = cv2.resize(c, None, fx=skala, fy=skala, interpolation=cv2.INTER_CUBIC)
+    if biner:
+        c = cv2.threshold(c, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
     c = cv2.copyMakeBorder(c, 15, 15, 15, 15, cv2.BORDER_CONSTANT, value=255)
-    cfg = f"--psm {psm}" + (f' -c tessedit_char_whitelist="{wl}"' if wl else "")
+    cfg = f"--psm {psm} {_wl_cfg(wl)}".strip()
     return " ".join(pytesseract.image_to_string(c, lang=lang, config=cfg).split())
 
 
@@ -152,30 +160,55 @@ def _jam_valid(t):
 VARIAN = [(2.0, "bin"), (3.0, "bin"), (2.0, "g")]
 
 
+def _hasil_varian(c0, wl, varian, psm=7):
+    """OCR satu garis pada tiap varian (skala, mode: bin=Otsu, ada=adaptif, g=abu-abu); satu string per varian."""
+    out = []
+    for sk, mode in varian:
+        c = cv2.resize(c0, None, fx=sk, fy=sk, interpolation=cv2.INTER_CUBIC)
+        if mode == "bin":
+            c = cv2.threshold(c, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
+        elif mode == "ada":
+            c = cv2.adaptiveThreshold(c, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 15)
+        c = cv2.copyMakeBorder(c, 15, 15, 15, 15, cv2.BORDER_CONSTANT, value=255)
+        try:
+            t = "".join(pytesseract.image_to_string(
+                c, lang="eng", config=f"--psm {psm} {_wl_cfg(wl)}").split())
+        except pytesseract.TesseractError:
+            t = ""
+        out.append(t)
+    return out
+
+
 def ocr_multi(gray, x0, x1, y0, y1, wl, varian=VARIAN, psm=7):
     """Hasil OCR satu garis dari beberapa varian (skala/binarisasi); string kosong dibuang, duplikat digabung."""
     c0 = gray[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)]
     out = []
     if c0.size == 0:
         return out
-    for sk, mode in varian:
-        c = cv2.resize(c0, None, fx=sk, fy=sk, interpolation=cv2.INTER_CUBIC)
-        if mode == "bin":
-            c = cv2.threshold(c, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
-        c = cv2.copyMakeBorder(c, 15, 15, 15, 15, cv2.BORDER_CONSTANT, value=255)
-        try:
-            t = "".join(pytesseract.image_to_string(
-                c, lang="eng", config=f'--psm {psm} -c tessedit_char_whitelist="{wl}"').split())
-        except pytesseract.TesseractError:
-            t = ""
+    for t in _hasil_varian(c0, wl, varian, psm):
         if t and t not in out:
             out.append(t)
     return out
 
 
+VARIAN_JAM = [(2.0, "bin"), (3.0, "bin"), (4.0, "bin"), (2.0, "g"), (3.0, "g"), (4.0, "g"), (3.0, "ada")]
+
+
 def ocr_waktu_multi(gray, x0, x1, y0, y1):
-    obs = ocr_multi(gray, x0, x1, y0, y1, WL_WAKTU, [(2.0, "bin"), (3.0, "g"), (3.0, "bin")])
-    return [t for t in obs if _jam_valid(t)] + [t for t in obs if not _jam_valid(t)]
+    """Jam dari 7 varian OCR, diurutkan menurut suara terbanyak (seri: varian lebih awal); jam valid dahulu."""
+    c0 = gray[max(0, int(y0)):int(y1), max(0, int(x0)):int(x1)]
+    if c0.size == 0:
+        return []
+    mentah = _hasil_varian(c0, WL_WAKTU, VARIAN_JAM)
+    suara, wakil = {}, {}
+    for t in mentah:
+        j = parse_jam(t)
+        if j is not None:
+            suara[j] = suara.get(j, 0) + 1
+            wakil.setdefault(j, t)
+    valid = [wakil[j] for j in sorted(suara, key=lambda k: -suara[k])]
+    sisa = [t for t in mentah if t and parse_jam(t) is None and t not in valid]
+    return valid + list(dict.fromkeys(sisa))
 
 
 def garis_utama(gray, x0, x1, y0, y1):
@@ -355,6 +388,7 @@ def baca_halaman(img_bgr, bank, h_prev=None, words=None, esc=1.0):
         for k, t in enumerate(tops):
             bot = tops[k + 1] - 6 if k + 1 < len(tops) else y_end
             pita.append((t - 6, bot))
+        pita[-1] = (pita[-1][0], _potong_kaki(gray, x, pita[-1], tops))
     baris = []
     for k, i in enumerate(awal):
         top, bot = pita[k]
@@ -373,7 +407,7 @@ def baca_halaman(img_bgr, bank, h_prev=None, words=None, esc=1.0):
             r["tanggal"] = obs[0] if obs else ""
         elif bank == "bsi":
             obs = []
-            for sk, mode in ((2.0, "bin"), (3.0, "g")):
+            for sk in (2.0, 3.0):
                 t = ocr_potong(gray, *x["tg"], top, bot, psm=6, wl="0123456789-. ", skala=sk, lang="eng")
                 if t and t not in obs:
                     obs.append(t)
@@ -390,6 +424,22 @@ def baca_halaman(img_bgr, bank, h_prev=None, words=None, esc=1.0):
             r[kk + "_obs"] = obs
         baris.append(r)
     return baris, dict(header=True, sudut=sudut, h=h, gray=gray, words=w, y_header=y_hdr)
+
+
+def _potong_kaki(gray, x, pita, tops, faktor=1.3):
+    """Batas bawah baris terakhir: berhenti di celah kosong besar (sebelum teks kaki halaman)."""
+    top, bot = pita
+    pitch = float(np.median(np.diff(tops))) if len(tops) > 1 else 60.0
+    kiri = min(v[0] for v in x.values())
+    garis = garis_teks(gray, kiri, gray.shape[1] - 5, top, bot, pecah=False)
+    if not garis:
+        return bot
+    akhir = garis[0][1]
+    for a, b in garis[1:]:
+        if a - akhir > faktor * pitch:
+            break
+        akhir = b
+    return min(bot, akhir + 8)
 
 
 def teks_halaman(gray, y0=0, y1=None, psm=6, skala=1.5):

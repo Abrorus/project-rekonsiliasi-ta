@@ -1,0 +1,4212 @@
+[
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-01",
+    "keterangan": "TRSF E-BANKING CR 0108/FTSCY/WS95051 248631850.00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 248631850.0,
+    "saldo": 248996570.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-01",
+    "keterangan": "TRSF E-BANKING DB 0108/FTSCY/WS95051 248000000.00 I MADE RUMADIA",
+    "debit": 248000000.0,
+    "kredit": 0.0,
+    "saldo": 996570.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-01",
+    "keterangan": "SETORAN TUNAI 0465 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 520716650.0,
+    "saldo": 521713220.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-02",
+    "keterangan": "TRSF E-BANKING DB 0208/FTSCY/WS95051 521000000.00 BAREKA LINTAS INDO",
+    "debit": 521000000.0,
+    "kredit": 0.0,
+    "saldo": 713220.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-07",
+    "keterangan": "TRSF E-BANKING CR 0708/FTSCY/WS95051 566742996.00 daging ayam PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 566742996.0,
+    "saldo": 567456216.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-07",
+    "keterangan": "TRSF E-BANKING DB 0708/FTLLG/0000100 0080017PT. BANK MA TRANSFER VIA LLG REF NO PPU =NWWV PT Bina Usaha Sant",
+    "debit": 566742996.0,
+    "kredit": 0.0,
+    "saldo": 713220.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-07",
+    "keterangan": "BA JASA E-BANKING 0708/DMCHG/0000100 BIAYA TRANSFER SME",
+    "debit": 2900.0,
+    "kredit": 0.0,
+    "saldo": 710320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-09",
+    "keterangan": "TRSF E-BANKING CR 0908/FTSCY/WS95051 1392230.00 BERKAH MITRA",
+    "debit": 0.0,
+    "kredit": 1392230.0,
+    "saldo": 2102550.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-09",
+    "keterangan": "BYR VIA E-BANKING 09/08 WSID95051 PENERIMAAN NEGARA 027809492851037",
+    "debit": 1392230.0,
+    "kredit": 0.0,
+    "saldo": 710320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "TRSF E-BANKING CR 2508/FTSCY/WS95051 284183955.00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 284183955.0,
+    "saldo": 284894275.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "TRSF E-BANKING DB 2508/FTSCY/WS95051 284183955.00 SENTOT PRABOWO",
+    "debit": 284183955.0,
+    "kredit": 0.0,
+    "saldo": 710320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "ND-BIAYA TOLAKAN 8160",
+    "debit": 25000.0,
+    "kredit": 0.0,
+    "saldo": 685320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "TRSF E-BANKING CR 2508/FTSCY/WS95051 288586623.00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 288586623.0,
+    "saldo": 289271943.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "TRSF E-BANKING DB 2508/FTSCY/WS95051 288586623.00 I WAYAN SUWEDEN",
+    "debit": 288586623.0,
+    "kredit": 0.0,
+    "saldo": 685320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "TRSF E-BANKING CR 2508/FTSCY/WS95051 15500000.00 NI LUH WIRANTINI",
+    "debit": 0.0,
+    "kredit": 15500000.0,
+    "saldo": 16185320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "SWITCHING DB KE 009 - DARBE JAYA ABADI /KBB",
+    "debit": 15500000.0,
+    "kredit": 0.0,
+    "saldo": 685320.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-25",
+    "keterangan": "SWITCHING DB TRANSFER KE 009 - DARBE JAYA ABADI /KBB",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 678820.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-28",
+    "keterangan": "ND-BIAYA TOLAKAN 8160",
+    "debit": 25000.0,
+    "kredit": 0.0,
+    "saldo": 653820.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-31",
+    "keterangan": "SETORAN TUNAI 0465 PANCA BERSAUDARA TUS 23",
+    "debit": 0.0,
+    "kredit": 522956650.0,
+    "saldo": 523610470.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-31",
+    "keterangan": "TRSF E-BANKING DB 3108/FTSCY/WS95051 17130850.00 DANANJAYA",
+    "debit": 17130850.0,
+    "kredit": 0.0,
+    "saldo": 506479620.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-31",
+    "keterangan": "TRSF E-BANKING DB 3108/FTSCY/WS95051 505000000 .00 CIOMAS",
+    "debit": 505000000.0,
+    "kredit": 0.0,
+    "saldo": 1479620.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-31",
+    "keterangan": "TRSF E-BANKING DB 3108/FTCCY/WS95051 10.00 pengisian saldo min DARBE JAYA ABADI P",
+    "debit": 152500.0,
+    "kredit": 0.0,
+    "saldo": 1327120.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-31",
+    "keterangan": "TRSF E-BANKING CR 3108/FTSCY/WS95051 500000000 .00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 500000000.0,
+    "saldo": 501327120.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_02.pdf",
+    "waktu_transaksi": "2023-08-31",
+    "keterangan": "BIAYA ADM",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 501297120.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "TRSF E-BANKING CR 0112/FTSCY/wS 31840C KELANA MAKMUR",
+    "debit": 0.0,
+    "kredit": 31840000.0,
+    "saldo": 32324600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "TRSF E-BANKING CR 0112/FTSCY/wS 3573267 AMERTHA JAYA",
+    "debit": 0.0,
+    "kredit": 357326726.0,
+    "saldo": 389651326.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "BI-FAST DB BIF TRANSFER 008 GUNTUR CENTRA KBB",
+    "debit": 247627400.0,
+    "kredit": 0.0,
+    "saldo": 142023926.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "BI-FAST DB BIF BIAYA TXh 008 GUNTUR CENTRA KBB",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 142021426.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "BI-FAST DB BIF TRANSFER 008 GUNTUR CENTRA KBB",
+    "debit": 29699326.0,
+    "kredit": 0.0,
+    "saldo": 112322100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "BI-FAST DB BIF BIAYA TXh 008 GUNTUR CENTRA KBB",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 112319600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "TRSF E-BANKING DB 0112/FTSCY/WS 30000C Ciciln part DUTA SELARAS",
+    "debit": 30000000.0,
+    "kredit": 0.0,
+    "saldo": 82319600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "BI-FAST DB BIF TRANSFER 008 BINA USAHA SA KBB",
+    "debit": 50000000.0,
+    "kredit": 0.0,
+    "saldo": 32319600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "BI-FAST DB BIF BIAYA TXh 008 BINA USAHA SA KBB",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 32317100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-01",
+    "keterangan": "TRSF E-BANKING DB 0112/FTSCY/wS 31840C SENTOT PRABOh",
+    "debit": 31840000.0,
+    "kredit": 0.0,
+    "saldo": 477100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-02",
+    "keterangan": "TRSF E-BANKING CR 0212/FTSCY/wS 577100 MAJU MAPAN BA",
+    "debit": 0.0,
+    "kredit": 57710000.0,
+    "saldo": 58187100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-02",
+    "keterangan": "TRSF E-BANKING DB 0212/FTSCY/WS 577106 bayar biaya pengurusan el",
+    "debit": 57710000.0,
+    "kredit": 0.0,
+    "saldo": 477100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-03",
+    "keterangan": "TRSF E-BANKING CR 0312/FTSCY/wS 736300 PANCA BERSAUL",
+    "debit": 0.0,
+    "kredit": 73630000.0,
+    "saldo": 74107100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-03",
+    "keterangan": "TRSF E-BANKING DB 0312/FTSCY/WS95051 73360000 .00 pembayaran elit",
+    "debit": 73360000.0,
+    "kredit": 0.0,
+    "saldo": 747100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-04",
+    "keterangan": "TRSF E-BANKING CR 0412/FTSCY/WS95051 72635000.00 AMERTHA JAYA",
+    "debit": 0.0,
+    "kredit": 72635000.0,
+    "saldo": 73382100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-05",
+    "keterangan": "TRSF E-BANKING DB 0412/FTSCY/WS95051 TANGGAL :04/12 72635000.00 BAREKA LINTAS INDO",
+    "debit": 72635000.0,
+    "kredit": 0.0,
+    "saldo": 747100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-06",
+    "keterangan": "TRSF E-BANKING CR 0612/FTSCY/WS95051 70645000.00 AMERTHA JAYA",
+    "debit": 0.0,
+    "kredit": 70645000.0,
+    "saldo": 71392100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-06",
+    "keterangan": "TRSF E-BANKING DB 0612/FTSCY/WS95051 70645000.00 BAREKA LINTAS INDO",
+    "debit": 70645000.0,
+    "kredit": 0.0,
+    "saldo": 747100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-08",
+    "keterangan": "TRSF E-BANKING CR 0812/FTSCY/WS95051 73630000.00 AMERTHA JAYA",
+    "debit": 0.0,
+    "kredit": 73630000.0,
+    "saldo": 74377100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-08",
+    "keterangan": "TRSF E-BANKING DB 0812/FTSCY/WS95051 73630000.00 TIBAN SS",
+    "debit": 73630000.0,
+    "kredit": 0.0,
+    "saldo": 747100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-09",
+    "keterangan": "TRSF E-BANKING CR 0912/FTSCY/WS95051 73122650.00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 73122650.0,
+    "saldo": 73869750.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-10",
+    "keterangan": "TRSF E-BANKING DB 0912/FTSCY/WS95051 TANGGAL :09/12 73122650.00 GEDE ARYA WIRATMA",
+    "debit": 73122650.0,
+    "kredit": 0.0,
+    "saldo": 747100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-10",
+    "keterangan": "TRSF E-BANKING CR 1012/FTSCY/WS95051 70645000 .00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 70645000.0,
+    "saldo": 71392100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-10",
+    "keterangan": "TRSF E-BANKING DB 1012/FTSCY/WS95051 70645000 .00 GEDE ARYA WIRATMA",
+    "debit": 70645000.0,
+    "kredit": 0.0,
+    "saldo": 747100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-11",
+    "keterangan": "TRSF E-BANKING CR 1112/FTSCY/WS95051 31840000.00 KELANA MAKMUR",
+    "debit": 0.0,
+    "kredit": 31840000.0,
+    "saldo": 32587100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-11",
+    "keterangan": "TRSF E-BANKING DB 1112/FTSCY/WS95051 32000000.00 Bayar ayam hidup BAREKA LINTAS INDO",
+    "debit": 32000000.0,
+    "kredit": 0.0,
+    "saldo": 587100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-12",
+    "keterangan": "TRSF E-BANKING CR 1212/FTSCY/WS95051 57710000 .00 HARMONIS SENTRA SE",
+    "debit": 0.0,
+    "kredit": 57710000.0,
+    "saldo": 58297100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-12",
+    "keterangan": "TRSF E-BANKING DB 1212/FTSCY/WS95051 58000000 .00 Beli ayam SENTOT PRABOWO",
+    "debit": 58000000.0,
+    "kredit": 0.0,
+    "saldo": 297100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-13",
+    "keterangan": "TRSF E-BANKING CR 1312/FTSCY/WS95051 72635000.00 TULUS AYU ABADI",
+    "debit": 0.0,
+    "kredit": 72635000.0,
+    "saldo": 72932100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-13",
+    "keterangan": "TRSF E-BANKING DB 1312/FTSCY/WS95051 72500000.00 Bayar ayam I WAYAN SUWEDEN SU",
+    "debit": 72500000.0,
+    "kredit": 0.0,
+    "saldo": 432100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-14",
+    "keterangan": "TRSF E-BANKING CR 1412/FTSCY/WS95051 72635000 .00 PRANAFOOD",
+    "debit": 0.0,
+    "kredit": 72635000.0,
+    "saldo": 73067100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-14",
+    "keterangan": "TRSF E-BANKING DB 1412/FTSCY/WS95051 72635000 .00 SENTOT PRABOWO",
+    "debit": 72635000.0,
+    "kredit": 0.0,
+    "saldo": 432100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-15",
+    "keterangan": "TRSF E-BANKING CR 1512/FTSCY/WS95051 29675484.00 SERA FOOD INDONESI",
+    "debit": 0.0,
+    "kredit": 29675484.0,
+    "saldo": 30107584.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-15",
+    "keterangan": "TRSF E-BANKING DB 1512/FTSCY/WS95051 9781096.00 8/1IX/2023 DUTA SELARAS ABADI",
+    "debit": 9781096.0,
+    "kredit": 0.0,
+    "saldo": 20326488.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-15",
+    "keterangan": "TRSF E-BANKING DB 1512/FTSCY/WS95051 19894388.00 8/VIII/2023 DUTA SELARAS ABADI",
+    "debit": 19894388.0,
+    "kredit": 0.0,
+    "saldo": 432100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-16",
+    "keterangan": "TRSF E-BANKING CR 1612/FTSCY/WS95051 70645000.00 SERA FOOD INDONESI",
+    "debit": 0.0,
+    "kredit": 70645000.0,
+    "saldo": 71077100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-16",
+    "keterangan": "TRSF E-BANKING DB 1612/FTSCY/WS95051 70645000.00 SENTOT PRABOWO",
+    "debit": 70645000.0,
+    "kredit": 0.0,
+    "saldo": 432100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-18",
+    "keterangan": "TRSF E-BANKING CR 1812/FTSCY/WS95051 72913600.00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 72913600.0,
+    "saldo": 73345700.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-18",
+    "keterangan": "TRSF E-BANKING CR 1812/FTSCY/WS95051 30000000.00 PRANAFOOD",
+    "debit": 0.0,
+    "kredit": 30000000.0,
+    "saldo": 103345700.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-18",
+    "keterangan": "BI-FAST DB BIF TRANSFER KE 008 BINA USAHA SANTOSA",
+    "debit": 30000000.0,
+    "kredit": 0.0,
+    "saldo": 73345700.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-18",
+    "keterangan": "BI-FAST DB BIF BIAYA TXN KE 008 BINA USAHA SANTOSA KBB",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 73343200.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-18",
+    "keterangan": "TRSF E-BANKING DB 1812/FTSCY/WS95051 72913600 .00 BAREKA LINTAS INDO",
+    "debit": 72913600.0,
+    "kredit": 0.0,
+    "saldo": 429600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-19",
+    "keterangan": "TRSF E-BANKING CR 1912/FTSCY/WS95051 73331500.00 DANUREJO RAYA FOOD",
+    "debit": 0.0,
+    "kredit": 73331500.0,
+    "saldo": 73761100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-19",
+    "keterangan": "TRSF E-BANKING DB 1912/FTSCY/WS95051 73331500.00 BAREKA LINTAS INDO",
+    "debit": 73331500.0,
+    "kredit": 0.0,
+    "saldo": 429600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-20",
+    "keterangan": "TRSF E-BANKING CR 2012/FTSCY/WS95051 70645000.00 PANCA BERSAUDARA",
+    "debit": 0.0,
+    "kredit": 70645000.0,
+    "saldo": 71074600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-20",
+    "keterangan": "TRSF E-BANKING CR 2012/FTSCY/WS95051 28842136.00 RIFALDI",
+    "debit": 0.0,
+    "kredit": 28842136.0,
+    "saldo": 99916736.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-20",
+    "keterangan": "TRSF E-BANKING DB 2012/FTSCY/WS95051 28842136.00 DUTA SELARAS ABADI",
+    "debit": 28842136.0,
+    "kredit": 0.0,
+    "saldo": 71074600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-20",
+    "keterangan": "TRSF E-BANKING DB 2012/FTSCY/WS95051 70645000.00 SENTOT PRABOWO",
+    "debit": 70645000.0,
+    "kredit": 0.0,
+    "saldo": 429600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-21",
+    "keterangan": "TRSF E-BANKING CR 2112/FTSCY/WS95051 31342500.00 AMERTHA JAYA",
+    "debit": 0.0,
+    "kredit": 31342500.0,
+    "saldo": 31772100.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-21",
+    "keterangan": "TRSF E-BANKING DB 2112/FTSCY/WS95051 31342500.00 ERWIN SOFIANI",
+    "debit": 31342500.0,
+    "kredit": 0.0,
+    "saldo": 429600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-22",
+    "keterangan": "TRSF E-BANKING CR 2212/FTSCY/WS95051 1000000.00 BAYAR JASA SEWA CS",
+    "debit": 0.0,
+    "kredit": 1000000.0,
+    "saldo": 1429600.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-22",
+    "keterangan": "TRSF E-BANKING CR 2212/FTSCY/WS95031 2823200.00 byr jasa abf p.har iyanto",
+    "debit": 0.0,
+    "kredit": 2823200.0,
+    "saldo": 4252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-22",
+    "keterangan": "TRSF E-BANKING CR 2212/FTSCY/WS95051 57511000.00 I NYOMAN SUTRA",
+    "debit": 0.0,
+    "kredit": 57511000.0,
+    "saldo": 61763800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-22",
+    "keterangan": "TRSF E-BANKING DB 2212/FTSCY/WS95051 57511000.00 BAREKA LINTAS INDO",
+    "debit": 57511000.0,
+    "kredit": 0.0,
+    "saldo": 4252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-23",
+    "keterangan": "TRSF E-BANKING CR 2312/FTSCY/WS95051 72635000.00 PRANAFOOD",
+    "debit": 0.0,
+    "kredit": 72635000.0,
+    "saldo": 76887800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-23",
+    "keterangan": "TRSF E-BANKING DB 2312/FTSCY/WS95051 72635000.00 BAREKA LINTAS INDO",
+    "debit": 72635000.0,
+    "kredit": 0.0,
+    "saldo": 4252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-24",
+    "keterangan": "TRSF E-BANKING CR 2412/FTSCY/WS95051 72714600.00 MADE MUNTIASA",
+    "debit": 0.0,
+    "kredit": 72714600.0,
+    "saldo": 76967400.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-24",
+    "keterangan": "TRSF E-BANKING DB 2412/FTSCY/WS95051 72714600.00 MADE KARMAYASA",
+    "debit": 72714600.0,
+    "kredit": 0.0,
+    "saldo": 4252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-26",
+    "keterangan": "TRSF E-BANKING CR 2612/FTSCY/WS95051 70645000.00 HARMONIS SENTRA SE",
+    "debit": 0.0,
+    "kredit": 70645000.0,
+    "saldo": 74897800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-26",
+    "keterangan": "TRSF E-BANKING DB 2612/FTSCY/WS95051 70645000.00 MADE KARMAYASA",
+    "debit": 70645000.0,
+    "kredit": 0.0,
+    "saldo": 4252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-26",
+    "keterangan": "TRSF E-BANKING CR 2612/FTSCY/WS95051 3000000.00 BAYAR JASA TEMPAT 3 KALI",
+    "debit": 0.0,
+    "kredit": 3000000.0,
+    "saldo": 7252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-26",
+    "keterangan": "TRSF E-BANKING CR 2612/FTSCY/WS95051 13000000.00 SUMARNO",
+    "debit": 0.0,
+    "kredit": 13000000.0,
+    "saldo": 20252800.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-26",
+    "keterangan": "BYR VIA E-BANKING 26/12 WSID9505102 0860 PLN JATIM 511460178801 DARBE JAYA ABADI P",
+    "debit": 19719865.0,
+    "kredit": 0.0,
+    "saldo": 532935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-28",
+    "keterangan": "TRSF E-BANKING CR 2812/FTSCY/WS95051 71905000.00 RIFALDI",
+    "debit": 0.0,
+    "kredit": 71905000.0,
+    "saldo": 72437935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-28",
+    "keterangan": "TRSF E-BANKING DB 2812/FTSCY/WS95051 71905000.00 BAREKA LINTAS INDO",
+    "debit": 71905000.0,
+    "kredit": 0.0,
+    "saldo": 532935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-29",
+    "keterangan": "TRSF E-BANKING CR 2912/FTSCY/WS95051 72732400.00 MAJU MAPAN BAHAGIA",
+    "debit": 0.0,
+    "kredit": 72732400.0,
+    "saldo": 73265335.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-29",
+    "keterangan": "TRSF E-BANKING DB 2912/FTSCY/WS95051 72732400.00 BAREKA LINTAS INDO",
+    "debit": 72732400.0,
+    "kredit": 0.0,
+    "saldo": 532935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-30",
+    "keterangan": "TRSF E-BANKING CR 3012/FTSCY/WS95051 70329000 .00 SERA FOOD INDONESI",
+    "debit": 0.0,
+    "kredit": 70329000.0,
+    "saldo": 70861935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-30",
+    "keterangan": "TRSF E-BANKING DB 3012/FTSCY/WS95051 70329000 .00 SENTOT PRABOWO",
+    "debit": 70329000.0,
+    "kredit": 0.0,
+    "saldo": 532935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-31",
+    "keterangan": "TRSF E-BANKING CR 3112/FTSCY/WS95051 31323000 .00 DANUREJO RAYA FOOD",
+    "debit": 0.0,
+    "kredit": 31323000.0,
+    "saldo": 31855935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-31",
+    "keterangan": "TRSF E-BANKING DB 3112/FTSCY/WS95051 31323000 .00 SENTOT PRABOWO",
+    "debit": 31323000.0,
+    "kredit": 0.0,
+    "saldo": 532935.71
+  },
+  {
+    "bank": "BCA",
+    "no_rekening": "6265555903",
+    "source_file": "bca_04.pdf",
+    "waktu_transaksi": "2023-12-31",
+    "keterangan": "BIAYA ADM",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 502935.71
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-01T14:19:35",
+    "keterangan": "Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+    "debit": 150000.0,
+    "kredit": 0.0,
+    "saldo": 71447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-01T14:19:35",
+    "keterangan": "Biaya Transfer BI-FAST",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 68947.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-02T06:51:58",
+    "keterangan": "Transfer Ge: BNI - NI LUH PUTU SRI WIDANI",
+    "debit": 0.0,
+    "kredit": 4000000.0,
+    "saldo": 4068947.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-02T11:27:10",
+    "keterangan": "4 Transfer SEABANK - ARYA WIRAGUNA DWIPUTRA",
+    "debit": 2730000.0,
+    "kredit": 0.0,
+    "saldo": 1338947.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-02T11:27:10",
+    "keterangan": "Biaya Transfer BI-FAST",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 1336447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-02T11:27:57",
+    "keterangan": "Lainnya TOP UP LIFE GOALS",
+    "debit": 1250000.0,
+    "kredit": 0.0,
+    "saldo": 86447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-07T18:37:46",
+    "keterangan": "Lainnya KARTU 5264 220043775679 SPBU 51.601118,PAKUWONSUR A",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 56447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-07T09:55:58",
+    "keterangan": "Transfer Sah SEABANK - ARYA WIRAGUNA DWIPUTRA",
+    "debit": 0.0,
+    "kredit": 25000.0,
+    "saldo": 81447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-11T18:21:49",
+    "keterangan": "Lainnya KARTU 526422004 3775679 SPBU 51.601118 PAKUWONSUR A",
+    "debit": 20000.0,
+    "kredit": 0.0,
+    "saldo": 61447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-15T07:56:55",
+    "keterangan": "Transfer BCA - KEVIN ADI SANTOSO",
+    "debit": 0.0,
+    "kredit": 65000.0,
+    "saldo": 126447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-31T23:59:59",
+    "keterangan": "Biaya Admin Rekening",
+    "debit": 11000.0,
+    "kredit": 0.0,
+    "saldo": 115447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_03.pdf",
+    "waktu_transaksi": "2026-03-31T23:59:59",
+    "keterangan": "Biaya Adiren Kartu",
+    "debit": 4000.0,
+    "kredit": 0.0,
+    "saldo": 111447.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-02T14:18:44",
+    "keterangan": "Transfer Keatas SEABANK - ARYA WIRAGUNA DW!IPUTRA Esti",
+    "debit": 0.0,
+    "kredit": 500000.0,
+    "saldo": 537946.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-02T14:19:24",
+    "keterangan": "Lainnya Fr TOP UP LIFE GOALS",
+    "debit": 500000.0,
+    "kredit": 0.0,
+    "saldo": 37946.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-29T15:03:02",
+    "keterangan": "3 Pencairan LIFE GOALS",
+    "debit": 0.0,
+    "kredit": 5485652.0,
+    "saldo": 5523598.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-29",
+    "keterangan": "Virtual Account DOMPET ANAK BANGSA - GOPAY",
+    "debit": 2070804.0,
+    "kredit": 0.0,
+    "saldo": 3452794.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-29T15:05:04",
+    "keterangan": "Virtual Account COMFIN-SPAYLATER-AXXXXXXX XXX XX...",
+    "debit": 3226970.0,
+    "kredit": 0.0,
+    "saldo": 225824.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-30T17:58:12",
+    "keterangan": "Ewallet TOP UP SHOPEEPAY - 083114595683",
+    "debit": 57000.0,
+    "kredit": 0.0,
+    "saldo": 168824.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-31T23:59:59",
+    "keterangan": "Biaya Ne I Admin Rekening",
+    "debit": 11000.0,
+    "kredit": 0.0,
+    "saldo": 157824.0
+  },
+  {
+    "bank": "BNI",
+    "no_rekening": "1780342641",
+    "source_file": "bni_05.pdf",
+    "waktu_transaksi": "2026-07-31T22:58:59",
+    "keterangan": "Biaya Admun Kartu",
+    "debit": 4000.0,
+    "kredit": 0.0,
+    "saldo": 153824.0
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-01T09:10:01",
+    "keterangan": "ORISRNS204429153473#9360000210103581337",
+    "debit": 40987.0,
+    "kredit": 0.0,
+    "saldo": 591041.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-01T19:02:11",
+    "keterangan": "ORISRNS204887565718#9360000210103581337",
+    "debit": 35000.0,
+    "kredit": 0.0,
+    "saldo": 556041.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-01T20:58:28",
+    "keterangan": "Transfer Dari Mulyo Utomo via BRImo",
+    "debit": 0.0,
+    "kredit": 2750000.0,
+    "saldo": 3306041.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-01T23:08:32",
+    "keterangan": "ORISRNS205076352015#9360000210103581337",
+    "debit": 64800.0,
+    "kredit": 0.0,
+    "saldo": 3241241.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-02T21:28:27",
+    "keterangan": "ORISRNS205741182070#9360000210103581337",
+    "debit": 69700.0,
+    "kredit": 0.0,
+    "saldo": 3171541.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-02T23:09:01",
+    "keterangan": "ORISRNS205781871970#9360000210103581337",
+    "debit": 55000.0,
+    "kredit": 0.0,
+    "saldo": 3116541.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-03T19:00:38",
+    "keterangan": "QRIS206278885321#9360000210103581337",
+    "debit": 22000.0,
+    "kredit": 0.0,
+    "saldo": 3094541.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-04T11:40:50",
+    "keterangan": "ORISRNS206632474838#9360000210103581337",
+    "debit": 11111.0,
+    "kredit": 0.0,
+    "saldo": 3083430.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-04T13:48:28",
+    "keterangan": "ORISRNS206707278877#9360000210103581337",
+    "debit": 1.0,
+    "kredit": 0.0,
+    "saldo": 3083429.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-04T21:33:35",
+    "keterangan": "ORISRNS206994647965#9360000210103581337",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 3077429.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-04T21:42:42",
+    "keterangan": "ORISRNS206998882520#9360000210103581337",
+    "debit": 18000.0,
+    "kredit": 0.0,
+    "saldo": 3059429.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-06T10:05:19",
+    "keterangan": "ORISRNS207778656167#9360000210103581337",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 3054429.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-06T15:35:28",
+    "keterangan": "ORISRNS207934598820#9360000210103581337",
+    "debit": 22000.0,
+    "kredit": 0.0,
+    "saldo": 3032429.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-06T18:37:40",
+    "keterangan": "ORISRNS208031232966#9360000210103581337",
+    "debit": 9400.0,
+    "kredit": 0.0,
+    "saldo": 3023029.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-07T12:52:57",
+    "keterangan": "ORISRNS208422527652#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 3013029.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-07T19:34:28",
+    "keterangan": "ORIS208667767110#9360000210103581337",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 3000029.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-08T01:34:14",
+    "keterangan": "ORISRNS208793585520#9360000210103581337",
+    "debit": 66400.0,
+    "kredit": 0.0,
+    "saldo": 2933629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-08T22:26:33",
+    "keterangan": "ORISRNS209346141798#9360000210103581337",
+    "debit": 17000.0,
+    "kredit": 0.0,
+    "saldo": 2916629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-09T07:14:22",
+    "keterangan": "ORISRNS209439775213#9360000210103581337",
+    "debit": 130000.0,
+    "kredit": 0.0,
+    "saldo": 2786629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-09T07:54:43",
+    "keterangan": "456022#497639264210#9360000214565486632",
+    "debit": 19000.0,
+    "kredit": 0.0,
+    "saldo": 2767629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-09T12:53:07",
+    "keterangan": "Pembayaran ORIS WARUNG TENDA BIRU BPK H SALEH.",
+    "debit": 21000.0,
+    "kredit": 0.0,
+    "saldo": 2746629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-09T22:22:21",
+    "keterangan": "ORISRNS209957830708#9360000210103581337",
+    "debit": 19000.0,
+    "kredit": 0.0,
+    "saldo": 2727629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-12T09:53:39",
+    "keterangan": "Penarikan tunai di ATM - KK ITS via BRImo",
+    "debit": 200000.0,
+    "kredit": 0.0,
+    "saldo": 2527629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-12T17:39:40",
+    "keterangan": "ORISRNS211596713008#9360000210103581337",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 2497629.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-12T18:58:43",
+    "keterangan": "ORISRNS211648245106#9360000210103581337",
+    "debit": 26941.0,
+    "kredit": 0.0,
+    "saldo": 2470688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-13T10:51:53",
+    "keterangan": "ORISRNS211945976560#9360000210103581337",
+    "debit": 290000.0,
+    "kredit": 0.0,
+    "saldo": 2180688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-13T17:40:19",
+    "keterangan": "ORISRNS212141448963#9360000210103581337",
+    "debit": 15000.0,
+    "kredit": 0.0,
+    "saldo": 2165688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-13T18:02:35",
+    "keterangan": "ORISRNS212154136879#9360000210103581337",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 2159688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-13T21:24:02",
+    "keterangan": "ORISRNS212269290899#9360000210103581337",
+    "debit": 15000.0,
+    "kredit": 0.0,
+    "saldo": 2144688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-14T17:50:07",
+    "keterangan": "ORISRNS212734123352#9360000210103581337",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 2114688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-14T22:31:34",
+    "keterangan": "ORISRNS212891472335#9360000210103581337",
+    "debit": 65000.0,
+    "kredit": 0.0,
+    "saldo": 2049688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-15T12:26:57",
+    "keterangan": "QRIS213154904731#9360000210103581337",
+    "debit": 19000.0,
+    "kredit": 0.0,
+    "saldo": 2030688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-15T12:58:49",
+    "keterangan": "ORIS213174265720#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 2020688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-15T21:26:13",
+    "keterangan": "ORISRNS213490505326#9360000210103581337",
+    "debit": 18000.0,
+    "kredit": 0.0,
+    "saldo": 2002688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-16T12:55:22",
+    "keterangan": "ORISRNS213798678395#9360000210103581337",
+    "debit": 8000.0,
+    "kredit": 0.0,
+    "saldo": 1994688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-16T13:00:57",
+    "keterangan": "ORISRNS213801967690#9360000210103581337",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 1989688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-16T23:59:59",
+    "keterangan": "Admin Fee",
+    "debit": 8000.0,
+    "kredit": 0.0,
+    "saldo": 1981688.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_01.pdf",
+    "waktu_transaksi": "2026-09-16T23:59:59",
+    "keterangan": "Monthly Fee ATM",
+    "debit": 3500.0,
+    "kredit": 0.0,
+    "saldo": 1978188.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-01T00:27:21",
+    "keterangan": "456042#122051477788#9360000217318550737",
+    "debit": 6300.0,
+    "kredit": 0.0,
+    "saldo": 3762318.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-01T14:39:08",
+    "keterangan": "Pembayaran ORIS WARUNG BERKAH PAK TRIS",
+    "debit": 174000.0,
+    "kredit": 0.0,
+    "saldo": 3588318.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-01T15:36:50",
+    "keterangan": "Transfer Dari Mulyo Utomo via BRImo",
+    "debit": 0.0,
+    "kredit": 2750000.0,
+    "saldo": 6338318.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-01T20:13:46",
+    "keterangan": "ORIS152278426260#9360000210103581337",
+    "debit": 33000.0,
+    "kredit": 0.0,
+    "saldo": 6305318.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-02T10:31:20",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRImo",
+    "debit": 127922.0,
+    "kredit": 0.0,
+    "saldo": 6177396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-02T10:52:10",
+    "keterangan": "Pembayaran ORIS SABENI FRIED CHICKEN KEPUTIH",
+    "debit": 12000.0,
+    "kredit": 0.0,
+    "saldo": 6165396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-02T14:16:06",
+    "keterangan": "ORIS152705698114#9360000210103581337",
+    "debit": 17000.0,
+    "kredit": 0.0,
+    "saldo": 6148396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-02T21:57:46",
+    "keterangan": "ORISRNS153034721545#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 6138396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-03T07:22:40",
+    "keterangan": "Pembayaran ORIS TOMBO LUWE ISUK",
+    "debit": 12000.0,
+    "kredit": 0.0,
+    "saldo": 6126396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-03T12:18:16",
+    "keterangan": "ORISRNS153313567682#9360000210103581337",
+    "debit": 17000.0,
+    "kredit": 0.0,
+    "saldo": 6109396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-03T18:52:14",
+    "keterangan": "ORISRNS153558377495#9360000210103581337",
+    "debit": 105000.0,
+    "kredit": 0.0,
+    "saldo": 6004396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-03T19:00:07",
+    "keterangan": "Transfer Dari Abrorus Shobah via BRImo",
+    "debit": 0.0,
+    "kredit": 46000.0,
+    "saldo": 6050396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-03T19:43:42",
+    "keterangan": "ORISRNS153592859103#9360000210103581337",
+    "debit": 63000.0,
+    "kredit": 0.0,
+    "saldo": 5987396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-04T08:13:48",
+    "keterangan": "ORISRNS153789600930#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 5977396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-05T10:11:47",
+    "keterangan": "ORISRNS154447357386#9360000210103581337",
+    "debit": 14000.0,
+    "kredit": 0.0,
+    "saldo": 5963396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-07T07:54:26",
+    "keterangan": "ORISRNS155584305509#9360000210103581337",
+    "debit": 44000.0,
+    "kredit": 0.0,
+    "saldo": 5919396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-07T08:01:20",
+    "keterangan": "ORISRNS155586690803#9360000210103581337",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 5906396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-07T18:40:48",
+    "keterangan": "ORISRNS155878704341#9360000210103581337",
+    "debit": 14000.0,
+    "kredit": 0.0,
+    "saldo": 5892396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-07T19:00:25",
+    "keterangan": "ORISRNS155890198745#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 5882396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-07T23:21:05",
+    "keterangan": "ORISRNS156007407897#9360000210103581337",
+    "debit": 19000.0,
+    "kredit": 0.0,
+    "saldo": 5863396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-08T18:25:57",
+    "keterangan": "ORISRNS156436446268#9360000210103581337",
+    "debit": 7000.0,
+    "kredit": 0.0,
+    "saldo": 5856396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-08T22:30:14",
+    "keterangan": "ORISRNS156571160989#9360000210103581337",
+    "debit": 19000.0,
+    "kredit": 0.0,
+    "saldo": 5837396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-10T22:20:57",
+    "keterangan": "ORISRNS157736052514#9360000210103581337",
+    "debit": 7000.0,
+    "kredit": 0.0,
+    "saldo": 5830396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-11T13:22:42",
+    "keterangan": "ORISRNS158016890508#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 5820396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-11T18:45:48",
+    "keterangan": "ORISRNS158193891221#9360000210103581337",
+    "debit": 50000.0,
+    "kredit": 0.0,
+    "saldo": 5770396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-11T18:57:03",
+    "keterangan": "ORISRNS158200931026#9360000210103581337",
+    "debit": 18000.0,
+    "kredit": 0.0,
+    "saldo": 5752396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-11T19:28:38",
+    "keterangan": "ORISRNS158220505037#9360000210103581337",
+    "debit": 7000.0,
+    "kredit": 0.0,
+    "saldo": 5745396.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-12T00:31:42",
+    "keterangan": "456022#220943183228#9360000213415283447",
+    "debit": 21400.0,
+    "kredit": 0.0,
+    "saldo": 5723996.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-12T00:43:23",
+    "keterangan": "ORISRNS158343444411#9360000210103581337",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 5717996.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-12T21:23:46",
+    "keterangan": "ORISRNS158846552373#9360000210103581337",
+    "debit": 91050.0,
+    "kredit": 0.0,
+    "saldo": 5626946.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-13T18:01:32",
+    "keterangan": "ORIS159265984005#9360000210103581337",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 5624446.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-13T21:25:17",
+    "keterangan": "ORISRNS159383632184#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 5614446.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-14T19:42:18",
+    "keterangan": "456042#579030164643#9360000218286583064",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 5607946.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-14T21:55:34",
+    "keterangan": "NBMB MUHAMMAD RIDHO TO FLIPTECH LENTERA",
+    "debit": 300365.0,
+    "kredit": 0.0,
+    "saldo": 5307581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-15T12:36:29",
+    "keterangan": "Pembayaran ORIS Selak Sore",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 5294581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-15T14:00:46",
+    "keterangan": "ORISRNS160204459347#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 5284581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-15T14:04:52",
+    "keterangan": "ORISRNS160206672727#9360000210103581337",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 5271581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-15T18:00:33",
+    "keterangan": "ORISRNS160338702387#9360000210103581337",
+    "debit": 38700.0,
+    "kredit": 0.0,
+    "saldo": 5232881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-15T21:10:18",
+    "keterangan": "Pembayaran ORIS PENYETAN LOMBOK IJO KEPUTIH",
+    "debit": 16000.0,
+    "kredit": 0.0,
+    "saldo": 5216881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T10:18:26",
+    "keterangan": "ORISRNS160640163369#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 5206881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T15:36:05",
+    "keterangan": "QRIS160784502739#9360000210103581337",
+    "debit": 22000.0,
+    "kredit": 0.0,
+    "saldo": 5184881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T20:29:12",
+    "keterangan": "ORISRNS160937488712#9360000210103581337",
+    "debit": 3000.0,
+    "kredit": 0.0,
+    "saldo": 5181881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T20:48:51",
+    "keterangan": "Pembayaran ORIS PENYETAN LOMBOK IJO KEPUTIH",
+    "debit": 20000.0,
+    "kredit": 0.0,
+    "saldo": 5161881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T21:57:43",
+    "keterangan": "6048201881523199#080099560931#ATM #TRFLA",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 5206881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T23:59:59",
+    "keterangan": "Admin Fee",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 5200381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-16T23:59:59",
+    "keterangan": "Monthly Fee ATM",
+    "debit": 3500.0,
+    "kredit": 0.0,
+    "saldo": 5196881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-17T12:24:48",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRIMo",
+    "debit": 372000.0,
+    "kredit": 0.0,
+    "saldo": 4824881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-17T12:26:08",
+    "keterangan": "Transfer BI-Fast ke Bank Lain - 0296821161",
+    "debit": 3000000.0,
+    "kredit": 0.0,
+    "saldo": 1824881.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-17T12:26:08",
+    "keterangan": "Transfer BI-Fast ke Bank Lain - 0296821161",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 1822381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-17T12:58:01",
+    "keterangan": "ORISRNS161243474345#9360000210103581337",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 1809381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-17T19:48:56",
+    "keterangan": "ORISRNS161471649507#9360000210103581337",
+    "debit": 21000.0,
+    "kredit": 0.0,
+    "saldo": 1788381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-17T20:52:17",
+    "keterangan": "ORISRNS161505614994#9360000210103581337",
+    "debit": 35000.0,
+    "kredit": 0.0,
+    "saldo": 1753381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T03:09:12",
+    "keterangan": "Pembayaran BRIVA ke TOKOPEDIA - 80777000244128983 - SHP32022690590 via BRImo",
+    "debit": 12000.0,
+    "kredit": 0.0,
+    "saldo": 1741381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T03:13:13",
+    "keterangan": "Pembayaran BRIVA ke TOKOPEDIA - 80777000244129422 - SHP32022690932 via BRImo",
+    "debit": 24000.0,
+    "kredit": 0.0,
+    "saldo": 1717381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T12:47:32",
+    "keterangan": "ORISRNS161789561942#9360000210103581337",
+    "debit": 50000.0,
+    "kredit": 0.0,
+    "saldo": 1667381.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T14:42:31",
+    "keterangan": "456022#482732378876#9360000218469614439",
+    "debit": 22900.0,
+    "kredit": 0.0,
+    "saldo": 1644481.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T19:10:09",
+    "keterangan": "ORISRNS161990534985#9360000210103581337",
+    "debit": 9000.0,
+    "kredit": 0.0,
+    "saldo": 1635481.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T20:13:02",
+    "keterangan": "Transfer Dari Mulyo Utomo via BRImo",
+    "debit": 0.0,
+    "kredit": 2000000.0,
+    "saldo": 3635481.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T21:11:27",
+    "keterangan": "ORISRNS162056357838#9360000210103581337",
+    "debit": 15000.0,
+    "kredit": 0.0,
+    "saldo": 3620481.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-18T21:24:26",
+    "keterangan": "ORISRNS162062812190#9360000210103581337",
+    "debit": 500.0,
+    "kredit": 0.0,
+    "saldo": 3619981.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-19T11:02:45",
+    "keterangan": "Pembayaran ORIS TOKO WARNA JAYA 57-KEPUTIH",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 3606981.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-19T11:05:24",
+    "keterangan": "ORISRNS162280071388#9360000210103581337",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 3601981.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-19T22:43:18",
+    "keterangan": "456042#417869688463#9360000216470584955",
+    "debit": 20400.0,
+    "kredit": 0.0,
+    "saldo": 3581581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-20T01:19:12",
+    "keterangan": "ORISRNS162678240439#9360000210103581337",
+    "debit": 100000.0,
+    "kredit": 0.0,
+    "saldo": 3481581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-20T07:38:36",
+    "keterangan": "ORISRNS162734459804#9360000210103581337",
+    "debit": 47900.0,
+    "kredit": 0.0,
+    "saldo": 3433681.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-20T08:42:26",
+    "keterangan": "ORISRNS162759393842#9360000210103581337",
+    "debit": 4000.0,
+    "kredit": 0.0,
+    "saldo": 3429681.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-20T09:32:10",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRImo",
+    "debit": 46100.0,
+    "kredit": 0.0,
+    "saldo": 3383581.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-20T15:03:41",
+    "keterangan": "ORISRNS162947048537#9360000210103581337",
+    "debit": 70400.0,
+    "kredit": 0.0,
+    "saldo": 3313181.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-21T11:44:15",
+    "keterangan": "Pembayaran ORIS AADK COFFEE EAST MARKET",
+    "debit": 24000.0,
+    "kredit": 0.0,
+    "saldo": 3289181.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-21T20:09:00",
+    "keterangan": "ORISRNS163631210774#9360000210103581337",
+    "debit": 55000.0,
+    "kredit": 0.0,
+    "saldo": 3234181.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-21T20:28:51",
+    "keterangan": "ORISRNS163641278029#9360000210103581337",
+    "debit": 15000.0,
+    "kredit": 0.0,
+    "saldo": 3219181.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-21T20:36:16",
+    "keterangan": "ORIS163644875635#9360000210103581337",
+    "debit": 9000.0,
+    "kredit": 0.0,
+    "saldo": 3210181.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-21T22:43:41",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRImo",
+    "debit": 151299.0,
+    "kredit": 0.0,
+    "saldo": 3058882.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-22T00:53:37",
+    "keterangan": "456042#818497851882#9360000217213357626",
+    "debit": 38600.0,
+    "kredit": 0.0,
+    "saldo": 3020282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-22T09:59:59",
+    "keterangan": "ORIS163843465425#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 3010282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-22T10:17:40",
+    "keterangan": "ORISRNS163853171494#9360000210103581337",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 3005282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-22T21:13:59",
+    "keterangan": "ORISRNS164212435347#9360000210103581337",
+    "debit": 64000.0,
+    "kredit": 0.0,
+    "saldo": 2941282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-23T09:19:45",
+    "keterangan": "ORISRNS164373101206#9360000210103581337",
+    "debit": 50000.0,
+    "kredit": 0.0,
+    "saldo": 2891282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-23T11:02:53",
+    "keterangan": "ORISRNS164424965181#9360000210103581337",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 2884782.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-23T11:03:12",
+    "keterangan": "ORISRNS164425129505#9360000210103581337",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 2878282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-23T13:56:58",
+    "keterangan": "ORISRNS164513886138#9360000210103581337",
+    "debit": 3000.0,
+    "kredit": 0.0,
+    "saldo": 2875282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-23T16:28:48",
+    "keterangan": "ORISRNS164587979730#9360000210103581337",
+    "debit": 135000.0,
+    "kredit": 0.0,
+    "saldo": 2740282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-23T17:46:47",
+    "keterangan": "ORISRNS164629089386#9360000210103581337",
+    "debit": 103000.0,
+    "kredit": 0.0,
+    "saldo": 2637282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-24T01:25:38",
+    "keterangan": "Top Up Shopee 0812xxxx004 MUHXXXXX RIDXX U via BRImo",
+    "debit": 200000.0,
+    "kredit": 0.0,
+    "saldo": 2437282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-24T11:16:25",
+    "keterangan": "TRFJMB660231349MUHAMMAD RIDHOOO2ATMB",
+    "debit": 0.0,
+    "kredit": 3000000.0,
+    "saldo": 5437282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-24T11:16:36",
+    "keterangan": "QRIS164963843318#9360000210103581337",
+    "debit": 2884100.0,
+    "kredit": 0.0,
+    "saldo": 2553182.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-24T11:38:30",
+    "keterangan": "456042#943248215195#9360000219751430682",
+    "debit": 43200.0,
+    "kredit": 0.0,
+    "saldo": 2509982.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-26T22:10:01",
+    "keterangan": "ORISRNS166495854355#9360000210103581337",
+    "debit": 397700.0,
+    "kredit": 0.0,
+    "saldo": 2112282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-27T08:35:58",
+    "keterangan": "456042#817069398536#9360000216185195808",
+    "debit": 61000.0,
+    "kredit": 0.0,
+    "saldo": 2051282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-27T12:25:10",
+    "keterangan": "makan warbag PY260627122505860cOF",
+    "debit": 0.0,
+    "kredit": 33000.0,
+    "saldo": 2084282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-27T18:49:50",
+    "keterangan": "ORISRNS166925798044#9360000210103581337",
+    "debit": 18000.0,
+    "kredit": 0.0,
+    "saldo": 2066282.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T10:13:48",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRImo",
+    "debit": 369792.0,
+    "kredit": 0.0,
+    "saldo": 1696490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T10:26:40",
+    "keterangan": "ORISRNS167202303934#9360000210103581337",
+    "debit": 45000.0,
+    "kredit": 0.0,
+    "saldo": 1651490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T10:30:38",
+    "keterangan": "ORISRNS167204045737#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 1641490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T16:15:16",
+    "keterangan": "ORISRNS167353554995#9360000210103581337",
+    "debit": 8000.0,
+    "kredit": 0.0,
+    "saldo": 1633490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T18:09:49",
+    "keterangan": "ORISRNS167408906301#9360000210103581337",
+    "debit": 3000.0,
+    "kredit": 0.0,
+    "saldo": 1630490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T18:10:09",
+    "keterangan": "ORISRNS167409080352#9360000210103581337",
+    "debit": 3000.0,
+    "kredit": 0.0,
+    "saldo": 1627490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T19:00:53",
+    "keterangan": "ORISRNS167437315833#9360000210103581337",
+    "debit": 7000.0,
+    "kredit": 0.0,
+    "saldo": 1620490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T19:04:53",
+    "keterangan": "ORISRNS167439559494#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 1610490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-28T19:13:09",
+    "keterangan": "ORISRNS167444200277#9360000210103581337",
+    "debit": 4000.0,
+    "kredit": 0.0,
+    "saldo": 1606490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T07:16:16",
+    "keterangan": "ORISRNS167613321086#9360000210103581337",
+    "debit": 50000.0,
+    "kredit": 0.0,
+    "saldo": 1556490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T07:23:07",
+    "keterangan": "ORISRNS167615530692#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 1546490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T12:02:08",
+    "keterangan": "Pembayaran ORIS Selak Sore",
+    "debit": 3000.0,
+    "kredit": 0.0,
+    "saldo": 1543490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T12:11:34",
+    "keterangan": "Pembayaran ORIS Selak Sore",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 1540990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T12:15:38",
+    "keterangan": "Pembayaran ORIS Selak Sore",
+    "debit": 3000.0,
+    "kredit": 0.0,
+    "saldo": 1537990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T12:18:20",
+    "keterangan": "Pembayaran ORIS Selak Sore",
+    "debit": 10500.0,
+    "kredit": 0.0,
+    "saldo": 1527490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T16:30:19",
+    "keterangan": "ORISRNS167901507778#9360000210103581337",
+    "debit": 1500.0,
+    "kredit": 0.0,
+    "saldo": 1525990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T17:37:14",
+    "keterangan": "ORISRNS167939841300#9360000210103581337",
+    "debit": 8000.0,
+    "kredit": 0.0,
+    "saldo": 1517990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-29T20:21:57",
+    "keterangan": "ORISRNS168041463794#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 1507990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-30T14:16:50",
+    "keterangan": "ORISRNS168416622477#9360000210103581337",
+    "debit": 14000.0,
+    "kredit": 0.0,
+    "saldo": 1493990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_04.pdf",
+    "waktu_transaksi": "2026-06-30T17:45:22",
+    "keterangan": "ORISRNS168543005855#9360000210103581337",
+    "debit": 91000.0,
+    "kredit": 0.0,
+    "saldo": 1402990.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-01T07:28:04",
+    "keterangan": "ORISRNS168861326266#9360000210103581337",
+    "debit": 43800.0,
+    "kredit": 0.0,
+    "saldo": 1359190.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-02T17:59:32",
+    "keterangan": "ORISRNS169976539415#9360000210103581337",
+    "debit": 15900.0,
+    "kredit": 0.0,
+    "saldo": 1343290.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-03T01:14:45",
+    "keterangan": "456042#510686090901#9360000211863405975",
+    "debit": 29800.0,
+    "kredit": 0.0,
+    "saldo": 1313490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-03T10:29:14",
+    "keterangan": "ORISRNS170339418736#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 1303490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-03T17:54:17",
+    "keterangan": "ORISRNS170598238710#9360000210103581337",
+    "debit": 50000.0,
+    "kredit": 0.0,
+    "saldo": 1253490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-03T18:14:43",
+    "keterangan": "ORISRNS170611435538#9360000210103581337",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 1223490.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-03T21:50:54",
+    "keterangan": "456042#967286451750#9360000217437413379",
+    "debit": 19200.0,
+    "kredit": 0.0,
+    "saldo": 1204290.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T12:27:28",
+    "keterangan": "ORISRNS171577802108#9360000210103581337",
+    "debit": 66680.0,
+    "kredit": 0.0,
+    "saldo": 1137610.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T16:29:49",
+    "keterangan": "ORISRNS171689614144#9360000210103581337",
+    "debit": 103000.0,
+    "kredit": 0.0,
+    "saldo": 1034610.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T19:12:33",
+    "keterangan": "ORISRNS171780104309#9360000210103581337",
+    "debit": 16000.0,
+    "kredit": 0.0,
+    "saldo": 1018610.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T19:22:50",
+    "keterangan": "ORISRNS171786294863#9360000210103581337",
+    "debit": 30000.0,
+    "kredit": 0.0,
+    "saldo": 988610.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T19:24:05",
+    "keterangan": "Pembayaran ORIS TOKO ROYAL 39",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 983610.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T19:48:48",
+    "keterangan": "ORISRNS171801847078#9360000210103581337",
+    "debit": 55000.0,
+    "kredit": 0.0,
+    "saldo": 928610.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-05T21:39:24",
+    "keterangan": "456022#216635821898#9360000218599493498",
+    "debit": 28900.0,
+    "kredit": 0.0,
+    "saldo": 899710.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-06T11:54:25",
+    "keterangan": "QRIS172117641784#9360000210103581337",
+    "debit": 7000.0,
+    "kredit": 0.0,
+    "saldo": 892710.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-06T18:03:02",
+    "keterangan": "Pembayaran ORIS PENYETAN LOMBOK IJO KEPUTIH",
+    "debit": 20000.0,
+    "kredit": 0.0,
+    "saldo": 872710.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-07T13:19:07",
+    "keterangan": "ORISRNS172779172317#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 862710.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-07T15:53:20",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRIMo",
+    "debit": 98160.0,
+    "kredit": 0.0,
+    "saldo": 764550.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-07T18:18:27",
+    "keterangan": "Pembayaran ORIS RM PADANG GOYANG LIDAH",
+    "debit": 21000.0,
+    "kredit": 0.0,
+    "saldo": 743550.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-07T19:17:16",
+    "keterangan": "Pembayaran BRIVA ke SHOPEE - 128081219712004 - MXXXXXXXXXX via BRImo",
+    "debit": 295400.0,
+    "kredit": 0.0,
+    "saldo": 448150.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-08T09:31:28",
+    "keterangan": "QRIS173238543273#9360000210103581337",
+    "debit": 162275.0,
+    "kredit": 0.0,
+    "saldo": 285875.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-08T23:08:04",
+    "keterangan": "QRIS173673685488#9360000210103581337",
+    "debit": 14000.0,
+    "kredit": 0.0,
+    "saldo": 271875.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-09T12:48:29",
+    "keterangan": "ORISRNS173910961400#9360000210103581337",
+    "debit": 25000.0,
+    "kredit": 0.0,
+    "saldo": 246875.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-11T15:37:34",
+    "keterangan": "456042#210731587668#9360000211442063303",
+    "debit": 9900.0,
+    "kredit": 0.0,
+    "saldo": 236975.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-13T10:27:13",
+    "keterangan": "ORISRNS176054735709#9360000210103581337",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 226975.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-13T13:58:40",
+    "keterangan": "ORISRNS176169222984#9360000210103581337",
+    "debit": 22800.0,
+    "kredit": 0.0,
+    "saldo": 204175.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-13T19:49:26",
+    "keterangan": "ORISRNS176365481051#9360000210103581337",
+    "debit": 18000.0,
+    "kredit": 0.0,
+    "saldo": 186175.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-14T08:00:40",
+    "keterangan": "ORISRNS176545845562#9360000210103581337",
+    "debit": 100000.0,
+    "kredit": 0.0,
+    "saldo": 86175.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-14T08:24:14",
+    "keterangan": "Pembayaran ORIS TOMBO LUWE ISUK",
+    "debit": 11000.0,
+    "kredit": 0.0,
+    "saldo": 75175.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-14T13:17:38",
+    "keterangan": "Pembayaran ORIS MIE AYAM NUSANTARA",
+    "debit": 13000.0,
+    "kredit": 0.0,
+    "saldo": 62175.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-16T23:59:59",
+    "keterangan": "Admin Fee",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 55675.22
+  },
+  {
+    "bank": "BRI",
+    "no_rekening": "009001027100533",
+    "source_file": "bri_05.pdf",
+    "waktu_transaksi": "2026-07-16T23:59:59",
+    "keterangan": "Monthly Fee ATM",
+    "debit": 3500.0,
+    "kredit": 0.0,
+    "saldo": 52175.22
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-01T21:41",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 75000.0,
+    "saldo": 6582644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-02T01:15",
+    "keterangan": "By. Adm. BSINet AUG 26",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 6572644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-03T16:53",
+    "keterangan": "TRF Dari - Jasmine Fathina Hakim",
+    "debit": 0.0,
+    "kredit": 2000.0,
+    "saldo": 6574644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-04T20:05",
+    "keterangan": "BIFAST - TRF Dari - Bank BRI Jkt - LITA SARI BANJARNAHO",
+    "debit": 0.0,
+    "kredit": 140000.0,
+    "saldo": 6714644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:20",
+    "keterangan": "BIFAST - TRF Dari - Bank KEB Hana Indonesia - AHMED MIFTAH GHIFFARI",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 6754644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:20",
+    "keterangan": "don - TRF Dari - MUHAMMAD HANIFIANSYAH",
+    "debit": 0.0,
+    "kredit": 70000.0,
+    "saldo": 6824644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:24",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 6884644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:25",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 10000.0,
+    "saldo": 6894644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:25",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - YUDITH ZHARIFAH UTAMI",
+    "debit": 0.0,
+    "kredit": 70000.0,
+    "saldo": 6964644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:28",
+    "keterangan": "BIFAST - TRF Dari - Bank Seabank - FAWZY MUHAMMAD DZAAKE",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 6994644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:30",
+    "keterangan": "260908203056485ILf PY260908203 056485ILf-1270-08009954 - TRF",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 7039644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:39",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - NAUFAL ZAHRAN AHNAFI",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 7119644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T20:44",
+    "keterangan": "BIFAST - TRF Dari - Shopeepay - ADHHARUL HAQQULLAH",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 7179644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T21:11",
+    "keterangan": "TRF Dari - Jasmine Fathina Hakim",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 7239644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-08T21:13",
+    "keterangan": "TRF Dari - MAULANA MUHAMMAD AD DZIKRI",
+    "debit": 0.0,
+    "kredit": 75000.0,
+    "saldo": 7314644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-09T00:26",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - IDA BAGUS PUTU DHARMA YUDHANA",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 7344644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-09T00:40",
+    "keterangan": "Bayar Kas Zahra FL1248337768-1 270-83377680 - TRF Dari - PT FLIP",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 7389644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-09T07:23",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - RAFI BARTIE PUTRA NAYAR",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 7449644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-09T07:28",
+    "keterangan": "BIFAST - TRF Dari - Dana - MOHAMMAD WAHYU DWI NUGROHO",
+    "debit": 0.0,
+    "kredit": 10000.0,
+    "saldo": 7459644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-10T10:31",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - AHMAD MAULANAAL FAREL R",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 7489644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-10T10:35",
+    "keterangan": "BIFAST - TRF Dari - BANK JAGO - BIMO RAJENDRA WIDYADHANA",
+    "debit": 0.0,
+    "kredit": 75000.0,
+    "saldo": 7564644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-10T10:40",
+    "keterangan": "BIFAST - TRF Dari - BANK JAGO - AKHTAR ZIA FAIZARROBBI",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 7579644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-10T10:43",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 7594644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-10T10:48",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - ARY RATNAAIDA SAFA",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 7609644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-10T22:18",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - ROFIFAH ZAIN NUR ALFIYAH",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 7639644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-11T17:50",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 7699644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-13T20:04",
+    "keterangan": "BIFAST - TRF Dari - Bank DBS Indonesia - MARIA STEPHANIE FEBRYANA KRISTIJANT",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 7714644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-13T20:05",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - HAFIDZ PUTRA DERMAWA",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 7774644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-13T20:07",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - YUSTISIO PRIYATNO",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 7804644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-13T21:08",
+    "keterangan": "260913210830223NdG Kas Juni sd Desembe PY260913210830223NdG- 1270-",
+    "debit": 0.0,
+    "kredit": 105000.0,
+    "saldo": 7909644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-16T10:51",
+    "keterangan": "ISUUYO1U - IRE Val - PI FLIP 260916105126779LIm Kas Rara PY 260916105126779L1m-1270-160068 77 - TRF Dari - PT FLIP",
+    "debit": 0.0,
+    "kredit": 90000.0,
+    "saldo": 7999644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_01.pdf",
+    "waktu_transaksi": "2026-09-17T01:02",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 120000.0,
+    "saldo": 8119644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T12:15",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - IDA BAGUS PUTU DHARMA YUDHANA",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 8159644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T12:57",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - FAIZ WILLY ABIYYU",
+    "debit": 0.0,
+    "kredit": 70000.0,
+    "saldo": 8229644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T20:22",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - AYU ALFIA PUTRI",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 8289644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T20:28",
+    "keterangan": "BIFAST - TRF Dari - Bank BRI Jkt - AKHMAD SYAUQI RIFAN",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 8369644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T20:50",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - MUHAMMAD AKHTAR MAULANA",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 8409644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T20:53",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - AHMAD FARHAD MABRURY",
+    "debit": 0.0,
+    "kredit": 90000.0,
+    "saldo": 8499644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T21:12",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - IMTIYAZ SHAFHAL AFIF",
+    "debit": 0.0,
+    "kredit": 100000.0,
+    "saldo": 8599644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-23T21:41",
+    "keterangan": "BIFAST - TRF Dari - Bank Permata - FLIPTECH LENTERA INSPIRASI PERTIWI",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 8679644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T08:52",
+    "keterangan": "BIFAST - TRF Dari - Bank Jagc UUS - IZZANA FIRDAUNNISA",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 8759644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T09:45",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - RIU SHANDY LINTAR PRATAM",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 8799644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T11:28",
+    "keterangan": "TRF Dari - 114 - ATHAYA HAFIDZ FUROON ARRAHMAN",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 8879644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T19:57",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - MUHAMMAD AKHTAR MAULANA",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 8919644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T20:43",
+    "keterangan": "2609242043367658tz PY 260924204 3367658tz-1270- 24017650 - TRF Dari - PT FLIP",
+    "debit": 0.0,
+    "kredit": 100000.0,
+    "saldo": 9019644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T21:38",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 9099644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T21:38",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 80000.0,
+    "saldo": 9179644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T21:58",
+    "keterangan": "BIFAST - TRF Dari - Bank Jagc UUS - ZASKIA MU AZATUN MAHMUD",
+    "debit": 0.0,
+    "kredit": 140000.0,
+    "saldo": 9319644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-24T22:08",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - M KHADAVI KHALID",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 9379644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-25T19:43",
+    "keterangan": "ormawa visit hmsi - TRF Dari - EDWIN RIKSAKOMARA",
+    "debit": 0.0,
+    "kredit": 6000000.0,
+    "saldo": 15379644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-25T23:21",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 15439644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-27T22:22",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 15454644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-28T12:46",
+    "keterangan": "BIFAST - TRF Ke - Bank Mandiri - dana talangan OV",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 15452144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_03.pdf",
+    "waktu_transaksi": "2026-09-28T12:46",
+    "keterangan": "BIFAST - TRF Ke - Bank Mandiri - dana talangan OV",
+    "debit": 6000000.0,
+    "kredit": 0.0,
+    "saldo": 9452144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-01T13:50",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - FADHIIL AKMAL HAMIZAN",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 9497144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-01T13:59",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - ALIYA NUR KAMILA SIL",
+    "debit": 0.0,
+    "kredit": 75000.0,
+    "saldo": 9572144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-01T14:04",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 20000.0,
+    "saldo": 9592144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-01T15:00",
+    "keterangan": "BIFAST - TRF Dari - Bank CIMB Niaga Syariah - EDWIN RIKSAKOMARA",
+    "debit": 0.0,
+    "kredit": 8500000.0,
+    "saldo": 18092144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-01T15:48",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK RANGSA",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 18122144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-02T01:04",
+    "keterangan": "By. Adm. BSINet SEP 26",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 18112144.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-02T08:09",
+    "keterangan": "BIFAST - TRF Ke - Bank Seabank - Dana talangan 1 Wisuda",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 18109644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-02T08:09",
+    "keterangan": "BIFAST - TRF Ke - Bank Seabank - Dana talangan Wisuda",
+    "debit": 4500000.0,
+    "kredit": 0.0,
+    "saldo": 13609644.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-03T19:58",
+    "keterangan": "BIFAST - TRF Dari - Bank CIMB Niaga Syariah - EDWIN RIKSAKOMARA",
+    "debit": 0.0,
+    "kredit": 11017062.0,
+    "saldo": 24626706.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-03T21:22",
+    "keterangan": "BIFAS I - IKF Vari - Bank Mandiri - MILAWATI",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 24656706.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-05T11:24",
+    "keterangan": "BIFAST - TRF Ke - Bank Seabank - Dana Talangan 2 Wisuda 134",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 24654206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-05T11:24",
+    "keterangan": "BIFAST - TRF Ke - Bank Seabank - Dana Talangan 2 Wisuda 134",
+    "debit": 4000000.0,
+    "kredit": 0.0,
+    "saldo": 20654206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:05",
+    "keterangan": "OR 051026 PSNJ SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 20694206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:07",
+    "keterangan": "OR 051026 4152 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 20754206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:08",
+    "keterangan": "OR 051026 1410 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 20814206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:09",
+    "keterangan": "OR 051026 9245 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 20829206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:09",
+    "keterangan": "OR 051026 0645 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 90000.0,
+    "saldo": 20919206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:10",
+    "keterangan": "OR 051026 5342 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 20964206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:13",
+    "keterangan": "OR 051026 7072 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 21024206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:14",
+    "keterangan": "OR 051026 4977 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 105000.0,
+    "saldo": 21129206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-06T09:14",
+    "keterangan": "OR 051026 0161 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 21189206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_04.pdf",
+    "waktu_transaksi": "2026-10-07T08:16",
+    "keterangan": "OR 061026 9698 SOSIAL HMSI ITS",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 21219206.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-02T00:47",
+    "keterangan": "By. Adm. BSINet JUN 26",
+    "debit": 10000.0,
+    "kredit": 0.0,
+    "saldo": 472500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-02T18:31",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - KANIA PUTRI BAIHAKIM",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 517500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-06T17:38",
+    "keterangan": "BIFADS 1 - IKF Vari - Bank Seabank - FARADITA SYAHARANI MURDIYANA",
+    "debit": 0.0,
+    "kredit": 500000.0,
+    "saldo": 1017500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-07T10:41",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 1047500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-09T10:26",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - AHMAD MAULANA AL FAREL R",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 1062500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-10T13:35",
+    "keterangan": "BIFAST - TRF Dari - BANK BNI - RAFI BARTIE PUTRA NAYAR",
+    "debit": 0.0,
+    "kredit": 40000.0,
+    "saldo": 1102500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-10T22:14",
+    "keterangan": "BIFAST - TRF Dari - Bank BRI Jkt - ROFIFAH ZAIN NUR ALF",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 1132500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-10T22:53",
+    "keterangan": "KAS HMSI Zahra FL1215485559-12 70- 54855590 - TRF Dari - PT FLIP",
+    "debit": 0.0,
+    "kredit": 60000.0,
+    "saldo": 1192500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-11T04:56",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 30000.0,
+    "saldo": 1222500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-11T22:03",
+    "keterangan": "BIFAST - TRF Dari - BANK CIMB Niaga - DOMPET ANAK BANGSA",
+    "debit": 0.0,
+    "kredit": 20000.0,
+    "saldo": 1242500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-14T17:45",
+    "keterangan": "BIFAST - TRF Dari - Bank BCA - RAFFI DEVA ANARGYA",
+    "debit": 0.0,
+    "kredit": 140000.0,
+    "saldo": 1382500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-15T16:58",
+    "keterangan": "BIFAST - TRF Dari - Bank Mandiri - MUHAMMAD AKBAR ILMAN",
+    "debit": 0.0,
+    "kredit": 20000.0,
+    "saldo": 1402500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-25T23:34",
+    "keterangan": "BIFAST - TRF Dari - Bank Digital BCA - Raffly Faizal Altarig",
+    "debit": 0.0,
+    "kredit": 45000.0,
+    "saldo": 1447500.0
+  },
+  {
+    "bank": "BSI",
+    "no_rekening": "5026062006",
+    "source_file": "bsi_05.pdf",
+    "waktu_transaksi": "2026-07-29T16:16",
+    "keterangan": "BIFAST - TRF Dari - Bank CIMB Niaga Syariah - EDWIN RIKSAKOMARA",
+    "debit": 0.0,
+    "kredit": 4105144.0,
+    "saldo": 5552644.0
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-01T14:02:37",
+    "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+    "debit": 0.0,
+    "kredit": 4000000.0,
+    "saldo": 4023570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-01T16:38:58",
+    "keterangan": "Biaya transfer BI Fast SI Hr",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 4021070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-01T16:38:58",
+    "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 3987500.0,
+    "kredit": 0.0,
+    "saldo": 33570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-17T09:20:17",
+    "keterangan": "Biaya administrasi kartu debit",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 27570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-21T06:15:16",
+    "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208 Hadiah ultah we ays",
+    "debit": 0.0,
+    "kredit": 2000000.0,
+    "saldo": 2027570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-21T10:28:18",
+    "keterangan": "Biaya transfer BI Fast",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 2025070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-21T10:28:18",
+    "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 2000000.0,
+    "kredit": 0.0,
+    "saldo": 25070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-30T10:37:48",
+    "keterangan": "Transfer BI Fast 1 Dari SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 0.0,
+    "kredit": 55000.0,
+    "saldo": 80070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-30T10:39:10",
+    "keterangan": "Transfer BI Fast Dari SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 0.0,
+    "kredit": 20000.0,
+    "saldo": 100070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-30T10:40:26",
+    "keterangan": "Top-up e-money 6032982872260425",
+    "debit": 75000.0,
+    "kredit": 0.0,
+    "saldo": 25070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_01.pdf",
+    "waktu_transaksi": "2026-05-31T23:59:00",
+    "keterangan": "Biaya administrasi rekening",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 19070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685106",
+    "source_file": "mandiri_02.pdf",
+    "waktu_transaksi": "2026-06-01T11:07:52",
+    "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+    "debit": 0.0,
+    "kredit": 4000000.0,
+    "saldo": 4019070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685106",
+    "source_file": "mandiri_02.pdf",
+    "waktu_transaksi": "2026-06-01T11:13:27",
+    "keterangan": "Biaya transfer BI Fast",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 4016570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685106",
+    "source_file": "mandiri_02.pdf",
+    "waktu_transaksi": "2026-06-01T11:13:27",
+    "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 3987500.0,
+    "kredit": 0.0,
+    "saldo": 29070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685106",
+    "source_file": "mandiri_02.pdf",
+    "waktu_transaksi": "2026-06-03T07:34:12",
+    "keterangan": "Biaya administrasi kartu debit",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 23070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685106",
+    "source_file": "mandiri_02.pdf",
+    "waktu_transaksi": "2026-06-30T23:59:00",
+    "keterangan": "Biaya administrasi rekening",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 17070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685106",
+    "source_file": "mandiri_02.pdf",
+    "waktu_transaksi": "2026-06-30T23:59:00",
+    "keterangan": "Biaya saldo minimum 4",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 12070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_03.pdf",
+    "waktu_transaksi": "2026-07-02T08:14:49",
+    "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+    "debit": 0.0,
+    "kredit": 5000000.0,
+    "saldo": 5012070.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_03.pdf",
+    "waktu_transaksi": "2026-07-02T08:17:47",
+    "keterangan": "Biaya transfer BI Fast",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 5009570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_03.pdf",
+    "waktu_transaksi": "2026-07-02T08:17:47",
+    "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 4980000.0,
+    "kredit": 0.0,
+    "saldo": 29570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_03.pdf",
+    "waktu_transaksi": "2026-07-03T06:00:06",
+    "keterangan": "Biaya administrasi kartu debit",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 23570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_03.pdf",
+    "waktu_transaksi": "2026-07-31T23:59:00",
+    "keterangan": "Biaya administrasi rekening",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 17570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_03.pdf",
+    "waktu_transaksi": "2026-07-31T23:59:00",
+    "keterangan": "Biaya saldo minimum",
+    "debit": 5000.0,
+    "kredit": 0.0,
+    "saldo": 12570.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-01T08:11:06",
+    "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+    "debit": 0.0,
+    "kredit": 4000000.0,
+    "saldo": 4461163.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-01T08:47:50",
+    "keterangan": "Pembayaran Gopay Payment 60739081236027765 4",
+    "debit": 2940406.0,
+    "kredit": 0.0,
+    "saldo": 1520757.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-01T08:50:29",
+    "keterangan": "Biaya transfer ke Bank lain",
+    "debit": 6500.0,
+    "kredit": 0.0,
+    "saldo": 1514257.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-01T08:50:29",
+    "keterangan": "Transfer ke Bank lain SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 1489257.0,
+    "kredit": 0.0,
+    "saldo": 25000.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-03T06:29:03",
+    "keterangan": "Biaya administrasi kartu debit",
+    "debit": 6000.0,
+    "kredit": 0.0,
+    "saldo": 19000.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-18T19:19:01",
+    "keterangan": "Transfer BI Fast Dari SEABANK INDONESIA 1 ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 0.0,
+    "kredit": 15000.0,
+    "saldo": 34000.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-19T21:04:59",
+    "keterangan": "Transfer dari BANK MANDIRI KELLAN MATTHEW GULAR 1660004415089",
+    "debit": 0.0,
+    "kredit": 27000.0,
+    "saldo": 61000.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-21T10:59:41",
+    "keterangan": "Transaksi di EDC SPBU §1-601118 Surabaya (KotiD",
+    "debit": 20000.0,
+    "kredit": 0.0,
+    "saldo": 41000.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-22T16:07:45",
+    "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+    "debit": 0.0,
+    "kredit": 6000000.0,
+    "saldo": 6041000.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-22T16:27:58",
+    "keterangan": "Biaya transfer BI Fast",
+    "debit": 2500.0,
+    "kredit": 0.0,
+    "saldo": 6038500.8
+  },
+  {
+    "bank": "MANDIRI",
+    "no_rekening": "1370021685108",
+    "source_file": "mandiri_05.pdf",
+    "waktu_transaksi": "2026-09-22T16:27:58",
+    "keterangan": "Transfer BI Fast Ke SEABANK INDONESIA ARYA WIRAGUNA DWIPUT 901991495604",
+    "debit": 6001500.0,
+    "kredit": 0.0,
+    "saldo": 37000.8
+  }
+]

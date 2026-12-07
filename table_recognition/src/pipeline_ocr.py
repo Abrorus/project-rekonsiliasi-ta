@@ -9,7 +9,7 @@ Keluaran `process_pdf_ocr` (format results.json):
 import os
 import re
 
-from src.balance import koreksi_dp, validasi_ringkasan
+from src.balance import koreksi_dp, total_cocok, total_footer_terpercaya, validasi_ringkasan
 from src.ocr_engine import baca_halaman, kenali_bank_kata, kata, teks_halaman
 from src.ocr_meta import ambil_meta
 from src.scan_parse import bersihkan_keterangan, parse_jam, parse_nominal, parse_tanggal
@@ -18,6 +18,8 @@ from src.scan_preprocess import render_pages, siapkan_halaman
 DESIMAL = {"bca": 2, "bri": 2, "bsi": 2, "bni": 0, "mandiri": 2}
 RE_BRI = re.compile(r"(\d{2})\s*/\s*(\d{2})\s*/\s*(\d{2})\s*(\d{2})\s*:?\s*(\d{2})\s*:?\s*(\d{2})")
 RE_BSI = re.compile(r"(\d{2})\s*-\s*(\d{2})\s*-\s*(\d{4})\s*(\d{2})\s*[.:]?\s*(\d{2})")
+RE_TGL_BSI = re.compile(r"(\d{2})\s*-\s*(\d{2})\s*-\s*(\d{4})")
+RE_JAM_BSI = re.compile(r"(?<!\d)([01]\d|2[0-3])\s*[.:]\s*([0-5]\d)(?!\d)")
 RE_BCA = re.compile(r"(\d{2})\s*/\s*(\d{2})")
 
 
@@ -34,11 +36,17 @@ def _parse_dt(bank, teks):
             if _valid_tgl(d, mo) and h < 24 and mi < 60 and s < 60:
                 return d, mo, 2000 + y, (h, mi, s)
     elif bank == "bsi":
-        x = RE_BSI.search(teks)
+        x = RE_TGL_BSI.search(teks)
         if x:
-            d, mo, y, h, mi = map(int, x.groups())
-            if _valid_tgl(d, mo) and h < 24 and mi < 60:
-                return d, mo, y, (h, mi)
+            d, mo, y = map(int, x.groups())
+            if _valid_tgl(d, mo):
+                j = RE_JAM_BSI.search(teks, x.end())   # jam pertama yang valid setelah tanggal
+                if j:
+                    return d, mo, y, (int(j.group(1)), int(j.group(2)))
+                x2 = RE_BSI.search(teks)               # cadangan: jam tanpa pemisah
+                if x2 and int(x2.group(4)) < 24 and int(x2.group(5)) < 60:
+                    return d, mo, y, (int(x2.group(4)), int(x2.group(5)))
+                return d, mo, y, None
     elif bank == "bca":
         x = RE_BCA.search(teks)
         if x and _valid_tgl(int(x.group(1)), int(x.group(2))):
@@ -167,6 +175,8 @@ def process_pdf_ocr(path, dpi=200):
         bawah = teks_halaman(gray0, int(gray0.shape[0] * 0.5), None)
     meta = ambil_meta(bank, atas, bawah)
     hasil["no_rekening"] = meta.get("no_rekening")
+    hasil["meta_mentah"] = {"teks_atas": atas, "teks_bawah": bawah,
+                            "meta": {k: (list(v) if isinstance(v, tuple) else v) for k, v in meta.items()}}
     tahun, bulan = meta.get("periode", (None, None))
     if hasil["no_rekening"] is None:
         hasil["masalah"].append("nomor rekening tidak terbaca")
@@ -189,14 +199,19 @@ def process_pdf_ocr(path, dpi=200):
                             "nominal": " ".join(filter(None, [r.get(k, "") for k in
                                                               {"bca": ["mut"], "bri": ["deb", "kre"], "bsi": ["deb", "kre"],
                                                                "bni": ["nom"], "mandiri": ["nom"]}[bank]])),
-                            "saldo": r.get("sd", "")} for r, _ in semua]
+                            "saldo": r.get("sd", ""),
+                            "tanggal_obs": list(r.get("tanggal_obs") or [])} for r, _ in semua]
     if not vals:
         hasil["masalah"].append("tidak ada baris transaksi terbaca")
         return hasil
 
     def bangun(nom_saldo):
-        recs, hari_prev, prev = [], None, None
+        recs, hari_prev, prev, bt_prev = [], None, None, (None, None)
         for v, (nom, sal) in zip(vals, nom_saldo):
+            if v["hari"] is not None and v["bulan"] is not None and v["tahun"] is not None:
+                bt_prev = (v["tahun"], v["bulan"])
+            elif v["bulan"] is None or v["tahun"] is None:   # bulan/tahun dari baris sebelumnya
+                v["tahun"], v["bulan"] = bt_prev
             v["jam"] = _pilih_jam(v, prev)
             if v["jam"]:
                 prev = ((v["tahun"], v["bulan"], v["hari"]), v["jam"])
@@ -209,7 +224,14 @@ def process_pdf_ocr(path, dpi=200):
 
     koreksi_in = [dict(nominal=v["nominal_obs"], saldo=v["saldo_obs"]) for v in vals]
     out, koreksi = koreksi_dp(koreksi_in, meta.get("saldo_awal"), meta.get("saldo_akhir"), desimal=DESIMAL[bank],
-                          saldo_opsional=(bank == "bca"))
+                              saldo_opsional=(bank == "bca"))
+    tf = total_footer_terpercaya(meta)
+    if tf is not None and not total_cocok(out, tf):     # footer terpercaya tidak cocok: cari rantai yang cocok
+        out2, koreksi2 = koreksi_dp(koreksi_in, meta.get("saldo_awal"), meta.get("saldo_akhir"),
+                                    desimal=DESIMAL[bank], saldo_opsional=(bank == "bca"), total_footer=tf)
+        if total_cocok(out2, tf):
+            out, koreksi = out2, koreksi2
+            hasil.setdefault("catatan", []).append("rantai saldo dipilih ulang agar total debit/kredit cocok footer")
     hasil["transaksi"] = bangun([(r["nominal"], r["saldo"]) for r in out])
     hasil["koreksi"] = koreksi
 
@@ -221,10 +243,20 @@ def process_pdf_ocr(path, dpi=200):
     if any(r["saldo"] is None for r in recs):
         hasil["masalah"].append("ada baris tanpa saldo yang bisa dihitung")
     else:
+        cat_footer = []
         hasil["masalah"] += validasi_ringkasan(recs, meta.get("saldo_akhir"), meta.get("total_debit"),
-                                               meta.get("total_kredit"), meta.get("n_debit"), meta.get("n_kredit"))
-    if any(r["waktu_transaksi"] is None for r in recs):
-        hasil["masalah"].append("ada baris dengan tanggal tidak terbaca")
+                                               meta.get("total_kredit"), meta.get("n_debit"), meta.get("n_kredit"),
+                                               saldo_awal=meta.get("saldo_awal"), catatan=cat_footer)
+        if cat_footer:
+            hasil.setdefault("catatan", []).extend(cat_footer)
+    tgl_hilang = [i + 1 for i, (v, r) in enumerate(zip(vals, recs))
+                  if r["waktu_transaksi"] is None or (bank in ("bsi", "bri") and v["hari"] is None)]
+    if tgl_hilang:
+        hasil["masalah"].append("ada baris dengan tanggal tidak terbaca (baris " + ", ".join(map(str, tgl_hilang)) + ")")
+    if bank in ("bsi", "bri"):
+        jam_hilang = [i + 1 for i, v in enumerate(vals) if v["jam"] is None and (i + 1) not in tgl_hilang]
+        if jam_hilang:
+            hasil["masalah"].append("jam tidak terbaca (baris " + ", ".join(map(str, jam_hilang)) + ")")
     if koreksi:
         hasil.setdefault("catatan", []).append(f"{len(koreksi)} koreksi saldo diterapkan")
     hasil["status"] = "OK" if not hasil["masalah"] else "PERLU_REVIEW"

@@ -1,0 +1,597 @@
+{
+  "file": "mandiri_07.pdf",
+  "transactions": [
+    {
+      "row_index": 1,
+      "waktu_transaksi": "2025-10-01T07:56:23",
+      "keterangan": "Transfer dari BANK MANDIRI NI LUH PUTU SRI WIDA 1370014161208",
+      "debit": 0.0,
+      "kredit": 4000000.0,
+      "saldo": 4059513.8
+    },
+    {
+      "row_index": 2,
+      "waktu_transaksi": "2025-10-01T08:25:27",
+      "keterangan": "Pembayaran SPayLater 896180331969100325",
+      "debit": 904593.0,
+      "kredit": 0.0,
+      "saldo": 3154920.8
+    },
+    {
+      "row_index": 3,
+      "waktu_transaksi": "2025-10-01T15:34:59",
+      "keterangan": "Pembayaran QR ke LO32 PANGSIT MIE BANGKA 510413149254",
+      "debit": 30000.0,
+      "kredit": 0.0,
+      "saldo": 3124920.8
+    },
+    {
+      "row_index": 4,
+      "waktu_transaksi": "2025-10-02T01:41:05",
+      "keterangan": "Transaksi e-Commerce VAP-Netflix.com",
+      "debit": 65000.0,
+      "kredit": 0.0,
+      "saldo": 3059920.8
+    },
+    {
+      "row_index": 5,
+      "waktu_transaksi": "2025-10-02T07:39:13",
+      "keterangan": "Pembayaran QR ke ES HMSI 510424776153",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 3053920.8
+    },
+    {
+      "row_index": 6,
+      "waktu_transaksi": "2025-10-02T10:05:20",
+      "keterangan": "Pembayaran QR ke DEPOT CLARA SBY 510020119295",
+      "debit": 25000.0,
+      "kredit": 0.0,
+      "saldo": 3028920.8
+    },
+    {
+      "row_index": 7,
+      "waktu_transaksi": "2025-10-02T10:44:58",
+      "keterangan": "Pembayaran QR ke IS EXPO 2025 510420200910",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 3018920.8
+    },
+    {
+      "row_index": 8,
+      "waktu_transaksi": "2025-10-02T16:13:48",
+      "keterangan": "Pembayaran QR ke ES HMSI 510425052745",
+      "debit": 3000.0,
+      "kredit": 0.0,
+      "saldo": 3015920.8
+    },
+    {
+      "row_index": 9,
+      "waktu_transaksi": "2025-10-03T11:25:47",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 3013420.8
+    },
+    {
+      "row_index": 10,
+      "waktu_transaksi": "2025-10-03T11:25:47",
+      "keterangan": "Transfer BI Fast Ke BANK BNI ARYA WIRAGUNA DWIPUT 1780342641",
+      "debit": 750000.0,
+      "kredit": 0.0,
+      "saldo": 2263420.8
+    },
+    {
+      "row_index": 11,
+      "waktu_transaksi": "2025-10-03T11:32:52",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 2262920.8
+    },
+    {
+      "row_index": 12,
+      "waktu_transaksi": "2025-10-03T11:32:52",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 2212920.8
+    },
+    {
+      "row_index": 13,
+      "waktu_transaksi": "2025-10-03T14:50:48",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 2212420.8
+    },
+    {
+      "row_index": 14,
+      "waktu_transaksi": "2025-10-03T14:50:48",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 136860.0,
+      "kredit": 0.0,
+      "saldo": 2075560.8
+    },
+    {
+      "row_index": 15,
+      "waktu_transaksi": "2025-10-03T15:02:35",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 2073060.8
+    },
+    {
+      "row_index": 16,
+      "waktu_transaksi": "2025-10-03T15:02:35",
+      "keterangan": "Transfer BI Fast Ke BRI ZUKHROTUL MUBAIDAH 618201020344539",
+      "debit": 200500.0,
+      "kredit": 0.0,
+      "saldo": 1872560.8
+    },
+    {
+      "row_index": 17,
+      "waktu_transaksi": "2025-10-03T15:04:29",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 14414587049",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 1869060.8
+    },
+    {
+      "row_index": 18,
+      "waktu_transaksi": "2025-10-03T15:04:29",
+      "keterangan": "Pembayaran PLN Prabayar 14414587049",
+      "debit": 200000.0,
+      "kredit": 0.0,
+      "saldo": 1669060.8
+    },
+    {
+      "row_index": 19,
+      "waktu_transaksi": "2025-10-03T23:59:59",
+      "keterangan": "Biaya administrasi kartu debit",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 1663060.8
+    },
+    {
+      "row_index": 20,
+      "waktu_transaksi": "2025-10-04T12:40:22",
+      "keterangan": "Pembayaran QR ke TINI AGUSTINI 510049342148",
+      "debit": 115000.0,
+      "kredit": 0.0,
+      "saldo": 1548060.8
+    },
+    {
+      "row_index": 21,
+      "waktu_transaksi": "2025-10-04T14:12:08",
+      "keterangan": "Pembayaran QR ke ALGO SIDOARJO - QRIS 527714649148",
+      "debit": 18400.0,
+      "kredit": 0.0,
+      "saldo": 1529660.8
+    },
+    {
+      "row_index": 22,
+      "waktu_transaksi": "2025-10-04T15:28:57",
+      "keterangan": "Pembayaran QR ke cahaya baru, GUBENG 510441239464",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 1524660.8
+    },
+    {
+      "row_index": 23,
+      "waktu_transaksi": "2025-10-04T15:48:25",
+      "keterangan": "Pembayaran QR ke ALGO SIDOARJO - QRIS 527715697336",
+      "debit": 37100.0,
+      "kredit": 0.0,
+      "saldo": 1487560.8
+    },
+    {
+      "row_index": 24,
+      "waktu_transaksi": "2025-10-05T09:51:37",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 1485060.8
+    },
+    {
+      "row_index": 25,
+      "waktu_transaksi": "2025-10-05T09:51:37",
+      "keterangan": "Transfer BI Fast Ke BRI I GUSTI AYU NENGAH A 97601001514500",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 1475060.8
+    },
+    {
+      "row_index": 26,
+      "waktu_transaksi": "2025-10-05T14:33:16",
+      "keterangan": "Pembayaran QR ke IDM QRIS LIVIN 527814992094",
+      "debit": 20700.0,
+      "kredit": 0.0,
+      "saldo": 1454360.8
+    },
+    {
+      "row_index": 27,
+      "waktu_transaksi": "2025-10-05T14:45:44",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893083114595683",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 1453860.8
+    },
+    {
+      "row_index": 28,
+      "waktu_transaksi": "2025-10-05T14:45:44",
+      "keterangan": "Pembayaran ShopeePay 893083114595683",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 1403860.8
+    },
+    {
+      "row_index": 29,
+      "waktu_transaksi": "2025-10-06T12:49:05",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 1403360.8
+    },
+    {
+      "row_index": 30,
+      "waktu_transaksi": "2025-10-06T12:49:05",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 59000.0,
+      "kredit": 0.0,
+      "saldo": 1344360.8
+    },
+    {
+      "row_index": 31,
+      "waktu_transaksi": "2025-10-07T02:13:59",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 1343860.8
+    },
+    {
+      "row_index": 32,
+      "waktu_transaksi": "2025-10-07T02:13:59",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 120000.0,
+      "kredit": 0.0,
+      "saldo": 1223860.8
+    },
+    {
+      "row_index": 33,
+      "waktu_transaksi": "2025-10-07T18:41:05",
+      "keterangan": "Penarikan tunai tanpa kartu Di ATM SBY IM KEPUTIH 01 081236027765",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 1123860.8
+    },
+    {
+      "row_index": 34,
+      "waktu_transaksi": "2025-10-08T07:34:00",
+      "keterangan": "Pembayaran QR ke ES HMSI 510480214554",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 1117860.8
+    },
+    {
+      "row_index": 35,
+      "waktu_transaksi": "2025-10-08T10:14:20",
+      "keterangan": "Pembayaran QR ke Geprek Clara Surabaya, Bu 510488369348",
+      "debit": 25000.0,
+      "kredit": 0.0,
+      "saldo": 1092860.8
+    },
+    {
+      "row_index": 36,
+      "waktu_transaksi": "2025-10-08T10:39:12",
+      "keterangan": "Pembayaran QR ke KNQ CORNER 510480507904",
+      "debit": 13000.0,
+      "kredit": 0.0,
+      "saldo": 1079860.8
+    },
+    {
+      "row_index": 37,
+      "waktu_transaksi": "2025-10-08T13:01:12",
+      "keterangan": "Pembayaran QR ke IS EXPO 2025 510480842077",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 1069860.8
+    },
+    {
+      "row_index": 38,
+      "waktu_transaksi": "2025-10-08T14:11:15",
+      "keterangan": "Transaksi e-Commerce VAP-APPLE.COM",
+      "debit": 159000.0,
+      "kredit": 0.0,
+      "saldo": 910860.8
+    },
+    {
+      "row_index": 39,
+      "waktu_transaksi": "2025-10-08T16:00:11",
+      "keterangan": "Transaksi e-Commerce VAP-APPLE.COM",
+      "debit": 159000.0,
+      "kredit": 0.0,
+      "saldo": 751860.8
+    },
+    {
+      "row_index": 40,
+      "waktu_transaksi": "2025-10-08T19:24:06",
+      "keterangan": "Biaya transaksi bank Pembayaran ShopeePay 893081236027765",
+      "debit": 500.0,
+      "kredit": 0.0,
+      "saldo": 751360.8
+    },
+    {
+      "row_index": 41,
+      "waktu_transaksi": "2025-10-08T19:24:06",
+      "keterangan": "Pembayaran ShopeePay 893081236027765",
+      "debit": 63000.0,
+      "kredit": 0.0,
+      "saldo": 688360.8
+    },
+    {
+      "row_index": 42,
+      "waktu_transaksi": "2025-10-09T13:11:16",
+      "keterangan": "Transaksi e-Commerce VAP-APPLE.COM",
+      "debit": 49000.0,
+      "kredit": 0.0,
+      "saldo": 639360.8
+    },
+    {
+      "row_index": 43,
+      "waktu_transaksi": "2025-10-10T13:49:29",
+      "keterangan": "Pembayaran Finnet Indonesia, PT 8804460024575845",
+      "debit": 121000.0,
+      "kredit": 0.0,
+      "saldo": 518360.8
+    },
+    {
+      "row_index": 44,
+      "waktu_transaksi": "2025-10-11T18:28:24",
+      "keterangan": "Pembayaran QR ke PANDE NYOMAN MALIADA, Dig 510516749046",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 508360.8
+    },
+    {
+      "row_index": 45,
+      "waktu_transaksi": "2025-10-11T19:14:35",
+      "keterangan": "Pembayaran QR ke WAROENG SEMETON BALI 2 510513939871",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 488360.8
+    },
+    {
+      "row_index": 46,
+      "waktu_transaksi": "2025-10-11T19:28:29",
+      "keterangan": "Pembayaran QR ke IDM QRIS LIVIN 528419316261",
+      "debit": 16500.0,
+      "kredit": 0.0,
+      "saldo": 471860.8
+    },
+    {
+      "row_index": 47,
+      "waktu_transaksi": "2025-10-13T15:31:09",
+      "keterangan": "Pembayaran QR ke Selak Sore 510135997489",
+      "debit": 7000.0,
+      "kredit": 0.0,
+      "saldo": 464860.8
+    },
+    {
+      "row_index": 48,
+      "waktu_transaksi": "2025-10-15T09:27:28",
+      "keterangan": "Transaksi e-Commerce VAP-APPLE.COM",
+      "debit": 51000.0,
+      "kredit": 0.0,
+      "saldo": 413860.8
+    },
+    {
+      "row_index": 49,
+      "waktu_transaksi": "2025-10-16T17:53:32",
+      "keterangan": "Transaksi e-Commerce VAP-APPLE.COM",
+      "debit": 18000.0,
+      "kredit": 0.0,
+      "saldo": 395860.8
+    },
+    {
+      "row_index": 50,
+      "waktu_transaksi": "2025-10-19T01:59:39",
+      "keterangan": "Pembayaran QR ke PAKAR NASI UDUK 510580654942",
+      "debit": 7000.0,
+      "kredit": 0.0,
+      "saldo": 388860.8
+    },
+    {
+      "row_index": 51,
+      "waktu_transaksi": "2025-10-19T10:55:43",
+      "keterangan": "Pembayaran QR ke AADK COFFEE EAST MARKET 510199021088",
+      "debit": 20000.0,
+      "kredit": 0.0,
+      "saldo": 368860.8
+    },
+    {
+      "row_index": 52,
+      "waktu_transaksi": "2025-10-19T13:35:37",
+      "keterangan": "Pembayaran QR ke SPBU 54.601.02 510199366754",
+      "debit": 50000.0,
+      "kredit": 0.0,
+      "saldo": 318860.8
+    },
+    {
+      "row_index": 53,
+      "waktu_transaksi": "2025-10-19T15:39:17",
+      "keterangan": "Pembayaran QR ke ES HMSI 510591885135",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 312860.8
+    },
+    {
+      "row_index": 54,
+      "waktu_transaksi": "2025-10-19T22:32:17",
+      "keterangan": "Biaya transaksi bank Pembayaran PLN Prabayar 14414587049",
+      "debit": 3500.0,
+      "kredit": 0.0,
+      "saldo": 309360.8
+    },
+    {
+      "row_index": 55,
+      "waktu_transaksi": "2025-10-19T22:32:17",
+      "keterangan": "Pembayaran PLN Prabayar 14414587049",
+      "debit": 100000.0,
+      "kredit": 0.0,
+      "saldo": 209360.8
+    },
+    {
+      "row_index": 56,
+      "waktu_transaksi": "2025-10-20T10:11:01",
+      "keterangan": "Pembayaran QR ke ES HMSI 510603356688",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 203360.8
+    },
+    {
+      "row_index": 57,
+      "waktu_transaksi": "2025-10-20T16:22:53",
+      "keterangan": "Pembayaran QR ke ALGO SIDOARJO - QRIS 529316746257",
+      "debit": 12500.0,
+      "kredit": 0.0,
+      "saldo": 190860.8
+    },
+    {
+      "row_index": 58,
+      "waktu_transaksi": "2025-10-20T16:53:01",
+      "keterangan": "Biaya transfer BI Fast",
+      "debit": 2500.0,
+      "kredit": 0.0,
+      "saldo": 188360.8
+    },
+    {
+      "row_index": 59,
+      "waktu_transaksi": "2025-10-20T16:53:01",
+      "keterangan": "Transfer BI Fast Ke BANK BNI ONKY ANUGERAH SUSANT 792212231",
+      "debit": 10400.0,
+      "kredit": 0.0,
+      "saldo": 177960.8
+    },
+    {
+      "row_index": 60,
+      "waktu_transaksi": "2025-10-21T10:43:35",
+      "keterangan": "Pembayaran QR ke Geprek Clara Surabaya, Bu 510610613442",
+      "debit": 22000.0,
+      "kredit": 0.0,
+      "saldo": 155960.8
+    },
+    {
+      "row_index": 61,
+      "waktu_transaksi": "2025-10-21T10:45:35",
+      "keterangan": "Pembayaran QR ke CAPPUCINO CINCAU 510210616708",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 145960.8
+    },
+    {
+      "row_index": 62,
+      "waktu_transaksi": "2025-10-21T13:34:18",
+      "keterangan": "Pembayaran QR ke Selak Sore 510210992509",
+      "debit": 11500.0,
+      "kredit": 0.0,
+      "saldo": 134460.8
+    },
+    {
+      "row_index": 63,
+      "waktu_transaksi": "2025-10-21T15:26:29",
+      "keterangan": "Pembayaran QR ke WARJU U 191 510611189750",
+      "debit": 8000.0,
+      "kredit": 0.0,
+      "saldo": 126460.8
+    },
+    {
+      "row_index": 64,
+      "waktu_transaksi": "2025-10-22T15:47:36",
+      "keterangan": "Pembayaran QR ke ES HMSI 510623309685",
+      "debit": 7000.0,
+      "kredit": 0.0,
+      "saldo": 119460.8
+    },
+    {
+      "row_index": 65,
+      "waktu_transaksi": "2025-10-22T16:27:24",
+      "keterangan": "Pembayaran QR ke IS EXPO 2025 510623389340",
+      "debit": 10000.0,
+      "kredit": 0.0,
+      "saldo": 109460.8
+    },
+    {
+      "row_index": 66,
+      "waktu_transaksi": "2025-10-22T20:08:25",
+      "keterangan": "Transfer ke BANK MANDIRI RAFIEF CHALVANI 1400022489125",
+      "debit": 15400.0,
+      "kredit": 0.0,
+      "saldo": 94060.8
+    },
+    {
+      "row_index": 67,
+      "waktu_transaksi": "2025-10-22T20:40:17",
+      "keterangan": "Pembayaran QR ke ES HMSI 510626772333",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 89060.8
+    },
+    {
+      "row_index": 68,
+      "waktu_transaksi": "2025-10-23T17:44:41",
+      "keterangan": "Pembayaran QR ke ES HMSI 510638506657",
+      "debit": 4000.0,
+      "kredit": 0.0,
+      "saldo": 85060.8
+    },
+    {
+      "row_index": 69,
+      "waktu_transaksi": "2025-10-26T19:14:56",
+      "keterangan": "Pembayaran QR ke Internal Affairs 510666164239",
+      "debit": 15000.0,
+      "kredit": 0.0,
+      "saldo": 70060.8
+    },
+    {
+      "row_index": 70,
+      "waktu_transaksi": "2025-10-29T17:31:06",
+      "keterangan": "Pembayaran QR ke ES HMSI 510698004471",
+      "debit": 3000.0,
+      "kredit": 0.0,
+      "saldo": 67060.8
+    },
+    {
+      "row_index": 71,
+      "waktu_transaksi": "2025-10-30T12:59:21",
+      "keterangan": "Pembayaran QR ke WARUNG BU SOL 510309811308",
+      "debit": 16000.0,
+      "kredit": 0.0,
+      "saldo": 51060.8
+    },
+    {
+      "row_index": 72,
+      "waktu_transaksi": "2025-10-30T13:19:36",
+      "keterangan": "Pembayaran QR ke ES HMSI 510709861920",
+      "debit": 6000.0,
+      "kredit": 0.0,
+      "saldo": 45060.8
+    },
+    {
+      "row_index": 73,
+      "waktu_transaksi": "2025-10-31T21:00:14",
+      "keterangan": "Pembayaran QR ke Internal Affairs 510718634116",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 40060.8
+    },
+    {
+      "row_index": 74,
+      "waktu_transaksi": "2025-10-31T23:59:00",
+      "keterangan": "Biaya administrasi rekening",
+      "debit": 5000.0,
+      "kredit": 0.0,
+      "saldo": 35060.8
+    }
+  ]
+}

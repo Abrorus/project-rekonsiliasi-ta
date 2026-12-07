@@ -123,5 +123,16 @@ class TestEvaluateSel(unittest.TestCase):
         self.assertEqual(r["n_dibandingkan"], 1)
 
 
+class TestAkurasiKolom(unittest.TestCase):
+    def test_akurasi_per_kolom(self):
+        gt = [{"waktu_transaksi": "2026-01-01T10:00:00", "debit": 0.0, "kredit": 100.0, "saldo": 100.0, "keterangan": "a"},
+              {"waktu_transaksi": "2026-01-02T10:00:00", "debit": 40.0, "kredit": 0.0, "saldo": 60.0, "keterangan": "b"}]
+        pred = [dict(gt[0]), dict(gt[1], waktu_transaksi="2026-01-02", saldo=61.0)]
+        r = evaluate_file(pred, gt)
+        self.assertEqual(r["benar_kolom"], {"waktu_transaksi": 1, "debit": 2, "kredit": 2, "saldo": 1})
+        self.assertAlmostEqual(r["akurasi_kolom"]["waktu_transaksi"], 0.5)
+        self.assertAlmostEqual(r["akurasi_kolom"]["debit"], 1.0)
+
+
 if __name__ == "__main__":
     unittest.main()

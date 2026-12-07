@@ -60,6 +60,16 @@ def cetak_evaluasi(ev):
     if t["n_file"]:
         print(f"[TOTAL] {t['n_file']} file  P={t['precision']:.3f} R={t['recall']:.3f} "
               f"F1={t['f1']:.3f} CER={t['cer_keterangan']:.4f}")
+    if ev["per_file"]:
+        kol = ("waktu_transaksi", "debit", "kredit", "saldo")
+        print("\n=== AKURASI PER KOLOM (baris GT dengan field benar / jumlah baris GT) ===")
+        print(f"{'':<14}" + "".join(f"{k.replace('_transaksi', ''):>10}" for k in kol))
+        for nama, r in ev["per_file"].items():
+            print(f"{nama:<14}" + "".join(f"{r['akurasi_kolom'][k]:>10.3f}" for k in kol))
+        for b, r in ev["per_bank"].items():
+            print(f"{'[' + b + ']':<14}" + "".join(f"{r['akurasi_kolom'][k]:>10.3f}" for k in kol))
+        if ev["total"]["n_file"]:
+            print(f"{'[TOTAL]':<14}" + "".join(f"{ev['total']['akurasi_kolom'][k]:>10.3f}" for k in kol))
     if "ocr_murni" in ev:
         print("\n=== PIPELINE SCAN: dua angka (A = OCR murni, B = setelah koreksi saldo) ===")
         for b, rb in ev["per_bank"].items():
