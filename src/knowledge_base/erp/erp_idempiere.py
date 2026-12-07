@@ -315,6 +315,7 @@ class IDempiereClient:
         invoice_id: Optional[int] = None,
         description: Optional[str] = None,
         date_trx: Optional[str] = None,
+        over_under_amt: Optional[float] = None,
     ) -> Dict:
         """
         Posting payment ke iDempiere.
@@ -324,6 +325,11 @@ class IDempiereClient:
 
         charge_id dan invoice_id tidak boleh diisi bersamaan.
         TenderType: A = Direct Deposit (bank), X = Cash (rekening Kas 1000001).
+
+        over_under_amt: selisih antara OpenAmt invoice dan PayAmt.
+          - Pembayaran sebagian: positif (sisa tagihan, misal 700.000)
+          - Kelebihan bayar: negatif (misal -200.000)
+          - Pembayaran penuh atau tanpa invoice: None / 0
         """
         if charge_id and invoice_id:
             raise ValueError("C_Charge_ID dan C_Invoice_ID tidak boleh diisi bersamaan")
@@ -346,6 +352,9 @@ class IDempiereClient:
             payload["C_Charge_ID"] = charge_id
         if invoice_id:
             payload["C_Invoice_ID"] = invoice_id
+        if over_under_amt is not None and over_under_amt != 0:
+            payload["IsOverUnderPayment"] = "Y"
+            payload["OverUnderAmt"] = over_under_amt
         if description:
             payload["Description"] = description[:255]
         if date_trx:
@@ -419,9 +428,11 @@ class IDempiereClient:
         """
         Mencocokkan transaksi bank dengan open invoice di iDempiere.
 
-        Strategi:
-        1. Cari invoice berdasarkan nama rekanan (fuzzy via contains)
-        2. Jika nominal cocok → MATCHED
+        Strategi (berurutan, berhenti di yang pertama cocok):
+        1. Nomor invoice teridentifikasi di keterangan → MATCHED
+        2. Nama rekanan + nominal persis sama (selisih < Rp1) → MATCHED
+        3. Nama rekanan + invoice tertua yang OpenAmt ≥ nominal → SUGGESTION
+           (pembayaran sebagian/cicilan; OverUnderAmt = OpenAmt - nominal)
         """
         if not nama_rekanan:
             return None
@@ -442,14 +453,16 @@ class IDempiereClient:
             except (ValueError, TypeError):
                 nom_float = None
 
+        # --- Prioritas 1 & 2: exact match ---
         for inv in invoices:
             inv_amt = float(inv.get("OpenAmt") or inv.get("GrandTotal") or 0)
             inv_no = inv.get("DocumentNo") or ""
             bp_name = inv.get("_bp_name") or ""
             is_sotrx = inv.get("IsSOTrx", True)
 
-            # Cek keterangan mengandung nomor invoice
+            # Prioritas 1: keterangan mengandung nomor invoice
             if inv_no and inv_no.upper() in keterangan.upper():
+                over_under = round(inv_amt - nom_float, 2) if nom_float else 0.0
                 return {
                     "matched": True,
                     "kriteria": "Nomor Invoice Teridentifikasi",
@@ -458,10 +471,11 @@ class IDempiereClient:
                     "partner_name": bp_name,
                     "kode_akun": "1.1.04.01" if is_sotrx else "2.1.01.01",
                     "amount": inv_amt,
+                    "over_under_amt": over_under,
                     "status_rekonsiliasi": "RECONCILED",
                 }
 
-            # Cek nominal cocok
+            # Prioritas 2: nominal persis sama
             if nom_float and inv_amt > 0 and abs(nom_float - inv_amt) < 1.0:
                 return {
                     "matched": True,
@@ -471,7 +485,38 @@ class IDempiereClient:
                     "partner_name": bp_name,
                     "kode_akun": "1.1.04.01" if is_sotrx else "2.1.01.01",
                     "amount": inv_amt,
+                    "over_under_amt": 0.0,
                     "status_rekonsiliasi": "RECONCILED",
+                }
+
+        # --- Prioritas 3: saran invoice tertua dengan OpenAmt >= nominal ---
+        # Cocok untuk pembayaran sebagian/cicilan; user tetap mengonfirmasi.
+        if nom_float and nom_float > 0:
+            # Urutkan berdasarkan DocumentNo (tertua dulu) sebagai proxy tanggal
+            candidates = []
+            for inv in invoices:
+                inv_amt = float(inv.get("OpenAmt") or inv.get("GrandTotal") or 0)
+                if inv_amt >= nom_float:
+                    candidates.append(inv)
+
+            if candidates:
+                # Ambil invoice tertua (DocumentNo terkecil)
+                candidates.sort(key=lambda x: x.get("DocumentNo") or "")
+                oldest = candidates[0]
+                oldest_amt = float(oldest.get("OpenAmt") or oldest.get("GrandTotal") or 0)
+                bp_name = oldest.get("_bp_name") or ""
+                is_sotrx = oldest.get("IsSOTrx", True)
+                over_under = round(oldest_amt - nom_float, 2)
+                return {
+                    "matched": True,
+                    "kriteria": "Saran Invoice Tertua (Pembayaran Sebagian)",
+                    "invoice_no": oldest.get("DocumentNo") or "",
+                    "invoice_id": oldest.get("C_Invoice_ID"),
+                    "partner_name": bp_name,
+                    "kode_akun": "1.1.04.01" if is_sotrx else "2.1.01.01",
+                    "amount": oldest_amt,
+                    "over_under_amt": over_under,
+                    "status_rekonsiliasi": "SUGGESTION",
                 }
 
         return None

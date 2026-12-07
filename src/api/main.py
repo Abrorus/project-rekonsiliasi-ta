@@ -866,6 +866,19 @@ def _post_payment_to_erp(
                 charge_id=charge_id or 1000010,
             )
         else:
+            # Hitung OverUnderAmt untuk pembayaran sebagian/kelebihan bayar
+            over_under = None
+            if invoice_id:
+                inv_open_amt = meta.get("invoice_open_amt") or meta.get("over_under_amt")
+                if inv_open_amt is not None:
+                    # over_under_amt sudah dihitung oleh match_invoice (OpenAmt - PayAmt)
+                    over_under = float(inv_open_amt)
+                elif trx.get("invoice_amount"):
+                    # Fallback: hitung dari invoice_amount yang tersimpan
+                    over_under = round(float(trx["invoice_amount"]) - nominal, 2)
+                    if abs(over_under) < 1.0:
+                        over_under = None  # Pembayaran penuh, tidak perlu OverUnderAmt
+
             result = erp_client.post_payment(
                 is_receipt=is_receipt,
                 amount=nominal,
@@ -875,6 +888,7 @@ def _post_payment_to_erp(
                 invoice_id=invoice_id,
                 description=f"SIREKON {keterangan[:200]}",
                 date_trx=tanggal,
+                over_under_amt=over_under,
             )
         logger.info(f"POST payment ERP berhasil: {result.get('id', result)}")
         return result, None
