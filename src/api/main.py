@@ -191,11 +191,22 @@ def health_check():
     except Exception:
         pass
 
+    try:
+        import cv2 as _cv2  # noqa: F401
+        cv2_ok = True
+    except ImportError:
+        cv2_ok = False
+
     return {
         "status": "healthy",
         "model_loaded": model is not None,
         "nlp_threshold": threshold,
         "table_module": process_pdf_table is not None,
+        "ocr_dependencies": {
+            "cv2": cv2_ok,
+            "tesseract": bool(shutil.which("tesseract")),
+            "poppler": bool(shutil.which("pdftoppm")),
+        },
         "supabase_connected": True,
         "erp_mode": erp_mode,
         "erp_base_url": os.getenv("ERP_BASE_URL", ""),
@@ -444,10 +455,16 @@ async def reconcile_pdf(file: UploadFile = File(...)):
             raw_records = deduplicate_records(raw_records)
 
         if not raw_records:
+            masalah = result.get("masalah", []) if isinstance(result, dict) else []
+            detail_msg = (
+                f"Ekstraksi PDF gagal: {'; '.join(str(m) for m in masalah)}"
+                if masalah
+                else "Tidak ada baris transaksi yang berhasil diekstrak dari PDF ini. Pastikan format tabel sesuai standar bank."
+            )
             return {
                 "filename": file.filename,
                 "total": 0,
-                "message": "Tidak ada baris transaksi yang berhasil diekstrak dari PDF ini. Pastikan format tabel sesuai standar bank.",
+                "message": detail_msg,
                 "hasil": [],
                 "data": [],
             }
@@ -1345,4 +1362,4 @@ def _update_confidence(kategori_node_id: str, konfirmasi: bool):
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run("src.api.main:app", host="127.0.0.1", port=8000, reload=True)
+    uvicorn.run("backend.main:app", host="127.0.0.1", port=8000, reload=True)
