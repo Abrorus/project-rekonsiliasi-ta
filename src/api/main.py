@@ -197,6 +197,25 @@ def health_check():
     except ImportError:
         cv2_ok = False
 
+    try:
+        import pymupdf as _pymupdf  # noqa: F401
+        fitz_ok = True
+    except ImportError:
+        try:
+            import fitz as _fitz  # noqa: F401
+            fitz_ok = True
+        except ImportError:
+            fitz_ok = False
+
+    try:
+        import tesserocr as _tesserocr  # noqa: F401
+        tesserocr_ok = True
+    except ImportError:
+        tesserocr_ok = False
+
+    tesseract_cli_ok = bool(shutil.which("tesseract"))
+    poppler_cli_ok = bool(shutil.which("pdftoppm"))
+
     return {
         "status": "healthy",
         "model_loaded": model is not None,
@@ -204,8 +223,11 @@ def health_check():
         "table_module": process_pdf_table is not None,
         "ocr_dependencies": {
             "cv2": cv2_ok,
-            "tesseract": bool(shutil.which("tesseract")),
-            "poppler": bool(shutil.which("pdftoppm")),
+            "pymupdf": fitz_ok,
+            "tesserocr": tesserocr_ok,
+            "tesseract": tesserocr_ok or tesseract_cli_ok,
+            "poppler": fitz_ok or poppler_cli_ok,
+            "ocr_ready": cv2_ok and (fitz_ok or poppler_cli_ok) and (tesserocr_ok or tesseract_cli_ok),
         },
         "supabase_connected": True,
         "erp_mode": erp_mode,

@@ -94,9 +94,10 @@ def _parse_iso_date(raw_date: Any) -> str:
         return "2023-01-01"
     
     s = str(raw_date).strip()
-    # Jika sudah format YYYY-MM-DD
-    if re.match(r'^\d{4}-\d{2}-\d{2}$', s):
-        return s
+    # Jika sudah diawali format YYYY-MM-DD (termasuk YYYY-MM-DD HH:MM:SS / ISO timestamp)
+    m_iso = re.match(r'^(\d{4}-\d{2}-\d{2})', s)
+    if m_iso:
+        return m_iso.group(1)
     
     # Format DD/MM/YYYY atau DD-MM-YYYY
     m = re.match(r'^(\d{1,2})[/-](\d{1,2})[/-](\d{4})$', s)
