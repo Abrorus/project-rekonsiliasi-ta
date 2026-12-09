@@ -3,14 +3,132 @@
 Alur per halaman: gambar -> header tabel (kata hasil OCR) -> batas kolom -> jangkar baris -> OCR per sel.
 Perbedaan antar bank hanya ada di LAYOUT (data), bukan di kode.
 """
+import os
 import re
+import shutil
+import tempfile
+import threading
+import urllib.request
+from pathlib import Path
 
 import cv2
 import numpy as np
-import pytesseract
+from PIL import Image
+
+# Matikan OpenMP thread contention internal Tesseract pada ratusan crop sel kecil
+os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+
+try:
+    import tesserocr
+    _HAS_TESSEROCR = True
+except ImportError:
+    tesserocr = None
+    _HAS_TESSEROCR = False
+
+try:
+    import pytesseract
+except ImportError:
+    pytesseract = None
 
 from src.scan_parse import parse_jam
 from src.scan_preprocess import siapkan_halaman, hapus_garis
+
+_BUNDLED_TESSDATA = Path(__file__).resolve().parent.parent / "tessdata"
+_THREAD_LOCAL = threading.local()
+_TESSDATA_DIR_CACHE = None
+_TESSDATA_LOCK = threading.Lock()
+
+
+def _resolve_tessdata_dir() -> str:
+    """Temukan atau siapkan direktori tessdata yang memiliki eng.traineddata & ind.traineddata."""
+    global _TESSDATA_DIR_CACHE
+    if _TESSDATA_DIR_CACHE:
+        return _TESSDATA_DIR_CACHE
+
+    with _TESSDATA_LOCK:
+        if _TESSDATA_DIR_CACHE:
+            return _TESSDATA_DIR_CACHE
+
+        candidates = [
+            _BUNDLED_TESSDATA,
+            Path(os.getenv("TESSDATA_PREFIX", "")) if os.getenv("TESSDATA_PREFIX") else None,
+            Path("/usr/share/tesseract-ocr/5/tessdata"),
+            Path("/usr/share/tesseract-ocr/4.00/tessdata"),
+            Path("/usr/share/tessdata"),
+            Path(r"C:\Program Files\Tesseract-OCR\tessdata"),
+            Path(r"C:\Program Files (x86)\Tesseract-OCR\tessdata"),
+            Path(os.getenv("LOCALAPPDATA", "")) / "Programs" / "Tesseract-OCR" / "tessdata"
+            if os.getenv("LOCALAPPDATA") else None,
+        ]
+        for cand in candidates:
+            if cand and (cand / "eng.traineddata").is_file() and (cand / "ind.traineddata").is_file():
+                _TESSDATA_DIR_CACHE = str(cand.resolve()).rstrip("/\\") + os.sep
+                return _TESSDATA_DIR_CACHE
+
+        # Fallback darurat: unduh tessdata_fast ke folder temp jika file belum ada
+        fallback_dir = Path(tempfile.gettempdir()) / "sirekon_tessdata"
+        fallback_dir.mkdir(parents=True, exist_ok=True)
+        base_url = "https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main"
+        for lang_code in ("eng", "ind"):
+            target = fallback_dir / f"{lang_code}.traineddata"
+            if not target.is_file():
+                urllib.request.urlretrieve(f"{base_url}/{lang_code}.traineddata", str(target))
+        _TESSDATA_DIR_CACHE = str(fallback_dir.resolve()).rstrip("/\\") + os.sep
+        return _TESSDATA_DIR_CACHE
+
+
+# Konfigurasi fallback pytesseract jika tesserocr tidak tersedia
+if pytesseract is not None:
+    if not shutil.which("tesseract"):
+        for _cand in (
+            os.getenv("TESSERACT_CMD", ""),
+            r"C:\Program Files\Tesseract-OCR\tesseract.exe",
+            r"C:\Program Files (x86)\Tesseract-OCR\tesseract.exe",
+            os.path.join(os.getenv("LOCALAPPDATA", ""), "Programs", "Tesseract-OCR", "tesseract.exe"),
+        ):
+            if _cand and os.path.isfile(_cand):
+                pytesseract.pytesseract.tesseract_cmd = _cand
+                break
+    if _BUNDLED_TESSDATA.is_dir() and not os.getenv("TESSDATA_PREFIX"):
+        os.environ["TESSDATA_PREFIX"] = str(_BUNDLED_TESSDATA.resolve())
+
+
+def is_ocr_available() -> bool:
+    """Cek apakah engine OCR (tesserocr in-memory atau tesseract CLI) siap digunakan."""
+    if _HAS_TESSEROCR:
+        return True
+    if pytesseract is not None:
+        cmd = getattr(pytesseract.pytesseract, "tesseract_cmd", "tesseract")
+        return bool(shutil.which(cmd) or os.path.isfile(cmd))
+    return False
+
+
+def _get_tess_api(lang: str):
+    apis = getattr(_THREAD_LOCAL, "apis", None)
+    if apis is None:
+        apis = {}
+        _THREAD_LOCAL.apis = apis
+    api = apis.get(lang)
+    if api is None:
+        api = tesserocr.PyTessBaseAPI(path=_resolve_tessdata_dir(), lang=lang)
+        apis[lang] = api
+    return api
+
+
+def _ocr_text(img: np.ndarray, lang: str, psm: int = 6, wl: str | None = None) -> str:
+    if _HAS_TESSEROCR:
+        api = _get_tess_api(lang)
+        api.SetPageSegMode(psm)
+        wl_clean = wl.replace(" ", "") if wl else ""
+        api.SetVariable("tessedit_char_whitelist", wl_clean)
+        try:
+            api.SetImage(Image.fromarray(img))
+            return api.GetUTF8Text()
+        finally:
+            if wl_clean:
+                api.SetVariable("tessedit_char_whitelist", "")
+    cfg = f"--psm {psm} {_wl_cfg(wl)}".strip()
+    return pytesseract.image_to_string(img, lang=lang, config=cfg)
 
 LANG = "ind+eng"
 WL_ANGKA = "0123456789.,"
@@ -83,6 +201,26 @@ def _wl_cfg(wl):
 
 
 def kata(gray, psm=6, lang=LANG):
+    if _HAS_TESSEROCR:
+        api = _get_tess_api(lang)
+        api.SetPageSegMode(psm)
+        api.SetVariable("tessedit_char_whitelist", "")
+        api.SetImage(Image.fromarray(gray))
+        tsv = api.GetTSVText(0)
+        out = []
+        for line in tsv.splitlines():
+            parts = line.split("\t", 11)
+            if len(parts) == 12 and parts[11].strip():
+                out.append(dict(
+                    t=parts[11],
+                    x=int(parts[6]),
+                    y=int(parts[7]),
+                    w=int(parts[8]),
+                    h=int(parts[9]),
+                    c=float(parts[10]),
+                ))
+        return out
+
     d = pytesseract.image_to_data(gray, lang=lang, config=f"--psm {psm}",
                                   output_type=pytesseract.Output.DICT)
     out = []
@@ -148,8 +286,7 @@ def ocr_potong(gray, x0, x1, y0, y1, psm=6, wl=None, skala=3.0, lang=LANG, biner
     if biner:
         c = cv2.threshold(c, 0, 255, cv2.THRESH_BINARY | cv2.THRESH_OTSU)[1]
     c = cv2.copyMakeBorder(c, 15, 15, 15, 15, cv2.BORDER_CONSTANT, value=255)
-    cfg = f"--psm {psm} {_wl_cfg(wl)}".strip()
-    return " ".join(pytesseract.image_to_string(c, lang=lang, config=cfg).split())
+    return " ".join(_ocr_text(c, lang=lang, psm=psm, wl=wl).split())
 
 
 def _jam_valid(t):
@@ -171,9 +308,8 @@ def _hasil_varian(c0, wl, varian, psm=7):
             c = cv2.adaptiveThreshold(c, 255, cv2.ADAPTIVE_THRESH_GAUSSIAN_C, cv2.THRESH_BINARY, 31, 15)
         c = cv2.copyMakeBorder(c, 15, 15, 15, 15, cv2.BORDER_CONSTANT, value=255)
         try:
-            t = "".join(pytesseract.image_to_string(
-                c, lang="eng", config=f"--psm {psm} {_wl_cfg(wl)}").split())
-        except pytesseract.TesseractError:
+            t = "".join(_ocr_text(c, lang="eng", psm=psm, wl=wl).split())
+        except Exception:
             t = ""
         out.append(t)
     return out
@@ -446,4 +582,4 @@ def teks_halaman(gray, y0=0, y1=None, psm=6, skala=1.5):
     """OCR sebagian halaman (untuk meta/ringkasan)."""
     reg = gray[int(y0):(int(y1) if y1 else None)]
     reg = cv2.resize(reg, None, fx=skala, fy=skala, interpolation=cv2.INTER_CUBIC)
-    return pytesseract.image_to_string(reg, lang=LANG, config=f"--psm {psm}")
+    return _ocr_text(reg, lang=LANG, psm=psm)

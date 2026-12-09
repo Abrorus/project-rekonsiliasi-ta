@@ -1,4 +1,7 @@
-numpy
-opencv-python
-pytesseract
-pdf2image
+numpy>=1.24.0
+opencv-python-headless>=4.9.0
+PyMuPDF>=1.24.0
+tesserocr>=2.13.0
+Pillow>=10.0.0
+pytesseract>=0.3.10
+pdf2image>=1.17.0

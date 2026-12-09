@@ -7,9 +7,31 @@ import numpy as np
 
 
 def render_pages(pdf_path, dpi=200, max_lebar=2600):
-    """PDF -> daftar gambar BGR (satu per halaman). Perlu Poppler untuk pdf2image."""
-    from pdf2image import convert_from_path
+    """PDF -> daftar gambar BGR (satu per halaman).
+
+    Menggunakan PyMuPDF (fitz) sebagai renderer utama agar tidak bergantung pada
+    binary Poppler eksternal, dengan fallback ke pdf2image jika fitz tidak tersedia.
+    """
     out = []
+    try:
+        import pymupdf
+
+        zoom = dpi / 72.0
+        mat = pymupdf.Matrix(zoom, zoom)
+        with pymupdf.open(pdf_path) as doc:
+            for page in doc:
+                pix = page.get_pixmap(matrix=mat, alpha=False)
+                a = np.frombuffer(pix.samples, dtype=np.uint8).reshape(pix.height, pix.width, 3)
+                a = cv2.cvtColor(a, cv2.COLOR_RGB2BGR)
+                if a.shape[1] > max_lebar:  # halaman landscape lebar (BSI): perkecil agar OCR tetap cepat
+                    f = max_lebar / a.shape[1]
+                    a = cv2.resize(a, None, fx=f, fy=f, interpolation=cv2.INTER_AREA)
+                out.append(a)
+        return out
+    except ImportError:
+        pass
+
+    from pdf2image import convert_from_path
     for p in convert_from_path(pdf_path, dpi=dpi):
         a = cv2.cvtColor(np.array(p), cv2.COLOR_RGB2BGR)
         if a.shape[1] > max_lebar:     # halaman landscape lebar (BSI): perkecil agar OCR tetap cepat

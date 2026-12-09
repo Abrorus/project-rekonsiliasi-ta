@@ -27,3 +27,6 @@ dist/
 
 # Temporary Office Files
 ~$*
+
+# Dokumen TA lokal (tidak perlu di-push)
+ta_lokal/
