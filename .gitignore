@@ -28,5 +28,8 @@ dist/
 # Temporary Office Files
 ~$*
 
+# Claude Code config (tidak perlu di-push)
+.claude/
+
 # Dokumen TA lokal (tidak perlu di-push)
 ta_lokal/
