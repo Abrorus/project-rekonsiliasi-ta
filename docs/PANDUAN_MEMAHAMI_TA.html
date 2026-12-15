@@ -1,251 +1,448 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
-<title>Panduan Final Sidang Tugas Akhir (Abrorus Shobah - SIREKON Pool 2)</title>
+<title>Panduan Final Super-Detail Mengikuti Alur Gambar 3.1 (Abrorus Shobah - SIREKON Pool 2)</title>
 <style>
-  @page { size: A4; margin: 16mm 15mm; }
-  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.4pt; line-height: 1.52; color: #1d1d1f; max-width: 920px; margin: 0 auto; padding: 14px; }
-  h1 { font-size: 20pt; color: #1a3373; margin: 0 0 4px 0; }
-  h2 { font-size: 13.5pt; color: #fff; background: #1a3373; padding: 6px 11px; border-radius: 5px; margin: 22px 0 9px 0; page-break-after: avoid; }
-  h3 { font-size: 11.3pt; color: #1a3373; margin: 13px 0 4px 0; page-break-after: avoid; }
-  p { margin: 5px 0 7px 0; }
-  .sub { color: #555; font-size: 9.8pt; margin-bottom: 10px; }
-  .box { border-left: 5px solid #2e7d32; background: #eef7ee; padding: 8px 12px; margin: 9px 0; border-radius: 4px; page-break-inside: avoid; }
-  .warn { border-left-color: #c62828; background: #fdeeee; }
-  .tip { border-left-color: #1565c0; background: #eaf2fc; }
-  .yel { border-left-color: #ef8f00; background: #fff6e3; }
-  table { border-collapse: collapse; width: 100%; margin: 8px 0 11px 0; font-size: 9.4pt; page-break-inside: auto; }
-  th, td { border: 1px solid #888; padding: 5px 7px; text-align: left; vertical-align: top; }
+  @page { size: A4; margin: 14mm 13mm; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10pt; line-height: 1.5; color: #1d1d1f; max-width: 960px; margin: 0 auto; padding: 12px; }
+  h1 { font-size: 19pt; color: #1a3373; margin: 0 0 4px 0; }
+  h2 { font-size: 12.8pt; color: #fff; background: #1a3373; padding: 6px 11px; border-radius: 5px; margin: 20px 0 8px 0; page-break-after: avoid; }
+  h3 { font-size: 11pt; color: #1a3373; margin: 12px 0 4px 0; page-break-after: avoid; border-bottom: 1.5px solid #d5e0f5; padding-bottom: 2px; }
+  p { margin: 4px 0 6px 0; }
+  .sub { color: #555; font-size: 9.4pt; margin-bottom: 10px; }
+  .step-hdr { background: #eaf1fb; border-left: 6px solid #1a3373; padding: 6px 10px; font-weight: bold; font-size: 11.2pt; color: #1a3373; margin: 16px 0 6px 0; border-radius: 3px; page-break-after: avoid; }
+  .why-box { border-left: 5px solid #ef8f00; background: #fff8e7; padding: 7px 11px; margin: 7px 0; border-radius: 4px; page-break-inside: avoid; }
+  .num-box { border-left: 5px solid #2e7d32; background: #edf8ee; padding: 7px 11px; margin: 7px 0; border-radius: 4px; page-break-inside: avoid; }
+  .demo-box { border-left: 5px solid #6a1b9a; background: #f6effa; padding: 7px 11px; margin: 7px 0; border-radius: 4px; page-break-inside: avoid; }
+  .warn { border-left: 5px solid #c62828; background: #fdeeee; padding: 7px 11px; margin: 7px 0; border-radius: 4px; page-break-inside: avoid; }
+  .tip { border-left: 5px solid #1565c0; background: #eaf2fc; padding: 7px 11px; margin: 7px 0; border-radius: 4px; page-break-inside: avoid; }
+  table { border-collapse: collapse; width: 100%; margin: 7px 0 10px 0; font-size: 9.1pt; page-break-inside: auto; }
+  th, td { border: 1px solid #888; padding: 4px 7px; text-align: left; vertical-align: top; }
   th { background: #e6ebf5; color: #1a3373; }
   tr { page-break-inside: avoid; }
-  code { background: #f0f2f6; padding: 1px 4px; border-radius: 3px; font-size: 9.3pt; color: #1a3373; }
-  .flow { font-family: Consolas, monospace; font-size: 9.3pt; background: #f6f8fa; border: 1px solid #ccd3dc; padding: 9px 11px; white-space: pre-wrap; border-radius: 5px; page-break-inside: avoid; }
-  ul, ol { margin: 4px 0 8px 0; padding-left: 22px; }
-  li { margin: 3px 0; }
-  .q { font-weight: bold; color: #8a1c1c; margin-top: 10px; background: #fff5f5; padding: 4px 8px; border-left: 3px solid #c62828; border-radius: 2px; }
-  .a { margin: 4px 0 9px 10px; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 8px 0 12px 0; }
-  .card { background: #f4f7fc; border: 1px solid #c7d5ec; border-radius: 5px; padding: 8px; text-align: center; page-break-inside: avoid; }
-  .card .num { font-size: 15pt; font-weight: bold; color: #1a3373; }
-  .card .lbl { font-size: 8.6pt; color: #444; margin-top: 2px; }
+  code { background: #eef1f6; padding: 1px 4px; border-radius: 3px; font-size: 9pt; color: #1a3373; font-family: Consolas, monospace; }
+  .flow { font-family: Consolas, monospace; font-size: 8.9pt; background: #f6f8fa; border: 1px solid #ccd3dc; padding: 8px 10px; white-space: pre-wrap; border-radius: 4px; page-break-inside: avoid; margin: 6px 0; }
+  .cmd { font-family: Consolas, monospace; font-size: 8.9pt; background: #1e1e1e; color: #d4d4d4; padding: 7px 10px; border-radius: 4px; white-space: pre-wrap; margin: 5px 0; page-break-inside: avoid; }
+  ul, ol { margin: 4px 0 7px 0; padding-left: 20px; }
+  li { margin: 2.5px 0; }
+  .q { font-weight: bold; color: #8a1c1c; margin-top: 9px; background: #fff5f5; padding: 4px 8px; border-left: 3px solid #c62828; border-radius: 2px; page-break-after: avoid; }
+  .a { margin: 4px 0 8px 10px; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin: 8px 0 11px 0; }
+  .card { background: #f4f7fc; border: 1px solid #c7d5ec; border-radius: 5px; padding: 7px; text-align: center; page-break-inside: avoid; }
+  .card .num { font-size: 13.5pt; font-weight: bold; color: #1a3373; }
+  .card .lbl { font-size: 8.2pt; color: #444; margin-top: 2px; }
+  .diag { display: block; margin: 8px auto; max-width: 560px; width: 92%; border: 1px solid #ccc; border-radius: 4px; padding: 4px; background: #fff; }
 </style></head><body>
 
-<h1>Panduan Final Belajar Sidang Tugas Akhir</h1>
+<h1>Panduan Final Super-Detail Sidang Tugas Akhir</h1>
 <div class="sub">
   <b>Abrorus Shobah (NRP 5026231145)</b> &middot; S1 Sistem Informasi FTEIC ITS &middot; SIREKON Pool 2 (Modul NLP)<br>
-  Pembimbing: <b>Retno Aulia Vinarti, S.Kom., M.Kom., Ph.D.</b> &middot; Penguji: <b>Raras Tyasnurita, S.Kom., M.BA.</b> &amp; <b>Edwin Riksakomara, S.Kom., M.T.</b><br>
-  <b>Edisi Final Siap Sidang (16-17 Desember 2026)</b> &middot; Sinkron 100% dengan <code>Buku_TA_Final_Bab1_sd_Bab5.docx</code> dan Google Slides Sidang Akhir.
+  <b>Disusun Urut 100% Mengikuti Diagram Alur Metodologi Penelitian (Gambar 3.1, Bab 3)</b> + Ensiklopedia 35+ Istilah Asing + Buku Saku Pembuktian Live Kode di VS Code + 12 Q&amp;A Penguji.
 </div>
 
-<div class="box tip">
-  <b>Tarik napas dulu, Bror. Kamu bisa melewati sidang besok pagi dengan tenang.</b><br>
-  Wajar banget kalau malam ini terasa panik karena kemarin habis UAS. Kabar baiknya: <b>pekerjaan teknis TA-mu sudah selesai 100% dan sangat kuat</b> (kode jalan, sistem live di Vercel + Azure + Supabase + ERP Avolut, validasi pakar Mas Vico sudah dapat <b>Cohen's Kappa &kappa; = 0,851</b>, uji statistik <i>paired t-test</i> sudah signifikan, dan dokumen serta PPT sudah rapi).<br>
-  Penguji <b>tidak</b> menuntut kamu hafal setiap baris kode atau rumus matematika luar kepala. Yang penguji nilai hanya <b>4 hal</b>:
+<div class="tip">
+  <b>Cara Pakai Panduan Ini (Santai, Tidak Perlu Panik):</b><br>
+  Bayangkan kamu sedang <b>jalan kaki menyusuri setiap kotak di Gambar 3.1 dari atas ke bawah</b>. Di setiap kotak, panduan ini menjelaskan <b>4 hal sekaligus</b>:
+  (1) <b>Apa yang dilakukan</b> (pakai bahasa manusia &amp; contoh transaksi nyata),
+  (2) <b>Kenapa pilih cara/metode ini dan bukan A/B/C</b>,
+  (3) <b>Angka emas mana yang lahir dari kotak ini</b>, dan
+  (4) <b>File &amp; perintah mana yang dijalankan di VS Code kalau penguji minta bukti live!</b>
+</div>
+
+<h2>0. Peta Besar: 8 Angka Emas &amp; Diagram Alur Metodologi (Gambar 3.1)</h2>
+<div class="grid">
+  <div class="card"><div class="num">606 / 558</div><div class="lbl">Kotak 2-3: 606 riil (337 BCA+269 Mandiri); 558 (14 kelas) u/ 5-Fold CV</div></div>
+  <div class="card"><div class="num">&kappa; = 0,851</div><div class="lbl">Kotak 4: Validasi Mas Vico (83 definitif); 41 (33,1%) PERLU_REVIEW</div></div>
+  <div class="card"><div class="num">34,05% / 754</div><div class="lbl">Kotak 5-6: Reduksi token 34,05%, 326 vocab, 754 fitur, sparsity 99,28%</div></div>
+  <div class="card"><div class="num">95,5% / 0,895</div><div class="lbl">Kotak 8-9: Akurasi &amp; Macro-F1 Linear SVM (vs baseline 0,106)</div></div>
+  <div class="card"><div class="num">0,873 &plusmn; 0,068</div><div class="lbl">Kotak 9: Mean Macro-F1/fold (FinBERT p=0,0168; RBF p=0,0353 &amp; 0,0257)</div></div>
+  <div class="card"><div class="num">&tau;* = 0,72</div><div class="lbl">Kotak 10-11: Auto 82,80% (Acc 99,57%), saring 93,3% galat (28/30)</div></div>
+  <div class="card"><div class="num">94,62% / 88,2%</div><div class="lbl">Kotak 11: Coverage 94,62% (KB 68,75%); Active Learning 65,6%&rarr;88,2%</div></div>
+  <div class="card"><div class="num">84,4%-93,3%</div><div class="lbl">Kotak 12: Zero-shot BNI 91,1%, BRI 93,3%, BSI 84,4%; Agregat 96,5%</div></div>
+</div>
+
+<img class="diag" src="gambar_3_1_metodologi.png" alt="Gambar 3.1 Diagram Metodologi Penelitian"/>
+
+<!-- ========================================================================= -->
+<h2>BAGIAN A. BEDAH SUPER-DETAIL TIAP KOTAK GAMBAR 3.1 (DARI AWAL SAMPAI AKHIR)</h2>
+<!-- ========================================================================= -->
+
+<div class="step-hdr">KOTAK 1: Studi Literatur (Bab 2.1 &amp; Bab 3.2.1) &mdash; 3 Penelitian Terdahulu &amp; Apa yang Diambil</div>
+<p>Sebelum menulis satu baris kode pun, kamu meninjau <b>3 klaster penelitian terdahulu utama</b> (Tabel 2.1, 2.2, dan 2.3 di Buku TA) untuk membuktikan bahwa metode yang kamu pilih punya dasar ilmiah kuat dan bukan asal tebak:</p>
+<table>
+  <tr><th style="width:19%">Penelitian (Tabel)</th><th style="width:27%">Fokus &amp; Temuan Mereka</th><th style="width:27%">Apa yang Kamu ADOPSI ke TA-mu</th><th style="width:27%">Bedanya / Celah (Gap) yang Kamu Isi</th></tr>
+  <tr>
+    <td><b>1. Garc&iacute;a-M&eacute;ndez et al. (2020)</b><br><i>IEEE Access</i><br>(Tabel 2.1)</td>
+    <td>Klasifikasi teks pendek mutasi bank untuk <i>Personal Finance Management (PFM)</i>. Membuktikan <b>TF-IDF + SVM</b> sangat efisien &amp; akurat pada teks pendek yang <i>sparse</i> dibandingkan <i>deep learning</i> berat.</td>
+    <td><b>Core Method Pool 2:</b> mengadopsi pasangan <b>TF-IDF + SVM</b> sebagai mesin utama klasifikasi keterangan mutasi bank yang pendek dan penuh nilai nol (<i>sparse</i>).</td>
+    <td>Mereka fokus pada keuangan pribadi (PFM) berbahasa Eropa. Kamu menyesuaikannya ke <b>akuntansi korporasi Indonesia (CoA &amp; ERP iDempiere 13)</b> dengan kamus 122 singkatan lokal + <i>character n-gram</i> + <i>confidence threshold</i>.</td>
+  </tr>
+  <tr>
+    <td><b>2. Makayasa et al. (2024)</b><br><i>IJASEIT</i><br>(Tabel 2.2)</td>
+    <td>Otomasi <i>journaling</i> akuntansi dari teks bebas pengguna. Membandingkan <b>SVM, KNN, Random Forest</b> dan <b>TF-IDF/BoW vs Word2Vec</b>. Hasil: SVM terbaik (akurasi 92,5% pada data seimbang).</td>
+    <td><b>Desain Eksperimen Komparatif:</b> mengadopsi pembandingan <b>SVM vs Random Forest</b> serta pembandingan fitur leksikal (<b>TF-IDF</b>) vs fitur semantik modern (<b>SBERT &amp; FinBERT</b>).</td>
+    <td>Data mereka berupa teks bebas rapi dan seimbang (<i>balanced</i>). Data mutasi bank riil kamu <b>sangat timpang (<i>imbalanced</i>)</b> dan mentah penuh kode bank; kamu juga menambah uji statistik <b><i>paired t-test</i></b> &amp; <b><i>GroupKFold</i></b>.</td>
+  </tr>
+  <tr>
+    <td><b>3. Aluffi et al. (2025)</b><br><i>arXiv Cornell</i><br>(Tabel 2.3)</td>
+    <td>Kategorisasi transaksi bank UKM (SME) yang penuh singkatan ekstrem &amp; sangat timpang. Mengusulkan <b>data sintesis untuk kelas langka</b>, metrik <b>F1-Score</b>, serta <b>arsitektur hibrida ML + aturan</b>.</td>
+    <td>Mengadopsi 3 hal: (a) <b>Macro-F1</b> untuk kelas timpang, (b) <b>data sintesis/simulasi terarah</b> (kelas langka &amp; uji format 3 bank), (c) <b>arsitektur hibrida</b> (Pool 2 NLP + Pool 3 Knowledge Base).</td>
+    <td>Kamu menambahkan <b>validasi independen pakar Cohen's Kappa (&kappa; = 0,851)</b>, <b>optimasi <i>confidence threshold</i> (&tau;* = 0,72)</b>, serta <b><i>Active Learning</i> persisten di Supabase</b>.</td>
+  </tr>
+</table>
+<div class="why-box">
+  <b>Pustaka Pendukung Wajib Tahu (jika ditanya dasarnya):</b>
+  <ul>
+    <li><b>Cortes &amp; Vapnik (1995):</b> Penemu teori SVM &amp; <i>maximum margin hyperplane</i>.</li>
+    <li><b>Kohavi (1995):</b> Landasan pemilihan <b>5-Fold / k-Fold Cross-Validation</b> agar evaluasi tidak bias.</li>
+    <li><b>Landis &amp; Koch (1977):</b> Skala tafsir <b>Cohen's Kappa</b> (&ge;0,61 substansial, &ge;0,81 hampir sempurna).</li>
+    <li><b>Sasaki (2020):</b> Landasan penggunaan <b>F1-Score / Macro-F1</b> pada data tidak seimbang.</li>
+    <li><b>Reimers &amp; Gurevych (2019)</b> (SBERT) &amp; <b>Huang et al. (2019)</b> (FinBERT): Landasan dua model pembanding transformer.</li>
+  </ul>
+</div>
+
+<div class="step-hdr">KOTAK 2: Mengumpulkan Data Transaksi Rekening Koran (Bab 3.2.2)</div>
+<p>Data diperoleh dari perusahaan mitra <b>PT Avolut</b> dan dari keluaran modul <b>Pool 1 (Table Recognition milik Arya)</b>:</p>
+<ul>
+  <li><b>Data Riil Rekening Koran (606 baris):</b> terdiri dari <b>337 baris BCA</b> (rekening koran 2023) dan <b>269 baris Bank Mandiri</b> (<code>data/bca_riil_partial_label.csv</code> &amp; <code>data/Dummy RK.xlsx</code>).</li>
+  <li><b>Daftar Akun Perusahaan (CoA):</b> <code>data/CoA.xlsx</code> berisi <b>313 kode akun</b> keuangan milik Avolut + daftar resmi <b>27 objek Charge ERP iDempiere 13</b> (konfirmasi tertulis Avolut 27 Nov 2026) + <b>9 akun CoA baru</b> (3 Des 2026).</li>
+  <li><b>Data Simulasi Kompatibilitas 3 Bank (270 baris):</b> <code>data/dataset_simulasi_bni_bri_bsi.csv</code> (90 BNI + 90 BRI + 90 BSI) dibangkitkan mengacu pada pola mutasi standar masing-masing bank (Aluffi et al., 2025).</li>
+</ul>
+<div class="why-box">
+  <b>Kenapa data riil cuma BCA &amp; Mandiri, padahal proposal menyebut 5 bank?</b><br>
+  Saat pertemuan dengan mitra (Pak Deptha, 23 Nov 2026), dikonfirmasi bahwa perusahaan tidak memakai rekening BSI dan mutasi BRI-nya tidak variatif. Sesuai arahan Bu Vivin, keterbatasan ini ditulis jujur: <b>606 baris BCA+Mandiri adalah data riil utama</b>, sedangkan <b>270 baris BNI/BRI/BSI adalah data simulasi untuk menguji kompatibilitas format dan kemampuan <i>zero-shot</i></b> (tidak pernah diklaim sebagai data riil).
+</div>
+
+<div class="step-hdr">KOTAK 3: Mengkategorisasi &amp; Melabeli Data ke CoA (Bab 3.2.3)</div>
+<p>Di sinilah kamu menerjemahkan 2 kategori besar di proposal (<b>Cash In</b> dan <b>Cash Out</b>) menjadi kategori akuntansi nyata agar langsung berguna bagi ERP Avolut. Pahami <b>tangga 4 angka kelas</b> ini (jangan pernah ketukar!):</p>
+<div class="flow">313 Akun CoA Avolut
+  |--&gt; Dikelompokkan menjadi 21 Sub-Kategori NLP Inti (selaras dengan 27 Objek Charge ERP iDempiere 13)
+  |      |--&gt; Dari 606 baris data riil, yang muncul datanya ada 17 Sub-Kategori Aktif
+  |      |      |--&gt; Yang jumlah barisnya &gt;= 5 (syarat minimum 5-Fold CV) ada 14 Sub-Kategori (558 baris!)
+  |      |           (48 baris sisanya: 40 baris keterangan kosong/PERLU_REVIEW + 8 baris kelas &lt; 5 contoh)
+  |      |--&gt; 4 kategori lain (INSURANCE, RENT, REPAIR_MAINT, TRAVEL) siap pakai via sintesis/feedback
+  |--&gt; Ditambah +18 Label Granular Baru Avolut (3-4 Des 2026: PPh 21/15/23/26/4(2)/29, PPNM/PPNK,
+       BPJSKES/BPJSKET, ADM, MTR, BUNGA, SALDO_MIN, TOLAKAN, SEWA_CS, COLD_STORAGE, JASA_SEWA)
+       ==&gt; TOTAL SISTEM MENDUKUNG 39 LABEL CoA!</div>
+<p><b>Bagaimana proses pelabelan 606 baris awalnya? (Pelabelan Dua Lapis di <code>src/siapkan_data_coa.py</code>):</b></p>
+<ol>
+  <li><b>Lapis 1 (Silver Label Semi-Otomatis):</b> Peneliti menyusun aturan kata kunci &amp; arah mutasi berdasarkan struktur CoA Avolut untuk memberi label awal pada 606 baris &rarr; tersimpan di <code>data/data_riil_berlabel_coa.csv</code>. Contoh: teks <code>"BYR BPJS KS"</code> arah DB &rarr; <code>EMP_BENEFIT</code>; teks <code>"TRSF E-BANKING PANCA BERSAUDARA"</code> arah CR &rarr; <code>RECEIVABLE_CUSTOMER</code>.</li>
+  <li><b>Lapis 2 (Validasi Independen Pakar Domain):</b> Agar label awal tidak dianggap "bikin soal sendiri, nilai sendiri", diambil sampel acak berstrata <b>20% (124 baris)</b> ke file <code>data/sampel_validasi_20persen.xlsx</code> <b>tanpa menampilkan label otomatis</b>, lalu diserahkan ke staf keuangan Avolut (<b>Mas Vico</b>) untuk diberi label secara independen!</li>
+</ol>
+
+<div class="step-hdr">KOTAK 4 &amp; GATEWAY [ &kappa; &ge; 0,61? ]: Validasi Pakar &amp; Cohen's Kappa (Bab 3.2.3.2)</div>
+<p><b>Apa itu Cohen's Kappa (&kappa;) secara detail?</b><br>
+Bayangkan 2 penilai (Sistem vs Mas Vico) menilai 100 transaksi. Kalau mereka cocok di 86 transaksi (<b>P<sub>o</sub> = 86%</b>), mungkin sebagian kecocokan itu terjadi cuma karena <b>kebetulan</b> (misalnya karena 30% transaksi memang PAYABLE_VENDOR, nebak asal pun kadang cocok). <b>Cohen's Kappa membuang faktor kebetulan (P<sub>e</sub>) tersebut!</b></p>
+<div class="flow">Rumus Persamaan (3.1):   kappa = (Po - Pe) / (1 - Pe)
+
+- Po (Observed Agreement) = proporsi baris yang label sistem &amp; Mas Vico SAMA PERSIS (72 / 83 = 86,75%)
+- Pe (Expected Agreement) = peluang keduanya sama secara kebetulan berdasarkan frekuensi tiap kelas (~11,1%)
+- Hasil hitung (src/hitung_kappa.py): kappa = (0,8675 - 0,111) / (1 - 0,111) = 0,851 !</div>
+<div class="num-box">
+  <b>Hasil Resmi Validasi Mas Vico (124 Sampel = 20% Dataset):</b>
+  <ul>
+    <li><b>83 baris berlabel definitif (66,9%):</b> Po = <b>86,75% (72/83)</b> &rarr; <b>Cohen's Kappa &kappa; = 0,851</b> &rarr; Kategori <b><i>Almost Perfect</i> (Hampir Sempurna)</b> menurut Landis &amp; Koch (1977)! Gateway <code>&kappa; &ge; 0,61?</code> bernilai <b>YA (LOLOS!)</b>, sehingga lanjut ke tahap Praproses Teks (tidak perlu mengulang pelabelan).</li>
+    <li><b>Analisis 11 baris berbeda:</b> mayoritas bukan salah kelompok akun, melainkan beda tingkat rincian pada rumpun yang sama (misal sistem <code>EMP_BENEFIT</code> vs validator <code>BPJSKES</code>/<code>BPJSKET</code>, atau <code>BANK_INTEREST</code> vs <code>BUNGA</code>) + 3 baris biaya switching Rp6.500.</li>
+    <li><b>41 baris bertanda <code>PERLU_REVIEW</code> oleh Mas Vico (33,1%):</b> isinya cuma nama PT/perorangan tanpa berita tujuan (21 vendor, 8 pelanggan; &kappa; jika kelas ambigu diikutkan = 0,546). <b>Ini temuan emas untuk sidang:</b> membuktikan bahwa 1/3 transaksi bank memang tidak cukup ditebak dari teks saja &mdash; wajib ada Pool 3 (KB ERP)!</li>
+  </ul>
+</div>
+<div class="why-box">
+  <b>Kenapa pakai Cohen's Kappa, bukan persen kecocokan biasa (<i>raw agreement</i>)?</b><br>
+  Karena data akuntansi tidak seimbang (<i>imbalanced</i>). Persen kecocokan biasa bisa terlihat tinggi hanya karena kedua penilai sering menebak kelas mayoritas secara kebetulan. Cohen's Kappa adalah standar emas ilmiah untuk mengukur <i>inter-annotator agreement</i> karena mengoreksi faktor kebetulan.
+</div>
+
+<div class="step-hdr">KOTAK 5: Melakukan Praproses Teks &amp; Kamus Singkatan (Bab 3.2.4)</div>
+<p>Teks keterangan bank aslinya sangat kotor, penuh singkatan, nomor referensi, nama bulan, dan kode sistem bank. Di <code>src/kamus_istilah.py</code> dan <code>src/latih_model_coa.py</code>, setiap baris melewati <b>5 langkah berurutan</b>:</p>
+<div class="flow">CONTOH NYATA 1: "BYR PPH 21 &amp; BPJS KS CTA Jan25 SANTOSA JAYA 002391" (Debit = 2.450.000)
+
+  Step 5.1 Injeksi Arah Mutasi : Karena Debit &gt; 0 -&gt; tambah "arahdb" di depan (kalau Kredit -&gt; "arahcr")
+  Step 5.2 Lowercasing + Regex : Ubah huruf kecil, lalu jalankan _POLA_PRA_ANGKA SEBELUM angka dihapus!
+           (_POLA_PRA_ANGKA)     "pph 21" -&gt; "pphduasatu" | "bpjs ks" -&gt; "bpjskesehatan"
+                                 (Kenapa sebelum hapus angka? Biar "PPh 21" &amp; "PPh 23" tidak rusak jadi "pph" semua!)
+  Step 5.3 Hapus Angka/Simbol  : "002391", "25", "&amp;" dibuang -&gt; tinggal huruf a-z
+  Step 5.4 Kamus 122 Singkatan : KAMUS_RIIL ubah singkatan baku: "byr" -&gt; "bayar", "lmbr" -&gt; "lembur",
+                                 "bsnn" -&gt; "bbm", "pcash" -&gt; "petty cash", "nisbah" -&gt; "bunga"
+  Step 5.5 Stopword Removal    : STOPWORDS_RIIL buang boilerplate bank ("trsf", "ebanking", "mcm",
+                                 "inhousetrf", "cta", "jan", "sby", "pt", "cv")
+
+  HASIL BERSIH: "arahdb bayar pphduasatu bpjskesehatan santosa jaya"</div>
+<div class="num-box">
+  <b>Angka Emas yang Lahir dari Kotak 5 (<code>src/metrik_preprocessing.py</code>):</b>
+  Total token menyusut dari <b>2.761 &rarr; 1.821 token</b> &rarr; <b>Token Reduction Rate = 34,05%</b>, menyisakan <b>326 kosakata unik (vocabulary)</b> yang bersih dengan <b>0% baris kosong</b>.
+</div>
+<div class="why-box">
+  <b>Kenapa pakai Kamus Singkatan + Regex Pra-Angka, kenapa TIDAK pakai Stemming Sastrawi / NLTK penuh?</b><br>
+  1) <b>Stemming Sastrawi</b> dirancang untuk kalimat berita baku (memotong imbuhan me-/ber-/-kan). Kalau diterapkan ke singkatan perbankan seperti <code>"bpjstk"</code>, <code>"ppnm"</code>, atau nama PT, sering justru merusak kata (<i>over-stemming</i>) dan lambat.<br>
+  2) <b>Stopword list bawaan (NLTK/Sastrawi)</b> tidak mengenal kata sampah khas bank Indonesia seperti <code>mcm</code>, <code>inhousetrf</code>, <code>cenaidja</code>, <code>briva</code>. Karena itu dibuat <code>STOPWORDS_RIIL</code> &amp; <code>KAMUS_RIIL</code> khusus domain perbankan Indonesia.
+</div>
+
+<div class="step-hdr">KOTAK 6: Mengekstraksi Fitur TF-IDF (Word &amp; Char) (Bab 3.2.5)</div>
+<p>Komputer tidak bisa menghitung huruf, jadi teks bersih dari Kotak 5 diubah menjadi <b>vektor angka</b> menggunakan <b>TF-IDF Hibrida</b> (<code>FeatureUnion</code> di <code>src/latih_model_coa.py</code>):</p>
+<ul>
+  <li><b>TF (Term Frequency):</b> seberapa sering kata <i>t</i> muncul di satu transaksi <i>d</i> (kamu pakai <code>sublinear_tf=True</code> agar kata berulang tidak mendominasi berlebihan).</li>
+  <li><b>IDF (Inverse Document Frequency):</b> seberapa <b>langka/spesifik</b> kata <i>t</i> di seluruh dataset. Rumus: <code>IDF = log((N+1)/(df+1)) + 1</code>.</li>
+  <li><b>Contoh Intuisi:</b> Kata <code>"bayar"</code> muncul di ratusan transaksi (gaji, listrik, vendor) &rarr; IDF kecil &rarr; bobot kecil. Kata <code>"bpjskesehatan"</code> atau <code>"pphduasatu"</code> hanya muncul di 1 kategori &rarr; IDF besar &rarr; <b>bobot besar</b>!</li>
+  <li><b>Gabungan Hibrida (Word + Char):</b>
+    <ul>
+      <li><b>Word n-gram (1-2):</b> menangkap kata tunggal (<code>"biaya"</code>) &amp; frasa 2 kata (<code>"biaya admin"</code>, <code>"petty cash"</code>).</li>
+      <li><b>Character n-gram <code>char_wb</code> (3-5):</b> memotong kata per 3-5 huruf (<code>"bpjstkfeb"</code> &rarr; <code>"bpj"</code>, <code>"bpjs"</code>, <code>"pjstk"</code>) sehingga <b>tahan salah ketik (typo) &amp; singkatan yang menempel dengan nama bulan/cabang</b>!</li>
+    </ul>
+  </li>
+</ul>
+<div class="num-box">
+  <b>Angka Emas yang Lahir dari Kotak 6 (<code>src/metrik_preprocessing.py</code>):</b>
+  Menghasilkan <b>754 fitur (dimensi vektor)</b> pada Word(1-2) (dan gabungan ribuan fitur karakter saat pelatihan) dengan tingkat kerenggangan <b>Sparsity = 99,28%</b> (rata-rata hanya ~5 fitur aktif per baris transaksi).
+</div>
+<div class="why-box">
+  <b>Kenapa pakai TF-IDF (Word + Char), kenapa TIDAK pakai Bag-of-Words (BoW), Word2Vec, atau langsung BERT?</b>
+  <ul>
+    <li><b>Kenapa bukan Bag-of-Words (CountVectorizer)?</b> BoW cuma menghitung frekuensi mentah sehingga kata umum seperti <code>"pembayaran"</code> punya bobot sama tinggi dengan kata kunci akuntansi <code>"bpjs"</code> atau <code>"pln"</code>.</li>
+    <li><b>Kenapa bukan Word2Vec / FastText latih sendiri?</b> Melatih <i>word embedding</i> dari nol butuh puluhan ribu sampai jutaan kalimat agar hubungan makna terbentuk; dengan 558 baris pendek, vektornya tidak stabil.</li>
+    <li><b>Kenapa bukan langsung BERT/FinBERT?</b> Sudah diuji langsung sebagai pembanding di Kotak 8 &amp; 9, dan TF-IDF + Linear SVM terbukti mengalahkan SBERT &amp; FinBERT (signifikan p = 0,0168) sekaligus jauh lebih ringan tanpa GPU!</li>
+  </ul>
+</div>
+
+<div class="step-hdr">KOTAK 7: Membagi Dataset (5-Fold Cross-Validation) (Bab 3.2.6)</div>
+<p>Kamu menggunakan <b>dua skema validasi silang 5 lipatan</b> pada <b>558 baris (14 kelas dengan &ge;5 contoh)</b>:</p>
+<ol>
+  <li><b>5-Fold <code>StratifiedKFold</code> (Skema Utama / Transaksi Rutin):</b> Data dibagi 5 bagian secara proporsional per kelas (4 bagian = 80% latih, 1 bagian = 20% uji), diulang 5 kali bergantian sehingga <b>setiap dari 558 baris pernah menjadi soal ujian tepat 1 kali</b> (prediksi <i>out-of-fold</i>).</li>
+  <li><b>5-Fold <code>StratifiedGroupKFold</code> (Skema Ketat / Teks Benar-Benar Baru):</b> Karena di data perusahaan ada 56% teks transaksi berulang setiap bulan (244 teks unik dari 558 baris), skema ini <b>melarang teks identik berada di latih dan uji sekaligus</b>. Tujuannya membuktikan secara jujur performa model saat bertemu keterangan mutasi yang benar-benar baru!</li>
+</ol>
+<div class="why-box">
+  <b>Kenapa pakai 5-Fold Cross-Validation, bukan bagi sekali 80:20 (<i>hold-out split</i>)?</b><br>
+  Dengan dataset 558 baris (di mana kelas kecil hanya punya 5 contoh), sekali bagi 80:20 hanya menyisakan 1 contoh uji untuk kelas kecil &mdash; hasilnya sangat bergantung keberuntungan! Dengan 5-Fold CV (Kohavi, 1995), semua 558 data teruji, kita mendapat <b>5 skor fold</b> untuk menghitung <b>mean &plusmn; std</b> dan melakukan uji statistik <b><i>paired t-test</i></b>.
+</div>
+
+<div class="step-hdr">KOTAK 8 (GERBANG PARALEL +): Melatih 4 Model Klasifikasi Pembanding (Bab 3.2.6.1 - 3.2.6.4)</div>
+<p>Keempat model dijalankan pada pembagian 5-Fold yang <b>persis sama</b> (<code>random_state=42</code>) agar perbandingannya 100% adil:</p>
+<table>
+  <tr><th style="width:20%">Cabang Model</th><th style="width:32%">Cara Kerja &amp; Konfigurasi di Kode</th><th style="width:48%">Kelebihan &amp; Alasan Hasilnya di TA-mu</th></tr>
+  <tr>
+    <td><b>1. SVM (Linear &amp; RBF)</b><br><i>Model Utama</i></td>
+    <td><code>LinearSVC(C=1.0, class_weight="balanced")</code> + <code>CalibratedClassifierCV(cv=3)</code> (kalibrasi probabilitas). Diuji juga kernel <code>SVC(kernel="rbf")</code>.</td>
+    <td><b>JUARA!</b> Mencari bidang pemisah lurus (<i>hyperplane</i>) dengan margin terlebar. Sangat cocok untuk ruang TF-IDF berdimensi tinggi &amp; sparse (99,28% nol). <code>class_weight="balanced"</code> memberi penalti lebih besar jika model salah di kelas minoritas (5 baris).</td>
+  </tr>
+  <tr>
+    <td><b>2. Random Forest</b><br><i>Pembanding Klasik</i></td>
+    <td>100 pohon keputusan (<code>n_estimators=100, max_depth=15, min_samples_split=5</code>) di atas fitur TF-IDF yang sama.</td>
+    <td><b>Kalah (F1 0,776 vs 0,873).</b> Tiap cabang pohon hanya memeriksa 1 fitur/kata per pemisahan; pada 754 kolom yang 99,28% nilainya nol, pohon kesulitan menggabungkan banyak sinyal kata lemah sekaligus.</td>
+  </tr>
+  <tr>
+    <td><b>3. SBERT + LogReg</b><br><i>Pembanding Deep Learning Umum</i></td>
+    <td>Model pra-latih <code>all-MiniLM-L6-v2</code> (384 dimensi) sebagai <i>frozen embedding</i> + <code>LogisticRegression</code>.</td>
+    <td><b>Kalah (F1 0,780 vs 0,873).</b> SBERT dilatih pada kalimat utuh bahasa alami, bukan fragmen singkatan kode bank Indonesia. Selain itu jauh lebih berat di memori.</td>
+  </tr>
+  <tr>
+    <td><b>4. FinBERT + LogReg</b><br><i>Pembanding Deep Learning Finansial</i></td>
+    <td>Model pra-latih <code>ProsusAI/finbert</code> (768 dimensi) sebagai <i>frozen embedding</i> + <code>LogisticRegression</code>.</td>
+    <td><b>Kalah Signifikan (F1 0,771; p = 0,0168!).</b> FinBERT dilatih pada laporan keuangan <b>bahasa Inggris formal</b>, tidak mengenal singkatan mutasi lokal (<code>lmbr</code>, <code>bsnn</code>, <code>bpjstkfeb</code>).</td>
+  </tr>
+</table>
+<div class="why-box">
+  <b>2 Pertanyaan "Kenapa?" Terpenting di Kotak 8:</b>
   <ol>
-    <li>Kamu paham <b>cerita besarnya</b> (masalah apa, kamu bangun apa, hasilnya apa).</li>
-    <li>Kamu tahu <b>alasan di balik keputusanmu</b> (kenapa Linear SVM, kenapa ambang 0,72, kenapa 4 model dibandingkan).</li>
-    <li>Kamu hafal <b>8 angka kunci</b> dan tahu dari mana angka itu berasal.</li>
-    <li>Kamu menjawab keterbatasan secara <b>jujur dan ilmiah</b> (bukan mengarang atau menutup-nutupi).</li>
+    <li><b>Kenapa Kernel Linear dipilih, padahal di proposal tertulis RBF?</b> Karena keduanya diuji langsung (<code>src/eksperimen_perbaikan.py</code>): Linear menang signifikan di semua 4 skenario uji! Pada CV standar: <b>0,873 vs 0,782 (p = 0,0353)</b>; pada teks baru GroupKFold: <b>0,737 vs 0,586 (p = 0,0257)</b>. Di ruang TF-IDF berdimensi tinggi, data sudah terpisah linier sehingga kernel melengkung RBF justru <i>overfitting</i>.</li>
+    <li><b>Kenapa SBERT/FinBERT pakai <i>Frozen Embedding</i>, bukan <i>Fine-Tuning</i> penuh?</b> Model BERT memiliki ~110 juta parameter; melatih ulang semuanya hanya dengan 558 baris tanpa GPU sangat rawan menghafal data latih (<i>overfitting</i>). Membekukan bobot sebagai ekstraktor fitur adalah praktik metodologis paling aman di dataset kecil.</li>
+    <li><b>Kenapa bukan Naive Bayes atau KNN?</b> Makayasa et al. (2024) di Tabel 2.2 sudah membuktikan SVM mengungguli KNN pada transaksi akuntansi, sedangkan Naive Bayes mengasumsikan semua kata independen sempurna (padahal pasangan kata seperti <code>arahdb + bpjs</code> saling terkait kuat).</li>
   </ol>
 </div>
 
-<h2>0. Rencana Belajar 24 Jam (16 Des 01.05 WIB menuju Sidang 17 Des 08.30 WIB)</h2>
-<table>
-  <tr><th style="width:20%">Waktu</th><th style="width:24%">Fokus Sesi</th><th>Target Konkret (Baca &amp; Ucapkan dengan Suara Keras)</th></tr>
-  <tr><td><b>16 Des, 01.15 - 02.15</b><br>(60 menit)</td><td><b>Sesi 1:</b> Peta Besar &amp; 8 Angka Emas</td><td>Baca <b>Bagian 1, 2, dan 3</b> panduan ini. Latihan ceritakan TA kamu dalam 60 detik dan alur 1 transaksi dari Pool 1 ke Pool 3 tanpa melihat teks.</td></tr>
-  <tr><td><b>16 Des, 02.15 - 03.15</b><br>(60 menit)</td><td><b>Sesi 2:</b> Bab 4 &amp; Alasan Teknis</td><td>Baca <b>Bagian 4, 5, 6, dan 7</b>. Pahami betul beda <b>0,895 vs 0,873</b>, kenapa Linear menang atas RBF &amp; FinBERT, kenapa threshold <b>0,72</b>, dan hasil <b>Active Learning 5 putaran</b>.</td></tr>
-  <tr><td><b>16 Des, 03.15 - 04.00</b><br>(45 menit)</td><td><b>Sesi 3:</b> Proposal vs Realisasi</td><td>Baca <b>Bagian 8</b> (Jembatan Slide 13/18 ke Slide 121) dan <b>Q1-Q6</b> di Bagian 9. Jam <b>04.00 WIB wajib tidur</b> supaya otak mengunci memori!</td></tr>
-  <tr><td><b>16 Des, 04.00 - 10.00</b></td><td><b>Tidur &amp; Pemulihan</b></td><td>Tidur cukup 5-6 jam. Otak yang lelah gampang nge-blank saat ditanya penguji.</td></tr>
-  <tr><td><b>16 Des, 11.00 - 13.00</b><br>(2 jam)</td><td><b>Sesi 4:</b> Latihan Slide &amp; Speaker Notes</td><td>Buka Google Slides Sidang (<b>Slide 10, 13, 18, 23, 112-121, 129-131</b>). Baca tiap slide + <i>Speaker Notes</i> dengan suara keras pakai <i>timer</i> (target bagianmu 7-10 menit lancar).</td></tr>
-  <tr><td><b>16 Des, 14.30 - 16.30</b><br>(2 jam)</td><td><b>Sesi 5:</b> Hafalkan 12 Q&amp;A Penguji</td><td>Latihan <b>Bagian 9 (Q1-Q12)</b>. Tutup jawabannya, coba jawab sendiri dengan kalimatmu, lalu cocokkan. Cek 5 potongan kode di Lampiran B agar kenal fungsinya.</td></tr>
-  <tr><td><b>16 Des, 19.00 - 20.30</b><br>(90 menit)</td><td><b>Sesi 6:</b> Gladi Bersih Bertiga &amp; Cek Demo</td><td>Gladi 1x penuh bersama Arya &amp; Mario. Tes demo WebApp Vercel + Azure (siapkan video/PDF cadangan kalau internet ruang sidang lambat).</td></tr>
-  <tr><td><b>16 Des, 21.30 WIB</b></td><td><b>STOP BELAJAR &amp; TIDUR</b></td><td>Siapkan baju sidang, charger, berkas, lalu tidur maksimal 22.00 agar besok jam <b>08.30 WIB</b> segar dan fokus.</td></tr>
-  <tr><td><b>17 Des, 06.30 - 08.00</b></td><td><b>Pemanasan Hari H</b></td><td>Sarapan, baca ulang <b>kotak 8 Angka Emas</b> saja (jangan baca materi baru), tiba di ruangan pukul 08.00 WIB.</td></tr>
-</table>
-
-<h2>1. Elevator Pitch 60 Detik &amp; 8 Angka Emas</h2>
-<div class="box">
-  <b>Kalau diminta menjelaskan TA-mu secara singkat (60 detik):</b><br>
-  <i>"Perusahaan mitra PT Avolut menghadapi kendala rekonsiliasi keuangan manual karena teks keterangan mutasi rekening koran bersifat tidak terstandar, penuh singkatan, dan berbeda antarbank. Pada sistem SIREKON, saya membangun Modul NLP (Pool 2) yang membersihkan teks dengan kamus 122 singkatan dan pola pajak, mengekstrak fitur TF-IDF kata serta karakter, lalu mengklasifikasikannya dengan Linear SVM terkalibrasi ke 39 label CoA yang tersinkronisasi dengan 27 objek Charge ERP iDempiere 13. Hasil 5-fold CV mencapai akurasi 95,5% dan Macro-F1 0,895 dengan validasi pakar Cohen's Kappa 0,851. Melalui ambang confidence 0,72, 82,8% transaksi diproses otomatis dengan akurasi 99,57%, sisanya dirujuk ke Knowledge Base Pool 3 hingga cakupan 94,62%, dan koreksi pengguna disimpan di Supabase untuk melatih ulang model hingga akurasi teks baru naik dari 65,59% menjadi 88,17%."</i>
-</div>
-
-<div class="grid">
-  <div class="card"><div class="num">606 / 558</div><div class="lbl">606 baris riil (337 BCA + 269 Mandiri); 558 baris (14 kelas &ge;5) untuk 5-Fold CV</div></div>
-  <div class="card"><div class="num">&kappa; = 0,851</div><div class="lbl">Validasi Pakar Avolut (83 definitif, Almost Perfect); 33,1% (41) PERLU_REVIEW</div></div>
-  <div class="card"><div class="num">95,5% / 0,895</div><div class="lbl">Akurasi &amp; Macro-F1 Linear SVM (vs baseline arah CR/DB 0,106)</div></div>
-  <div class="card"><div class="num">0,873 &plusmn; 0,068</div><div class="lbl">Rata-rata Macro-F1 per fold (unggul signifikan atas FinBERT p=0,0168 &amp; RBF p=0,0353)</div></div>
-  <div class="card"><div class="num">&tau;* = 0,72</div><div class="lbl">Auto 82,80% (Acc 99,57%), saring 93,3% galat (28/30) ke Pool 3</div></div>
-  <div class="card"><div class="num">94,62%</div><div class="lbl">Overall Coverage Pool 2 + Pool 3 (KB Resolution 68,75%; Acc gabungan 98,11%)</div></div>
-  <div class="card"><div class="num">65,6% &rarr; 88,2%</div><div class="lbl">Active Learning 5 putaran di Supabase pada 93 teks baru (F1 0,499 &rarr; 0,793)</div></div>
-  <div class="card"><div class="num">84,4%-93,3%</div><div class="lbl">Zero-shot simulasi BNI (91,1%), BRI (93,3%), BSI (84,4%); agregat 5 bank 96,5%</div></div>
-</div>
-
-<h2>2. Posisi Kamu di SIREKON &amp; Arsitektur Live</h2>
-<table>
-  <tr><th>Pool</th><th>Pemilik</th><th>Tugas Utama</th><th>Masukan &rarr; Keluaran</th></tr>
-  <tr><td>Pool 1</td><td>Arya (5026231083)</td><td>Table Recognition (ekstraksi tabel PDF/scan rekening koran)</td><td>PDF/Excel &rarr; daftar baris terstruktur (tanggal, keterangan, debit, kredit, saldo)</td></tr>
-  <tr><td><b>Pool 2</b></td><td><b>Abror (5026231145)</b></td><td><b>Modul NLP (praproses, TF-IDF, Linear SVM, confidence routing, active learning)</b></td><td>Baris transaksi &rarr; Python <code>dict</code> berisi <code>kategori_nlp</code>, <code>confidence</code>, <code>confidence_tinggi</code>, <code>erp_target</code></td></tr>
-  <tr><td>Pool 3</td><td>Mario (5026231143)</td><td>Knowledge Base (forward-chaining), WebApp React, FastAPI, koneksi ERP</td><td>Output Pool 2 &rarr; Auto Match / Suggestion / Manual Review &rarr; POST Payment ke ERP iDempiere 13</td></tr>
-</table>
-<div class="box yel">
-  <b>Poin Penting Komunikasi Data (Sering Ditanya Penguji!):</b>
+<div class="step-hdr">KOTAK 9: Mengevaluasi &amp; Memilih Model Terbaik (Confusion Matrix &amp; Paired t-test) (Bab 3.2.8)</div>
+<p>Hasil prediksi dari 5-Fold CV dievaluasi secara berlapis (Level 1 Agregat, Level 2 per Sub-Kategori, &amp; Uji Statistik):</p>
+<div class="num-box">
+  <b>Angka Emas yang Lahir dari Kotak 9 (<code>latih_model_coa.py</code>, <code>bandingkan_model_coa.py</code>, <code>eksperimen_perbaikan.py</code>):</b>
   <ul>
-    <li><b>Antar Pool 1 &rarr; Pool 2 &rarr; Pool 3 di backend FastAPI (Azure):</b> memakai <b>Python dictionary (<code>dict</code>) secara in-memory</b> dalam satu proses Python, sehingga cepat tanpa <i>overhead</i> serialisasi/deserialisasi JSON.</li>
-    <li><b>Antar komponen terpisah (React Vercel &harr; FastAPI Azure, FastAPI &harr; ERP iDempiere 13, serta CLI standalone <code>proses_json.py</code>):</b> memakai format <b>JSON</b> melalui REST API.</li>
-    <li><b>Persistensi Pembelajaran:</b> koreksi pengguna dari tombol <code>/konfirmasi</code> dan <code>/tolak</code> disimpan permanen ke <b>Supabase PostgreSQL tabel <code>nlp_feedback</code></b> (dengan fallback CSV lokal), sehingga hasil belajar NLP tidak hilang meskipun container Azure di-restart.</li>
+    <li><b>Lompatan vs Baseline:</b> Baseline arah CR/DB saja hanya <b>Akurasi 56,3% &amp; Macro-F1 0,106</b>. Linear SVM melonjak ke <b>Akurasi 95,5% &amp; Macro-F1 0,895</b> (+0,789 poin!).</li>
+    <li><b>Beda 0,895 vs 0,873 &plusmn; 0,068:</b> <code>0,895</code> (Tabel 4.4) = Macro-F1 gabungan seluruh 558 prediksi sekaligus (<i>pooled out-of-fold</i>); <code>0,873 &plusmn; 0,068</code> (Tabel 4.6) = rata-rata Macro-F1 per fold untuk menghitung simpangan baku &amp; <i>paired t-test</i>.</li>
+    <li><b>Bedah Confusion Matrix (Gambar 4.1):</b> <b>11 dari 14 kelas meraih F1 &ge; 0,88</b> (<code>RECEIVABLE_CUSTOMER</code> 0,99; <code>TAX</code> 0,96; <code>SALARY</code> 0,94; <code>EMP_BENEFIT</code> 0,94; <code>PAYABLE_VENDOR</code> 0,96). Galat residu terkonsentrasi pada teks pendek generik seperti <code>OFFICE_GENERAL</code> (6 baris) yang tertukar ke <code>OTHER_EXPENSE</code>.</li>
+    <li><b>Paired t-test (&alpha; = 0,05):</b> Linear SVM <b>signifikan</b> mengungguli FinBERT (<b>p = 0,0168</b>), <b>signifikan</b> mengungguli kernel RBF di CV standar (<b>p = 0,0353</b>) &amp; GroupKFold teks baru (<b>p = 0,0257</b>). Terhadap SBERT (p = 0,1352) dan RF (p = 0,0778), SVM unggul konsisten secara angka dan jauh lebih efisien komputasinya.</li>
   </ul>
 </div>
 
-<h2>3. Ikuti 1 Transaksi dari Awal sampai Akhir</h2>
-<div class="flow">Input dari Pool 1 (Arya):
-  keterangan = "BYR PPH 21 &amp; BPJS KS CTA Jan25 SANTOSA JAYA"   debit = 2.450.000   kredit = 0
-
-1. PENANDA ARAH MUTASI (latih_model_coa.py / routing.py)
-   debit &gt; 0 -&gt; uang KELUAR ("DB") -&gt; sisipkan token "arahdb" di depan teks.
-
-2. PRAPROSES TEKS (src/kamus_istilah.py)
-   a) Lowercasing + _POLA_PRA_ANGKA: lindungi kode pasal pajak/BPJS SEBELUM angka dibuang!
-      ("pph 21" -&gt; "pphduasatu", "bpjs ks" -&gt; "bpjskesehatan")
-   b) Hapus angka (tanggal/referensi) &amp; simbol non-alfabet.
-   c) Pemetaan KAMUS_RIIL (122 singkatan bank, mis. "byr" -&gt; "bayar", "lmbr" -&gt; "lembur", "bsnn" -&gt; "bbm").
-   d) Buang STOPWORDS_RIIL (boilerplate bank seperti trsf, mcm, inhousetrf, nama bulan, kode cabang).
-   Hasil: token berkurang 34,05% (2.761 -&gt; 1.821 token), tersisa 326 kosakata unik bersih.
-
-3. EKSTRAKSI FITUR TF-IDF HIBRIDA (src/latih_model_coa.py)
-   FeatureUnion: Word n-gram (1-2) + Character n-gram char_wb (3-5) -&gt; 754 fitur, sparsity 99,28%.
-   Kenapa ditambah Character n-gram? Tahan typo &amp; singkatan menempel (mis. "bpjstkfeb" tetap cocok dengan "bpjstk").
-
-4. KLASIFIKASI LINEAR SVM TERKALIBRASI (CalibratedClassifierCV + LinearSVC)
-   Menghitung skor tiap label CoA (39 label total: 21 inti + 18 granular Avolut) -&gt; probabilitas 0 s.d. 1.
-
-5. CONFIDENCE ROUTING (ambang tau* = 0,72 di src/routing.py)
-   - Jika confidence &gt;= 0,72 -&gt; OTOMATIS (langsung dipetakan ke 27 objek Charge / Rekanan ERP).
-   - Jika confidence &lt; 0,72  -&gt; PERLU_REVIEW_MANUAL (dirujuk ke aturan forward-chaining Pool 3 &amp; review staf).
-
-6. FEEDBACK LOOP / ACTIVE LEARNING (src/feedback_learning.py)
-   - Jika staf mengoreksi akun (bisa kirim kode CoA "7.1.01.01" atau label NLP "SALARY"),
-     resolve_label_nlp() mengonversinya otomatis -&gt; simpan ke Supabase `nlp_feedback`
-     -&gt; retrain SVM dengan bobot 3x (BOBOT_FEEDBACK = 3) -&gt; reload_nlp_model() otomatis!</div>
-
-<h2>4. Kamus Istilah (Penjelasan Bahasa Sehari-hari)</h2>
+<div class="step-hdr">KOTAK 10: Menentukan Confidence Threshold Optimal (&tau;* = 0,72) (Bab 3.2.7.1)</div>
+<p>Dalam akuntansi, <b>salah posting otomatis ke ERP jauh lebih berbahaya daripada menanyakan ke staf keuangan</b>. Karena itu, kamu menyapu <b>50 kandidat nilai ambang dari 0,50 sampai 0,99 (interval 0,01)</b> secara <i>out-of-fold</i> di <code>src/threshold_coa.py</code> dengan aturan: <b>cari Macro-F1 tertinggi dengan syarat cakupan otomatis (coverage) &ge; 70%</b>.</p>
 <table>
-  <tr><th style="width:24%">Istilah</th><th>Arti Sederhana untuk Dijawab ke Penguji</th></tr>
-  <tr><td><b>Hierarki 14 / 17 / 21 / 39 Kelas</b></td><td><b>14 kelas</b> (&ge;5 sampel, 558 baris) dipakai pada evaluasi 5-Fold CV agar tiap fold kebagian sampel; <b>17 kelas</b> riil aktif dilatih pada model awal (606 baris); <b>21 label inti</b> adalah taksonomi dasar (+4 kategori siap pakai via feedback) yang dipetakan ke <b>27 objek Charge ERP iDempiere 13</b>; lalu diperluas <b>+18 label granular Avolut</b> (PPh 21/15/23/26/4(2)/29, PPNM/PPNK, BPJSKES/BPJSKET, ADM, MTR, BUNGA, SALDO_MIN, TOLAKAN, SEWA_CS, COLD_STORAGE, JASA_SEWA) = <b>39 label CoA total</b>.</td></tr>
-  <tr><td><b>TF-IDF</b></td><td>Pembobotan kata: <b>TF</b> (sering muncul di 1 transaksi) &times; <b>IDF</b> (langka di seluruh korpus). Kata khas seperti <code>bpjskesehatan</code> atau <code>pln</code> berbobot tinggi; kata umum berbobot rendah.</td></tr>
-  <tr><td><b>Sparsity (99,28%)</b></td><td>Proporsi angka nol pada matriks TF-IDF. Tinggi karena 1 keterangan mutasi sangat pendek (rata-rata hanya ~5 kata aktif dari 754 fitur). Kondisi ini justru ideal bagi Linear SVM.</td></tr>
-  <tr><td><b>Linear SVM vs RBF</b></td><td>SVM mencari bidang pemisah (<i>hyperplane</i>) dengan margin selebar mungkin. <b>Linear</b> = bidang lurus (cocok untuk teks berdimensi tinggi &amp; sparse); <b>RBF</b> = bidang melengkung (mudah <i>overfit</i> pada data teks kecil).</td></tr>
-  <tr><td><b>Macro-F1</b></td><td>Rata-rata F1-Score tiap kelas dengan bobot setara. Wajib dipakai karena data timpang (<code>PAYABLE_VENDOR</code> 164 baris vs kelas kecil 5 baris). Baseline arah saja akurasinya 56,3%, tapi Macro-F1 cuma 0,106!</td></tr>
-  <tr><td><b>5-Fold Stratified CV vs GroupKFold</b></td><td><b>StratifiedKFold:</b> membagi data ke 5 lipatan menjaga proporsi kelas (mencerminkan transaksi rutin). <b>StratifiedGroupKFold:</b> memastikan teks yang identik tidak boleh berada di data latih dan uji sekaligus (menguji teks yang benar-benar baru).</td></tr>
-  <tr><td><b>Paired t-test (p-value)</b></td><td>Uji statistik terhadap 5 selisih F1 per fold antarmodel. Jika <b>p &lt; 0,05</b>, keunggulan model terbukti nyata secara statistik, bukan kebetulan pembagian data.</td></tr>
-  <tr><td><b>Cohen's Kappa (&kappa;)</b></td><td>Ukuran kesepakatan dua penilai setelah membuang kesepakatan kebetulan. Skala Landis &amp; Koch (1977): 0,61-0,80 = <i>Substantial</i>; <b>0,81-1,00 = Almost Perfect</b>. Punyamu: <b>&kappa; = 0,851</b>!</td></tr>
-  <tr><td><b>Frozen Embedding</b></td><td>Memakai SBERT/FinBERT hanya sebagai pengekstrak vektor makna tanpa mengubah bobot jaringan (~110 juta parameter), lalu diklasifikasi dengan Logistic Regression. Dipilih karena fine-tuning penuh pada 558 baris tanpa GPU rawan <i>overfitting</i>.</td></tr>
+  <tr><th>Threshold (&tau;)</th><th>Auto-Rate (Coverage)</th><th>Akurasi Lolos</th><th>Macro-F1 Lolos</th><th>Salah Lolos</th><th>Salah Tersaring ke Pool 3</th></tr>
+  <tr><td>0,50</td><td>95,2%</td><td>97,2%</td><td>0,886</td><td>15</td><td>15 / 30</td></tr>
+  <tr><td>0,66</td><td>87,3%</td><td>99,0%</td><td>0,909</td><td>5</td><td>25 / 30</td></tr>
+  <tr><td><b>0,72 (Optimal &tau;*)</b></td><td><b>82,80% (462/558)</b></td><td><b>99,57%</b></td><td><b>0,995</b></td><td><b>2</b></td><td><b>28 / 30 (93,3%!)</b></td></tr>
+  <tr><td>0,82</td><td>68,3% (&lt;70%)</td><td>99,7%</td><td>0,996</td><td>1</td><td>29 / 30</td></tr>
+  <tr><td>0,90</td><td>5,0%</td><td>100%</td><td>1,000</td><td>0</td><td>30 / 30</td></tr>
 </table>
-
-<h2>5. Penjelasan Angka Kunci (Jangan Sampai Tertukar!)</h2>
-
-<h3>5.1 Kenapa di Buku &amp; PPT ada Macro-F1 0,895 DAN 0,873 &plusmn; 0,068?</h3>
-<div class="box yel">
-  <b>Pertanyaan favorit penguji! Jawab santai dan presisi:</b><br>
-  &bull; <b>0,895</b> (Tabel 4.4) adalah Macro-F1 <b>agregat gabungan (<i>pooled out-of-fold</i>)</b> dari seluruh 558 prediksi hasil 5-Fold CV sekaligus.<br>
-  &bull; <b>0,873 &plusmn; 0,068</b> (Tabel 4.6 &amp; 4.7) adalah <b>rata-rata Macro-F1 per fold</b> (dari 5 skor fold yang berbeda), yang dibutuhkan untuk menghitung simpangan baku dan uji signifikansi <i>paired t-test</i>. Keduanya berasal dari model Linear SVM yang sama.
+<div class="why-box">
+  <b>Kenapa 0,72? Kenapa tidak 0,50 atau 0,90?</b><br>
+  Di 0,50, terlalu longgar (15 kesalahan ikut lolos ke ERP). Di 0,90, terlalu ketat (cuma 5% yang otomatis, sistem jadi tidak berguna). Titik <b>0,72</b> adalah titik keseimbangan terbaik: <b>93,3% galat (28 dari 30) berhasil ditahan</b> sementara <b>82,80%</b> transaksi masih berjalan otomatis dengan akurasi <b>99,57%</b>! Pada skema teks baru (<i>GroupKFold</i>), di 0,72 coverage turun menjadi 60,6% dengan akurasi 94,7% (71 dari 89 galat tertangkap) &mdash; membuktikan mekanisme pengamannya bekerja!
 </div>
 
-<h3>5.2 Perbandingan 4 Model &amp; Kernel Linear vs RBF</h3>
-<table>
-  <tr><th>Model / Skenario</th><th>Macro-F1 (Mean &plusmn; Std)</th><th>Hasil Uji Paired t-test vs Linear SVM</th></tr>
-  <tr><td><b>Linear SVM (TF-IDF Word+Char)</b></td><td><b>0,873 &plusmn; 0,068</b> (Acc 95,5%)</td><td>Model Terbaik (Pembanding Utama)</td></tr>
-  <tr><td>SBERT (all-MiniLM-L6-v2) + LogReg</td><td>0,780 &plusmn; 0,051 (Acc 87,3%)</td><td>p = 0,1352 (SVM unggul angka &amp; lebih ringan tanpa transformer)</td></tr>
-  <tr><td>Random Forest (100 trees)</td><td>0,776 &plusmn; 0,037 (Acc 90,7%)</td><td>p = 0,0778 (SVM unggul angka, pohon kesulitan di ruang sparse)</td></tr>
-  <tr><td>FinBERT (ProsusAI/finbert) + LogReg</td><td>0,771 &plusmn; 0,021 (Acc 92,3%)</td><td><b>p = 0,0168 (SIGNIFIKAN!)</b> Korpus Inggris tak cocok singkatan bank lokal</td></tr>
-  <tr><td>SVM Kernel RBF (StratifiedKFold)</td><td>0,782 &plusmn; 0,034</td><td><b>p = 0,0353 (SIGNIFIKAN!)</b> Linear unggul +0,091 Macro-F1</td></tr>
-  <tr><td>SVM Linear vs RBF (GroupKFold Teks Baru)</td><td><b>0,737</b> vs 0,586</td><td><b>p = 0,0257 (SIGNIFIKAN!)</b> Linear unggul +0,151 pada teks baru</td></tr>
-</table>
-
-<h3>5.3 Optimasi Confidence Threshold (&tau;* = 0,72) &amp; Integrasi Pool 3</h3>
+<div class="step-hdr">KOTAK 11 &amp; GATEWAY [ Confidence &ge; 0,72? ]: Routing Otomatis vs Pool 3 KB &amp; Feedback Learning (Bab 3.2.7.2 - 3.2.7.3)</div>
 <ul>
-  <li><b>Cara mencari:</b> Grid search 50 kandidat ambang (0,50 s.d. 0,99) pada prediksi out-of-fold dengan syarat cakupan otomatis &ge; 70%.</li>
-  <li><b>Hasil pada &tau;* = 0,72:</b> <b>82,80%</b> transaksi (462/558) lolos otomatis dengan <b>Akurasi 99,57%</b> (Macro-F1 0,995) — menyaring <b>28 dari 30 galat (93,3%)</b> agar tidak salah masuk ke jurnal ERP!</li>
-  <li><b>Sinergi Pool 3 (KB):</b> Dari 96 transaksi ambigu (&lt;0,72) yang dirujuk ke Pool 3, aturan <i>forward-chaining</i> menyelesaikan <b>68,75%</b> (66/96), sehingga <b>Overall System Coverage = 94,62%</b> (Akurasi gabungan 98,11%) dan sisa review manual manusia tinggal <b>5,38%</b> (30 baris).</li>
+  <li><b>Cabang "Ya (Otomatis)" &rarr; <code>Klasifikasi Otomatis &amp; Pemetaan ERP (Dict)</code>:</b>
+    Sebanyak <b>82,80% (462/558 baris)</b> langsung diproses otomatis. Di backend FastAPI (Azure), hasil Pool 2 dikirim ke Pool 3 secara <b>in-memory menggunakan Python <code>dict</code></b> (bukan JSON, agar tidak ada <i>overhead</i> serialisasi dalam satu proses server; JSON dipakai pada REST API frontend React &harr; FastAPI &harr; ERP iDempiere 13).</li>
+  <li><b>Cabang "Tidak (Ambigu)" &rarr; <code>Merujuk ke Knowledge Base (Pool 3) &amp; Review</code>:</b>
+    Sebanyak <b>17,20% (96 baris)</b> dirujuk ke mesin <i>forward-chaining</i> Pool 3 (mencocokkan rekanan ERP, nominal faktur terbuka, &amp; kamus operasional). Pada evaluasi <code>src/evaluasi_routing_kb.py</code>, aturan simulasi KB menyelesaikan <b>68,75% (66/96)</b>, sehingga <b>Overall System Coverage = (462 + 66) / 558 = 94,62%</b> (Akurasi hibrida <b>98,11%</b>), menyisakan hanya <b>5,38% (30 baris)</b> untuk konfirmasi manual staf!</li>
+  <li><b>Lanjutan Cabang "Tidak" &rarr; <code>Menyimpan Koreksi &amp; Retrain SVM (Feedback)</code>:</b>
+    Saat staf mengoreksi akun di UI (<code>/konfirmasi</code> atau <code>/tolak</code>), walaupun staf mengirim kode akun CoA (misal <code>7.1.01.01</code>), fungsi <code>resolve_label_nlp()</code> otomatis menerjemahkannya menjadi label NLP (<code>SALARY</code>), menyimpannya secara permanen ke <b>Supabase tabel <code>nlp_feedback</code></b> (aman walau Azure restart), lalu melatih ulang SVM dengan bobot penguatan <b>3x (<code>BOBOT_FEEDBACK = 3</code>)</b>. Hasil uji 5 putaran (<code>src/uji_active_learning.py</code> pada 93 teks baru hold-out): <b>Akurasi naik 65,59% &rarr; 88,17% (+22,58%)</b>, <b>Macro-F1 naik 0,499 &rarr; 0,793 (+0,294)</b>, dan koreksi staf turun dari 21-24 menjadi 3-5 transaksi!</li>
 </ul>
 
-<h3>5.4 Validasi Pakar Avolut (&kappa; = 0,851) &amp; Active Learning 5 Putaran</h3>
+<div class="step-hdr">KOTAK 12: Mengevaluasi Sistem &amp; Kompatibilitas 5 Bank (Bab 4.7)</div>
+<p>Di <code>src/simulasi_5bank_coa.py</code>, model yang dilatih <b>hanya pada data riil BCA + Mandiri</b> langsung diuji tanpa dilatih ulang (<b><i>zero-shot</i></b>) terhadap 270 data simulasi format standar BNI, BRI, dan BSI:</p>
 <ul>
-  <li><b>Validasi Independen Staf Keuangan Avolut (Mas Vico, 20% sampel = 124 baris):</b>
-    <ul>
-      <li><b>83 baris definitif (66,9%):</b> Kesepakatan mentah 86,75% (72/83), <b>Cohen's Kappa &kappa; = 0,851</b> (<i>Almost Perfect</i>, melampaui target &ge; 0,61). Mayoritas 11 perbedaan hanya beda tingkat granularitas pada rumpun akun yang sama (misal <code>BPJSKES</code> vs <code>EMP_BENEFIT</code>).</li>
-      <li><b>41 baris (33,1%) ditandai <code>PERLU_REVIEW</code> oleh validator</b> karena hanya memuat nama rekanan tanpa berita transaksi (&kappa; keseluruhan = 0,546). Ini <b>bukti empiris terkuat</b> mengapa teks saja punya batas informasi dan wajib dipadukan dengan Pool 3!</li>
-    </ul>
-  </li>
-  <li><b>Active Learning 5 Putaran (93 teks baru / hold-out):</b> Akurasi naik dari <b>65,59% &rarr; 88,17% (+22,58%)</b>, Macro-F1 naik dari <b>0,499 &rarr; 0,793 (+0,294)</b>, sementara beban koreksi staf turun tajam dari 21-24 transaksi menjadi hanya 3-5 transaksi per putaran.</li>
+  <li><b>Zero-Shot:</b> <b>BRI 93,3%</b>, <b>BNI 91,1%</b>, dan <b>BSI 84,4%</b> (BSI sedikit lebih rendah karena istilah khas syariah seperti <i>nisbah/bagi hasil</i>, yang kemudian dijembatani di <code>KAMUS_RIIL</code>).</li>
+  <li><b>5-Fold Agregat 5 Bank (N = 828 baris):</b> <b>Akurasi 96,5% &amp; Macro-F1 0,941</b>.</li>
+  <li><b>Catatan Jujur (Keterbatasan):</b> Jangan membanggakan skor 100% pada data simulasi yang templatenya seragam; tegaskan bahwa ini <b>uji kompatibilitas format lintas bank</b>, sementara evaluasi riil tetap bertumpu pada 606 baris BCA + Mandiri.</li>
 </ul>
 
-<h2>6. Jembatan Proposal Awal (Slide 13 &amp; 18) ke Realisasi Bab 4 (Slide 121)</h2>
-<p>Di PPT Bab 1, Rumusan Masalah dan Batasan Masalah tetap memakai rumusan awal proposal. Kalau penguji bertanya <i>"Kenapa realisasinya berbeda dari proposal?"</i>, tunjuk <b>Slide 121</b> dan jelaskan jujur:</p>
+<div class="step-hdr">KOTAK 13: Menyusun Buku Tugas Akhir &amp; Integrasi Produksi Akhir (Bab 3.2.9)</div>
+<p>Seluruh hasil pengujian, keterbatasan, repositori GitHub (<code>https://github.com/Abrorus/project-rekonsiliasi-ta</code>), 5 potongan kode program (Lampiran B), dan visualisasi evaluasi (Lampiran C) telah disusun ke dalam <code>Buku_TA_Final_Bab1_sd_Bab5.docx</code> yang sinkron penuh dengan Google Slides Sidang Akhir dan aplikasi produksi <i>live</i> (<code>https://sirekon-rekonsiliasi.vercel.app</code>).</p>
+
+<!-- ========================================================================= -->
+<h2>BAGIAN B. BUKU SAKU PEMBUKTIAN LIVE KODE DI VS CODE (JIKA PENGUJI MINTA RUN!)</h2>
+<!-- ========================================================================= -->
+<div class="demo-box">
+  <b>Tenang Bror!</b> Kalau di hari H dosen penguji bilang: <i>"Di PPT kan angkanya bisa aja diketik manual, coba buka VS Code kamu, mana kodenya dan coba run sekarang!"</i> &mdash; kamu tinggal buka terminal VS Code di folder <code>d:\Projects TA\project-rekonsiliasi-ta</code> dan jalankan perintah di bawah ini (semuanya sudah teruji jalan <b>2 sampai 8 detik saja!</b>):
+</div>
+
 <table>
-  <tr><th>Aspek</th><th>Rancangan Awal (Proposal)</th><th>Realisasi &amp; Justifikasi Empiris Bab 4</th></tr>
-  <tr><td><b>Sumber Bank</b></td><td>Multi-bank &amp; e-wallet mitra</td><td>Data riil mitra aktif hanya <b>BCA (337) &amp; Mandiri (269) = 606 baris</b> (BSI tidak tersedia, BRI kurang variatif). BNI, BRI, BSI diuji memakai <b>270 data simulasi berpola standar bank</b> (Aluffi et al., 2025) untuk <i>uji kompatibilitas &amp; zero-shot</i> (84,4%-93,3%), tidak diklaim sebagai data riil.</td></tr>
-  <tr><td><b>Kategori Akun</b></td><td>2 kelas utama (<i>cash in/out</i>) + turunan</td><td>Diturunkan konkret menjadi <b>21 label inti + 18 label granular Avolut = 39 label CoA</b> tersinkronisasi <b>27 objek Charge ERP iDempiere 13</b>.</td></tr>
-  <tr><td><b>Kernel SVM &amp; BERT</b></td><td>SVM RBF &amp; fine-tuning BERT</td><td>Keduanya diuji empiris: <b>Linear unggul signifikan atas RBF</b> (p = 0,0353 CV; p = 0,0257 GroupKFold). SBERT/FinBERT dipakai sebagai <b>frozen embedding</b> untuk mencegah overfitting (~110 juta parameter vs 558 baris, tanpa GPU).</td></tr>
-  <tr><td><b>Keluaran Sistem</b></td><td>Prototipe web plugin statis</td><td>Ditingkatkan menjadi <b>sistem live terintegrasi</b> (React Vercel + FastAPI Azure + Supabase <code>nlp_feedback</code> + ERP iDempiere 13) dengan <i>Active Learning</i>.</td></tr>
+  <tr><th style="width:28%">Kalau Penguji Minta Bukti...</th><th style="width:40%">Perintah Siap Copy-Paste di Terminal VS Code</th><th style="width:32%">Output Nyata yang Muncul di Layar (Estimasi Waktu)</th></tr>
+  <tr>
+    <td><b>1. "Buktikan Akurasi 95,5%, Macro-F1 0,895, Baseline 0,106, &amp; Latih Model!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\latih_model_coa.py</div></td>
+    <td><b>(~5 detik)</b> Mencetak Baseline <code>acc=0.563 macroF1=0.106</code>, TF-IDF kata+huruf + SVM <code>acc=0.955 macroF1=0.895</code>, tabel F1 14 kelas, lintas-bank, &amp; menyimpan ulang <code>model_coa_final.pkl</code> + 10 contoh prediksi!</td>
+  </tr>
+  <tr>
+    <td><b>2. "Buktikan Demo Prediksi &amp; Threshold 0,72 Jalan Nyata!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\routing.py</div></td>
+    <td><b>(~2 detik)</b> Mencetak prediksi live 5 transaksi: <code>BPJS KS</code> &rarr; <code>BPJSKES (0.79 OTOMATIS)</code>, <code>BIAYA ADM</code> &rarr; <code>ADM (0.79 OTOMATIS)</code>, <code>beli kopi</code> &rarr; <code>0.54 RUJUK_POOL3</code>!</td>
+  </tr>
+  <tr>
+    <td><b>3. "Buktikan Validasi Mas Vico Cohen's Kappa 0,851!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\hitung_kappa.py</div></td>
+    <td><b>(~2 detik)</b> Membaca langsung <code>data/sampel_validasi_20persen.xlsx</code> vs <code>kunci_label_sampel.csv</code> &amp; mencetak jumlah terisi 124 baris beserta rincian kecocokan &amp; perbedaan.</td>
+  </tr>
+  <tr>
+    <td><b>4. "Buktikan Reduksi Token 34,05%, 326 Vocab, 754 Fitur, Sparsity 99,28%!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\metrik_preprocessing.py</div></td>
+    <td><b>(~2 detik)</b> Mencetak langsung 2.761 &rarr; 1.821 token (34,05%), 326 kosakata, 754 fitur, sparsity 99,28%, &amp; top-token per kategori.</td>
+  </tr>
+  <tr>
+    <td><b>5. "Buktikan Pencarian Threshold 0,72 (28/30 Error Tersaring)!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\threshold_coa.py</div></td>
+    <td><b>(~6 detik)</b> Mencetak tabel sweep 50 threshold StratifiedKFold &amp; GroupKFold, keluar persis <code>Threshold optimal: 0.72 | Auto: 82.8% | Acc: 0.996 | 28 dari 30 kesalahan dialihkan ke KB</code>!</td>
+  </tr>
+  <tr>
+    <td><b>6. "Buktikan Confusion Matrix &amp; Overall Coverage 94,62%!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\evaluasi_routing_kb.py</div></td>
+    <td><b>(~4 detik)</b> Mencetak tabel lengkap 8 metrik routing: Auto 82,80%, Referral 17,20%, KB Resolution 68,75%, Overall Coverage 94,62%, Acc Hibrida 98,11%!</td>
+  </tr>
+  <tr>
+    <td><b>7. "Buktikan Linear Menang Signifikan atas RBF &amp; Teks Baru GroupKFold!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\eksperimen_perbaikan.py</div></td>
+    <td><b>(~5 detik)</b> Mencetak perbandingan 4 skenario Linear vs RBF (0,873 vs 0,782 &amp; GroupKFold 0,737 vs 0,586) beserta p-value <code>0.0353</code> &amp; <code>0.0257</code>!</td>
+  </tr>
+  <tr>
+    <td><b>8. "Buktikan Active Learning 5 Putaran (65,59% &rarr; 88,17%)!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\uji_active_learning.py</div></td>
+    <td><b>(~6 detik)</b> Mencetak putaran 0 sampai putaran 5 di layar: akurasi naik 65,59% &rarr; 88,17% dan Macro-F1 0,4992 &rarr; 0,7929!</td>
+  </tr>
+  <tr>
+    <td><b>9. "Buktikan Uji 5 Bank Zero-Shot (BNI/BRI/BSI)!"</b></td>
+    <td><div class="cmd">.\venv\Scripts\python.exe src\simulasi_5bank_coa.py</div></td>
+    <td><b>(~4 detik)</b> Mencetak Zero-Shot BNI 91,1%, BRI 93,3%, BSI 84,4%, serta 5-Fold Agregat 5 Bank Acc 96,5% &amp; Macro-F1 0,941!</td>
+  </tr>
+  <tr>
+    <td><b>10. "Buktikan Perbandingan 4 Model (SVM vs RF vs SBERT vs FinBERT)!"</b></td>
+    <td>Buka <code>src\bandingkan_model_coa.py</code> + file hasil <code>data\hasil_banding_model_coa.csv</code> &amp; <code>hasil_ttest_model_coa.csv</code></td>
+    <td><b>(Catatan jujur ke penguji):</b> <i>"Skrip ini juga bisa saya run sekarang Pak/Bu, namun memuat bobot transformer SBERT &amp; FinBERT di CPU butuh sekitar 1-2 menit; ini kode eksperimennya dan file CSV luaran langsungnya."</i></td>
+  </tr>
 </table>
 
-<h2>7. 12 Pertanyaan Tersulit Penguji &amp; Skrip Jawaban Siap Pakai</h2>
+<!-- ========================================================================= -->
+<h2>BAGIAN C. ENSIKLOPEDIA LENGKAP 35+ ISTILAH ASING (DIPERTAHANKAN UTUH!)</h2>
+<!-- ========================================================================= -->
 
-<div class="q">Q1. "Label awal dibuat pakai aturan kata kunci. Bukankah model cuma meniru aturanmu?"</div>
-<div class="a"><b>Jawab:</b> "Untuk membuktikan reliabilitas label awal tersebut, 20% sampel berstrata (124 baris) telah divalidasi secara independen oleh staf keuangan PT Avolut tanpa melihat label otomatis. Pada 83 transaksi berlabel definitif, tercapai kesepakatan 86,75% dengan Cohen's Kappa 0,851 (hampir sempurna, melampaui target 0,61). Selain itu, kami menguji model pada teks yang belum pernah dilihat lewat StratifiedGroupKFold (Macro-F1 0,737) dan 5 putaran Active Learning yang menaikkan akurasi teks baru dari 65,59% menjadi 88,17%."</div>
+<h3>C1. Istilah Bisnis, Akuntansi, &amp; Arsitektur Sistem</h3>
+<table>
+  <tr><th style="width:24%">Istilah Asing</th><th>Arti Sederhana, Analogi, &amp; Perannya di TA-mu</th></tr>
+  <tr><td><b>Rekonsiliasi Keuangan</b></td><td>Mencocokkan dua catatan uang: <b>rekening koran bank</b> vs <b>pembukuan internal ERP</b> agar tidak ada transaksi terlewat, ganda, atau salah akun.</td></tr>
+  <tr><td><b>Debit (DB) vs Kredit (CR)</b></td><td>Di rekening koran: <b>Debit (DB)</b> = uang keluar (<i>cash out</i>); <b>Kredit (CR)</b> = uang masuk (<i>cash in</i>).</td></tr>
+  <tr><td><b>CoA (Chart of Accounts)</b></td><td>Daftar kode akun akuntansi perusahaan (ibarat rak-rak laci pembukuan). Avolut punya 313 akun &rarr; kamu kelompokkan jadi <b>21 label inti + 18 label granular = 39 label CoA</b>.</td></tr>
+  <tr><td><b>ERP &amp; iDempiere 13</b></td><td>Software pusat pengelola keuangan &amp; operasional perusahaan. Mitra Avolut memakai ERP <b>iDempiere 13</b> (sandbox: <code>dev-recon.midsuit.com</code>).</td></tr>
+  <tr><td><b>Objek Charge ERP</b></td><td>Jenis biaya/pendapatan langsung di iDempiere tanpa faktur (biaya admin bank, pajak, materai, BPJS, sewa, gaji). 21 label NLP-mu selaras dengan <b>27 objek Charge</b>.</td></tr>
+  <tr><td><b>Knowledge Base &amp; Forward-Chaining</b></td><td>Mesin aturan akuntansi (Pool 3 Mario) yang menalar maju dari fakta (nama rekanan, nominal, histori ERP) menuju kesimpulan akun yang benar.</td></tr>
+  <tr><td><b>In-Memory Python <code>dict</code> vs REST API JSON</b></td><td><b>Python <code>dict</code></b> = struktur data langsung di RAM dalam satu server FastAPI Azure (antar-pool, super cepat tanpa serialisasi). <b>JSON</b> = format teks lewat jaringan HTTP (React Vercel &harr; FastAPI &harr; ERP iDempiere).</td></tr>
+</table>
+
+<h3>C2. Istilah NLP, Praproses, &amp; Ekstraksi Fitur</h3>
+<table>
+  <tr><th style="width:24%">Istilah Asing</th><th>Arti Sederhana, Analogi, &amp; Perannya di TA-mu</th></tr>
+  <tr><td><b>NLP (Natural Language Processing)</b></td><td>Cabang AI agar komputer bisa membaca, membersihkan, dan memahami bahasa manusia (di sini: teks keterangan mutasi bank).</td></tr>
+  <tr><td><b>Text Preprocessing</b></td><td>Tahap membersihkan teks mentah (huruf kecil, lindungi pola pajak via regex, hapus angka/simbol, terjemahkan singkatan, buang kata sampah).</td></tr>
+  <tr><td><b>Lowercasing &amp; Regex (<code>_POLA_PRA_ANGKA</code>)</b></td><td>Lowercasing = kecilkan semua huruf. Regex <code>_POLA_PRA_ANGKA</code> = pola pencari teks yang mengubah <code>PPh 21 &rarr; pphduasatu</code> <b>sebelum</b> angka tanggal/referensi dihapus.</td></tr>
+  <tr><td><b>Token &amp; Tokenisasi</b></td><td>Memecah kalimat menjadi potongan kata tunggal (token). <code>"bayar bpjs kesehatan"</code> = 3 token.</td></tr>
+  <tr><td><b>Stopword &amp; Boilerplate Bank</b></td><td>Kata sampah bawaan bank (<code>trsf</code>, <code>mcm</code>, <code>inhousetrf</code>, nama bulan, kode cabang) yang dibuang karena tidak membedakan kategori akun.</td></tr>
+  <tr><td><b>Synonym Mapping Dictionary</b></td><td>Kamus 122 singkatan bank (<code>KAMUS_RIIL</code>) yang menerjemahkan kode singkat ke bentuk baku (<code>bsnn &rarr; bbm</code>, <code>lmbr &rarr; lembur</code>, <code>nisbah &rarr; bunga</code>).</td></tr>
+  <tr><td><b>Token Reduction Rate (34,05%)</b></td><td>Persentase token sampah yang terbuang (2.761 &rarr; 1.821 token), menyisakan <b>326 kosakata unik</b>.</td></tr>
+  <tr><td><b>TF-IDF</b></td><td>Pembobotan kata = <b>TF</b> (sering di 1 transaksi) &times; <b>IDF</b> (langka di seluruh korpus). Kata khas (<code>bpjskesehatan</code>, <code>pln</code>) berbobot tinggi; kata umum (<code>pembayaran</code>) berbobot rendah.</td></tr>
+  <tr><td><b>Word n-gram (1-2) &amp; Char n-gram (3-5)</b></td><td>Word (1-2) menangkap 1-2 kata berurutan (<code>"biaya admin"</code>); Char (3-5) memotong 3-5 huruf agar tahan typo &amp; singkatan menempel (<code>"bpjstkfeb"</code>). Digabung lewat <b>FeatureUnion</b>.</td></tr>
+  <tr><td><b>Sparsity (99,28%)</b></td><td>Persentase angka nol di matriks TF-IDF (karena 1 transaksi cuma punya ~5 kata aktif dari 754 fitur).</td></tr>
+</table>
+
+<h3>C3. Istilah Machine Learning, Deep Learning, &amp; Statistik</h3>
+<table>
+  <tr><th style="width:24%">Istilah Asing</th><th>Arti Sederhana, Analogi, &amp; Perannya di TA-mu</th></tr>
+  <tr><td><b>Supervised Machine Learning</b></td><td>Model belajar pola dari contoh berlabel (soal + kunci jawaban) agar bisa menebak data baru secara otomatis.</td></tr>
+  <tr><td><b>Ground Truth &amp; Silver Label</b></td><td>Ground truth = patokan kebenaran. Silver label = label awal semi-otomatis yang kemudian divalidasi pakar manusia (&kappa; = 0,851).</td></tr>
+  <tr><td><b>Overfitting vs Generalisasi</b></td><td>Overfitting = menghafal soal latih tapi jeblok di teks baru. Generalisasi = tetap akurat saat ketemu teks baru.</td></tr>
+  <tr><td><b>SVM, Hyperplane, Margin, Kernel</b></td><td>Algoritma pencari bidang pemisah (<i>hyperplane</i>) dengan jarak (<i>margin</i>) selebar mungkin. <b>Linear</b> = bidang lurus (juara di teks sparse); <b>RBF</b> = melengkung (mudah overfit di teks kecil).</td></tr>
+  <tr><td><b>Random Forest</b></td><td><i>Ensemble</i> 100 pohon keputusan yang saling <i>voting</i>. Kurang optimal pada 754 kolom sparse (F1 0,776).</td></tr>
+  <tr><td><b>SBERT, FinBERT, Frozen Embedding</b></td><td>Model transformer pengekstrak vektor makna kalimat. <b>Frozen embedding</b> = bobot ~110 juta parameter dibekukan (tidak di-<i>fine-tune</i> penuh agar tidak overfit di 558 baris tanpa GPU), lalu ditebak pakai Logistic Regression.</td></tr>
+  <tr><td><b>Kalibrasi Probabilitas &amp; Confidence Score</b></td><td><code>CalibratedClassifierCV</code> mengubah skor jarak SVM menjadi probabilitas 0 s.d. 1 (misal 0,87 = yakin 87%).</td></tr>
+  <tr><td><b>Active Learning / Feedback Loop</b></td><td>Koreksi staf di UI disimpan di Supabase (<code>nlp_feedback</code>), diberi bobot 3x (<code>BOBOT_FEEDBACK=3</code>), lalu melatih ulang SVM sehingga model makin pintar dari waktu ke waktu.</td></tr>
+  <tr><td><b>Baseline &amp; Imbalanced Dataset</b></td><td>Baseline = pembanding tebak arah CR/DB saja (F1 cuma 0,106). Imbalanced = jumlah baris antar kelas timpang (164 vs 5 baris).</td></tr>
+  <tr><td><b>Confusion Matrix (TP, TN, FP, FN)</b></td><td>Matriks perbandingan label asli vs prediksi. TP = benar positif, FP = salah tuduh, FN = terlewat, TN = benar negatif.</td></tr>
+  <tr><td><b>Accuracy, Precision, Recall, Macro-F1</b></td><td>Accuracy = total benar/semua; Precision = ketepatan tebakan; Recall = kelengkapan temuan; <b>Macro-F1</b> = rata-rata F1 semua kelas dengan bobot setara (wajib untuk data timpang!).</td></tr>
+  <tr><td><b>StratifiedKFold vs GroupKFold &amp; Out-of-Fold</b></td><td>StratifiedKFold = uji transaksi rutin (5 fold proporsional). GroupKFold = uji teks baru (teks identik dilarang bocor antar-fold). Out-of-Fold = prediksi saat baris jadi soal ujian (bebas bocor).</td></tr>
+  <tr><td><b>Paired t-test &amp; p-value</b></td><td>Uji statistik 5 selisih F1 per fold antarmodel. <b>p &lt; 0,05</b> berarti keunggulan model terbukti nyata secara statistik, bukan kebetulan.</td></tr>
+  <tr><td><b>Cohen's Kappa (&kappa;)</b></td><td>Kesepakatan 2 penilai setelah buang faktor kebetulan (&ge;0,61 substansial; &ge;0,81 hampir sempurna). Punyamu: <b>&kappa; = 0,851</b>!</td></tr>
+  <tr><td><b>Confidence Threshold (&tau;*) &amp; Zero-Shot</b></td><td>Threshold (&tau;* = 0,72) = batas minimal yakin untuk otomatis. Zero-shot = uji langsung ke bank baru (BNI/BRI/BSI) tanpa melatihnya dulu.</td></tr>
+</table>
+
+<!-- ========================================================================= -->
+<h2>BAGIAN D. 12 PERTANYAAN TERSULIT PENGUJI &amp; SKRIP JAWABAN SIAP PAKAI</h2>
+<!-- ========================================================================= -->
+<div class="q">Q1. "Label awal dibuat dari aturan kata kunci. Bukankah model cuma meniru aturanmu?"</div>
+<div class="a"><b>Jawab:</b> "Untuk memastikan keandalan label awal, 20% sampel berstrata (124 baris) telah divalidasi secara independen oleh staf keuangan PT Avolut tanpa melihat label otomatis. Pada 83 transaksi berlabel definitif, tercapai kesepakatan 86,75% dengan Cohen's Kappa 0,851 (hampir sempurna, melampaui target 0,61). Kami juga menguji pada teks yang belum pernah dilihat lewat StratifiedGroupKFold (Macro-F1 0,737) dan 5 putaran Active Learning yang menaikkan akurasi teks baru dari 65,59% menjadi 88,17%."</div>
 
 <div class="q">Q2. "Kenapa ada 41 baris (33,1%) yang ditandai PERLU_REVIEW oleh validator Avolut?"</div>
-<div class="a"><b>Jawab:</b> "Mayoritas 41 baris itu hanya berisi nama rekanan atau perorangan tanpa keterangan tujuan pembayaran, seperti 'TRSF E-BANKING PT X'. Artinya, bahkan staf keuangan manusia pun tidak bisa menebak akunnya hanya dari teks tanpa melihat faktur di ERP. Temuan ini secara empiris membuktikan mengapa Modul NLP perlu disinergikan dengan Knowledge Base Pool 3 dan mekanisme Manual Review."</div>
+<div class="a"><b>Jawab:</b> "Mayoritas 41 baris itu hanya berisi nama rekanan tanpa berita tujuan pembayaran, seperti 'TRSF E-BANKING PT X'. Artinya bahkan manusia pakar pun tidak bisa menebak akunnya hanya dari teks tanpa mencocokkan faktur di ERP. Temuan ini secara empiris memvalidasi arsitektur SIREKON yang memadukan Pool 2 NLP dengan Pool 3 Knowledge Base dan Manual Review."</div>
 
 <div class="q">Q3. "Kenapa di Tabel 4.4 Macro-F1 0,895, sedangkan di Tabel 4.6 tertulis 0,873?"</div>
-<div class="a"><b>Jawab:</b> "Keduanya berasal dari model Linear SVM yang sama. Nilai 0,895 adalah Macro-F1 gabungan (pooled out-of-fold) dari 558 baris sekaligus, sedangkan 0,873 &plusmn; 0,068 adalah rata-rata Macro-F1 per fold agar bisa dihitung simpangan baku dan uji statistik paired t-test antarmodel."</div>
+<div class="a"><b>Jawab:</b> "Keduanya dari model Linear SVM yang sama. Nilai 0,895 adalah Macro-F1 agregat gabungan seluruh 558 prediksi (pooled out-of-fold), sedangkan 0,873 &plusmn; 0,068 adalah rata-rata Macro-F1 per fold agar bisa dihitung simpangan baku dan uji statistik paired t-test antarmodel."</div>
 
 <div class="q">Q4. "Kenapa mengubah kernel SVM dari RBF (proposal) menjadi Linear?"</div>
-<div class="a"><b>Jawab:</b> "Saya mengimplementasikan dan menguji keduanya secara langsung pada eksperimen Bab 4.5.1. Hasil paired t-test menunjukkan kernel Linear unggul signifikan secara statistik atas RBF, baik pada 5-Fold CV standar (0,873 vs 0,782; p = 0,0353) maupun teks baru GroupKFold (0,737 vs 0,586; p = 0,0257). Secara teori, vektor TF-IDF berdimensi tinggi dan sparse (99,28%) memang sudah terpisah linier sehingga kernel RBF justru lebih mudah overfitting."</div>
+<div class="a"><b>Jawab:</b> "Saya menguji keduanya langsung di eksperimen Bab 4.5.1. Hasil paired t-test membuktikan kernel Linear unggul signifikan atas RBF pada 5-Fold CV standar (0,873 vs 0,782; p = 0,0353) maupun teks baru GroupKFold (0,737 vs 0,586; p = 0,0257), karena vektor TF-IDF berdimensi tinggi dan sparse (99,28%) terpisah linier sehingga RBF lebih mudah overfitting."</div>
 
 <div class="q">Q5. "Kenapa FinBERT dan SBERT kalah, dan kenapa tidak di-fine-tune penuh?"</div>
-<div class="a"><b>Jawab:</b> "Ada dua alasan. Pertama, FinBERT dilatih pada laporan keuangan berbahasa Inggris formal, bukan teks pendek penuh singkatan bank lokal seperti 'lmbr', 'bsnn', atau 'bpjstkfeb', sehingga kalah signifikan (p = 0,0168). Kedua, fine-tuning penuh ~110 juta parameter pada 558 baris tanpa GPU sangat rawan overfitting, sehingga secara metodologis lebih tepat dievaluasi sebagai frozen embedding + Logistic Regression, dan fine-tuning IndoBERT dicatat sebagai saran pengembangan saat data sudah ribuan baris."</div>
+<div class="a"><b>Jawab:</b> "Pertama, FinBERT dilatih pada laporan keuangan bahasa Inggris formal, bukan singkatan bank lokal seperti 'lmbr', 'bsnn', atau 'bpjstkfeb', sehingga kalah signifikan (p = 0,0168). Kedua, fine-tuning penuh ~110 juta parameter pada 558 baris tanpa GPU sangat rawan overfitting, sehingga dievaluasi sebagai frozen embedding + Logistic Regression, dan fine-tuning IndoBERT dicatat sebagai saran lanjutan."</div>
 
 <div class="q">Q6. "Kenapa komunikasi Pool 2 ke Pool 3 pakai Python dictionary, bukan JSON?"</div>
-<div class="a"><b>Jawab:</b> "Karena Pool 1, Pool 2, dan Pool 3 berjalan dalam satu proses backend FastAPI yang sama di Azure, pengiriman langsung lewat Python dictionary secara in-memory lebih cepat dan menghindari overhead serialisasi-deserialisasi JSON yang tidak perlu. Format JSON tetap kami gunakan pada komunikasi antar komponen terpisah, yaitu REST API frontend-backend, backend-ERP, dan antarmuka CLI standalone."</div>
+<div class="a"><b>Jawab:</b> "Karena Pool 1, Pool 2, dan Pool 3 berjalan dalam satu proses backend FastAPI di Azure, pertukaran in-memory lewat Python dictionary lebih cepat tanpa overhead serialisasi JSON. Format JSON tetap dipakai pada REST API frontend-backend, backend-ERP, dan mode CLI standalone."</div>
 
 <div class="q">Q7. "Dari mana angka threshold 0,72? Apakah bisa diubah?"</div>
-<div class="a"><b>Jawab:</b> "Angka 0,72 diperoleh dari pencarian grid 50 kandidat (0,50-0,99) secara out-of-fold untuk memaksimalkan Macro-F1 dengan syarat cakupan otomatis minimal 70%. Di titik 0,72, 28 dari 30 kesalahan (93,3%) tersaring ke Pool 3 dan akurasi transaksi otomatis mencapai 99,57%. Nilainya stabil di rentang 0,68-0,81 dan bersifat dapat dikonfigurasi di file threshold_coa.json sesuai kebijakan risiko mitra."</div>
+<div class="a"><b>Jawab:</b> "Dari grid search 50 kandidat (0,50-0,99) secara out-of-fold untuk memaksimalkan Macro-F1 dengan syarat cakupan minimal 70%. Di titik 0,72, 28 dari 30 kesalahan (93,3%) tersaring ke Pool 3 dan akurasi otomatis mencapai 99,57%. Nilainya stabil di rentang 0,68-0,81 dan dapat diubah di threshold_coa.json sesuai kebijakan risiko mitra."</div>
 
-<div class="q">Q8. "Data BNI, BRI, dan BSI itu data riil atau buatan? Jangan-jangan 100% karena template!"</div>
-<div class="a"><b>Jawab:</b> "Data BNI, BRI, dan BSI adalah 270 data simulasi berpola format standar bank (mengacu Aluffi et al., 2025) karena mitra hanya memiliki rekening koran riil BCA dan Mandiri. Oleh karena itu saya tidak membanggakan skor CV pada simulasi, melainkan menyoroti uji zero-shot (dilatih hanya di BCA+Mandiri lalu diuji langsung ke BNI/BRI/BSI) yang mencapai akurasi 84,4%-93,3% sebagai uji kompatibilitas format lintas bank."</div>
+<div class="q">Q8. "Data BNI, BRI, dan BSI itu data riil atau buatan?"</div>
+<div class="a"><b>Jawab:</b> "270 data simulasi berpola format standar bank (Aluffi et al., 2025) karena mitra hanya memiliki rekening koran riil BCA dan Mandiri. Saya tidak membanggakan skor CV simulasi, melainkan menyoroti uji zero-shot (latih BCA+Mandiri, uji langsung BNI/BRI/BSI) yang meraih akurasi 84,4%-93,3% sebagai uji kompatibilitas format."</div>
 
 <div class="q">Q9. "Apakah 56% data duplikat membuat akurasimu menggelembung?"</div>
-<div class="a"><b>Jawab:</b> "Benar, transaksi perusahaan memang banyak yang berulang setiap bulan (244 teks unik dari 558 baris). Supaya evaluasinya objektif, saya menyajikan dua skenario secara transparan: StratifiedKFold untuk transaksi rutin (Macro-F1 0,873) dan StratifiedGroupKFold yang melarang teks identik bocor antar-fold untuk menguji teks baru (Akurasi 84,3%, Macro-F1 0,737)."</div>
+<div class="a"><b>Jawab:</b> "Benar, transaksi perusahaan banyak berulang tiap bulan (244 teks unik dari 558 baris). Agar objektif, saya melaporkan dua skenario: StratifiedKFold untuk transaksi rutin (Macro-F1 0,873) dan StratifiedGroupKFold yang melarang teks identik bocor antar-fold untuk menguji teks baru (Akurasi 84,3%, Macro-F1 0,737)."</div>
 
-<div class="q">Q10. "Bagaimana cara modelmu belajar jika user di UI mengoreksi kode akun CoA (misal 7.1.01.01)?"</div>
-<div class="a"><b>Jawab:</b> "Di backend sudah dipasang fungsi reverse-lookup resolve_label_nlp() pada kategori_keuangan.py yang otomatis menerjemahkan kode akun CoA seperti 7.1.01.01 menjadi label NLP SALARY. Koreksi itu lalu disimpan permanen ke tabel Supabase nlp_feedback, menimpa label lama, dan melatih ulang Linear SVM dengan bobot penguatan 3 kali (BOBOT_FEEDBACK = 3) sehingga hyperplane bergeser bukan hanya untuk teks persis sama, tapi juga transaksi serupa."</div>
+<div class="q">Q10. "Bagaimana model belajar saat user mengoreksi kode akun CoA (misal 7.1.01.01) di UI?"</div>
+<div class="a"><b>Jawab:</b> "Fungsi resolve_label_nlp() di kategori_keuangan.py otomatis menerjemahkan kode CoA (7.1.01.01) ke label NLP (SALARY). Koreksi disimpan permanen ke Supabase tabel nlp_feedback, menimpa label lama, dan melatih ulang Linear SVM dengan bobot 3x (BOBOT_FEEDBACK = 3) sehingga hyperplane bergeser untuk teks itu maupun pola serupa."</div>
 
-<div class="q">Q11. "Apakah angka KB Resolution 68,75% itu hasil pengujian langsung ke ERP produksi?"</div>
-<div class="a"><b>Jawab:</b> "Jujur, angka 68,75% pada Tabel 4.9 diukur melalui simulasi aturan forward-chaining pada evaluasi offline (evaluasi_routing_kb.py) yang meniru aturan pencocokan entitas, nominal, dan kamus operasional Pool 3, dan hal ini sudah saya catat secara transparan pada keterbatasan penelitian. Adapun koneksi transaksi aktualnya sudah berjalan terintegrasi pada sandbox ERP iDempiere 13 Avolut."</div>
+<div class="q">Q11. "Apakah angka KB Resolution 68,75% itu dari koneksi ERP produksi langsung?"</div>
+<div class="a"><b>Jawab:</b> "Jujur, angka 68,75% di Tabel 4.9 diukur melalui simulasi aturan forward-chaining pada evaluasi offline (evaluasi_routing_kb.py) dan sudah dicatat jujur di keterbatasan penelitian, sementara koneksi pembayaran aktualnya berjalan di sandbox ERP iDempiere 13 Avolut."</div>
 
-<div class="q">Q12. "Kalau nanti penguji menanya hal di luar yang pernah kamu uji, jawab gimana?"</div>
-<div class="a"><b>Jawab:</b> "Jawab jujur dan tenang: <i>'Aspek tersebut belum saya uji secara empiris pada penelitian ini karena keterbatasan cakupan/data, namun berdasarkan karakteristik model saat ini dugaan saya ... dan hal ini sangat relevan untuk pengembangan lanjutan.'</i> Penguji jauh lebih menghargai kejujuran ilmiah daripada menebak-nebak."</div>
+<div class="q">Q12. "Kalau ditanya sesuatu di luar yang pernah kamu uji?"</div>
+<div class="a"><b>Jawab:</b> "Jawab jujur &amp; tenang: <i>'Aspek tersebut belum saya uji secara empiris pada penelitian ini karena batasan cakupan/data, namun berdasarkan karakteristik model saat ini dugaan saya ... dan sangat relevan untuk pengembangan lanjutan.'</i>"</div>
 
-<h2>8. Peta Folder Bersih di VS Code &amp; Checklist Pagi Hari H</h2>
-<table>
-  <tr><th>Folder / File</th><th>Isi &amp; Kapan Dibuka Saat Sidang</th></tr>
-  <tr><td><code>src/kamus_istilah.py</code></td><td>Kamus 122 singkatan perbankan, <code>_POLA_PRA_ANGKA</code> (PPh/PPN/BPJS), <code>normalisasi_teks()</code></td></tr>
-  <tr><td><code>src/kategori_keuangan.py</code></td><td>39 label CoA (21 inti + 18 granular Avolut), 27 Charge ERP, dan <code>resolve_label_nlp()</code></td></tr>
-  <tr><td><code>src/latih_model_coa.py</code></td><td>Ekstraksi TF-IDF Word+Char, 5-Fold CV LinearSVC, pelatihan <code>models/model_coa_final.pkl</code></td></tr>
-  <tr><td><code>src/routing.py</code> &amp; <code>src/proses_json.py</code></td><td>Inferensi confidence routing (&tau;* = 0,72) dan jembatan integrasi dengan Pool 1 &amp; Pool 3</td></tr>
-  <tr><td><code>src/feedback_learning.py</code></td><td>Persistensi koreksi ke Supabase <code>nlp_feedback</code> + retrain SVM bobot 3x</td></tr>
-  <tr><td><code>src/hitung_kappa.py</code></td><td>Perhitungan validasi independen Mas Vico (&kappa; = 0,851 pada 83 definitif; 41 PERLU_REVIEW)</td></tr>
-  <tr><td><code>src/bandingkan_model_coa.py</code> &amp; <code>src/eksperimen_perbaikan.py</code></td><td>Komparasi 4 model, Linear vs RBF, GroupKFold, dan uji statistik <i>paired t-test</i></td></tr>
-  <tr><td><code>src/evaluasi_routing_kb.py</code> &amp; <code>src/uji_active_learning.py</code></td><td>Confusion matrix, metrik routing 94,62%, dan eksperimen Active Learning 5 putaran</td></tr>
-  <tr><td><code>docs/Buku_TA_Final_Bab1_sd_Bab5.docx</code></td><td>Naskah final lengkap (Kata Pengantar, Daftar Kode Program, Bab 1-5, Lampiran A-C, Biodata)</td></tr>
-</table>
-
-<div class="box">
-  <b>Checklist Teknis Sebelum Jam 08.30 WIB (Kamis, 17 Desember 2026):</b>
-  <ul>
-    <li>&#9744; Buka tab browser: Google Slides Sidang + WebApp Live (<code>https://sirekon-rekonsiliasi.vercel.app</code>) — ping sekali 15 menit sebelum sidang agar server Azure sudah <i>warm-up</i> (tidak cold start!).</li>
-    <li>&#9744; Simpan cadangan PPT dalam bentuk PDF offline di laptop + contoh PDF rekening koran BCA/Mandiri siap unggah untuk demo.</li>
-    <li>&#9744; Pastikan baterai laptop 100%, bawa charger, dan matikan notifikasi WhatsApp/Windows (<i>Do Not Disturb</i>) saat presentasi.</li>
-  </ul>
-</div>
 </body></html>
