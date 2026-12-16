@@ -6,6 +6,7 @@ Struktur folder:
     ├── kb_engine.py             ← Mesin inferensi utama (forward chaining 4 tahap)
     ├── decision_tree_kb.py      ← Aturan klasifikasi hardcoded (rule-based)
     ├── knowledge_base.py        ← Legacy wrapper
+    ├── evaluasi_kb.py           ← Evaluasi end-to-end integrasi KB
     ├── visualisasi_kb_tree.py   ← Visualisasi pohon keputusan KB
     │
     ├── erp/                     ← Koneksi API & ERP iDempiere 13
